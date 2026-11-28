@@ -1,41 +1,72 @@
-/* Live Paladise stats for voxelbox.org (Palworld page and Servers page). External file because the site's CSP
-   forbids inline scripts; data comes from demos.voxelbox.org (allowed by connect-src), which forwards to the
-   public Paladise feed. Every element is optional, so this is safe to load on any page. */
+/* Paladise player count, leaderboard, and bases on the Palworld server page. */
 (function () {
   "use strict";
-  var FEED = "https://demos.voxelbox.org/api/paladise";
-  var $ = function (id) { return document.getElementById(id); };
-  function set(id, text) { var e = $(id); if (e) e.textContent = text; }
-  function plural(n) { return n + " player" + (n === 1 ? "" : "s"); }
 
-  function apply(d) {
-    var s = d.server, n = (d.bases || []).length;
-    window.__paladiseLive = { players: s.online ? s.players : null };
-    set("pl-players", s.online ? s.players + "/" + s.max + " online" : "Restarting");
-    set("pl-players-sub", s.online ? "Cross-platform tamers playing right now" : "Daily restart, back in a few minutes");
-    var ol = $("pl-top");
-    if (ol) {
-      ol.textContent = "";
-      (d.leaderboard.all_time || []).slice(0, 3).forEach(function (e) {
-        var li = document.createElement("li"); li.textContent = e.name + ": " + e.hours + " h"; ol.appendChild(li);
-      });
-      if (!ol.children.length) { var li = document.createElement("li"); li.textContent = "Tracking has just started"; ol.appendChild(li); }
+  const feed = "https://demos.voxelbox.org/api/paladise";
+  const refreshInterval = 60_000;
+  const maxAge = 180_000;
+  const futureSkew = 30_000;
+  const players = document.getElementById("pl-players");
+  const playersDetail = document.getElementById("pl-players-sub");
+  const leaderboard = document.getElementById("pl-top");
+  const bases = document.getElementById("pl-bases");
+
+  function setText(element, value) {
+    if (element && element.textContent !== value) element.textContent = value;
+  }
+
+  function renderLeaderboard(data) {
+    if (!leaderboard) return;
+
+    const rows = Array.isArray(data) ? data.slice(0, 3) : [];
+    const labels = rows.map(row => row.name + ": " + row.hours + " h");
+    if (!labels.length) labels.push("Tracking has just started");
+
+    leaderboard.replaceChildren(...labels.map(label => {
+      const item = document.createElement("li");
+      item.textContent = label;
+      return item;
+    }));
+  }
+
+  function render(data) {
+    const server = data?.server;
+    const age = Date.now() - Date.parse(data?.generated_at);
+    if (!Number.isFinite(age) || age > maxAge || age < -futureSkew || typeof server?.online !== "boolean") {
+      throw new Error("Paladise live data is unavailable");
     }
-    set("pl-bases", n ? n + " base" + (n === 1 ? "" : "s") + " shared" : "Be the first to share one");
-    // the site's own status API has no player count for this server; fill it in
-    if (s.online) document.querySelectorAll('[data-server-players="palworld"]').forEach(function (el) { el.textContent = plural(s.players); });
+
+    if (server.online) {
+      const hasCount = Number.isInteger(server.players) && server.players >= 0;
+      const hasCapacity = Number.isInteger(server.max) && server.max > 0;
+      const count = hasCount ? String(server.players) : "";
+      const capacity = hasCount && hasCapacity ? "/" + server.max : "";
+      setText(players, count ? count + capacity + " online" : "Online");
+      setText(playersDetail, hasCount ? "Cross-platform tamers playing right now" : "Player count unavailable");
+    } else {
+      setText(players, "Offline");
+      setText(playersDetail, "The game server is currently offline.");
+    }
+
+    renderLeaderboard(data.leaderboard?.all_time);
+    const baseCount = Array.isArray(data.bases) ? data.bases.length : 0;
+    setText(bases, baseCount ? baseCount + " base" + (baseCount === 1 ? "" : "s") + " shared" : "Be the first to share one");
   }
-  function fail() {
-    set("pl-players", "See paladise.org");
-    set("pl-players-sub", "Live details are on the Paladise site.");
-    var ol = $("pl-top"); if (ol) ol.textContent = "";
-    set("pl-bases", "See paladise.org");
+
+  async function refresh() {
+    try {
+      const response = await fetch(feed, { cache: "no-store", signal: AbortSignal.timeout(8_000) });
+      if (!response.ok) throw new Error("Paladise feed request failed");
+      render(await response.json());
+    } catch {
+      setText(players, "Status unavailable");
+      setText(playersDetail, "See paladise.org for live details.");
+      leaderboard?.replaceChildren();
+      setText(bases, "See paladise.org");
+    } finally {
+      setTimeout(refresh, refreshInterval);
+    }
   }
-  function load() {
-    fetch(FEED, { headers: { Accept: "application/json" }, cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(apply).catch(fail);
-  }
-  load();
-  setInterval(load, 60000);
+
+  refresh();
 })();
