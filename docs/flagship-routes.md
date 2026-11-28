@@ -1,76 +1,76 @@
-# Flagship route and motion checklist
+# Editorial route and motion checklist
 
-The route inventory combines the sitemap, header and footer links, files served by the live web root, and direct HTTP checks. The apex, /home, and /index aliases resolve to the same homepage design. The list below tracks distinct HTML designs. Clean URLs are shown.
+The inventory combines the live sitemap, shared navigation, unlisted public pages, and the served HTML files. The apex and /home share the homepage design.
 
-| Route | Signature animation |
+| Route | Signature motion |
 | --- | --- |
-| / and /home | Voxel sculpture assembles in depth as the site opens |
-| /work | Project windows hinge open in depth |
-| /services | A circuit traces from pad to pad |
-| /about | Hot voxels cool into a solid studio mark |
-| /games | A pixel portal folds open toward the arcade |
-| /contact | An outgoing signal converges into a message |
-| /business-launch | A launch tower assembles from the ground up |
-| /case-studies | The case file stack fans out |
-| /case-studies/client-radar | A radar sweep picks out leads |
-| /case-studies/community-game-servers | World nodes converge into a hosted cluster |
-| /case-studies/custom-prints | Print layers drop in one pass at a time |
-| /case-studies/demo-pipeline | A prototype moves through the release pipeline |
-| /case-studies/discord-assistant | Pixel messages arrive in alternating bursts |
-| /case-studies/equestrian-events | Course markers light along the track |
-| /case-studies/launch-os | Lead-to-launch steps build upward |
-| /case-studies/mission-control | Dashboard modules align on a control grid |
-| /case-studies/network-edge | Packets travel from the perimeter to the edge |
-| /case-studies/self-hosted-ai | Compute racks initialize bottom to top |
-| /case-studies/studio-site | A site layout assembles into stacked windows |
-| /case-studies/the-fleet | Operators swing in from their orbits |
-| /case-studies/voxelburg | A voxel town rises block by block |
-| /work/nadir | A sonar probe descends through depth rings |
-| /work/fable | Twenty-five tiles trade places and lock |
-| /work/commonground | City blocks rise by district |
-| /work/cretaceous | A fossil emerges one stratum at a time |
-| /servers | A world selector scans its server nodes |
-| /servers/paladise | An island rises out of the tide |
-| /servers/embervale | A voxel flame climbs out of the Shroud |
-| /servers/ficsit-sector-7 | A conveyor slots parts into a factory line |
-| /servers/deadfall | A survival barricade drops into place |
-| /servers/bloodmoor | An eclipse reveals a crimson keep |
-| /servers/chernarus-expeditions | A diagonal sweep reveals the treeline |
-| /servers/valheim | Mountain ridges build toward the summit |
-| /servers/windrose | A storm compass swings around to find north |
-| /palworld-server | Island terraces settle from the shoreline in |
-| /ai-tools | An AI compute core compiles into a stack |
-| /3d-prints | An offset extrusion resolves slice by slice |
-| /announcements | A studio beacon broadcasts outward |
-| /applications | Open steps connect into a path to the team |
-| /community | Community nodes move toward a circled meeting point |
-| /costs | A ledger balances column by column |
-| /getting-started | A path lights up from the first step |
-| /ip | A geometric imprint stamps into place |
-| /partners | Partner nodes dock in pairs |
-| /portfolio | A portfolio mosaic sorts itself by row |
-| /privacy | The sides of a voxel vault close inward |
-| /rules | A set of boundary blocks snaps to a grid |
-| /showcase | A spotlight crosses the showcase windows |
-| /status | A telemetry pulse runs across the display |
-| /studio-beta | The beta workbench boots around its core |
-| /support | Signal rings move inward toward help |
-| /team | Studio nodes converge in a staggered rally |
-| /terms | Agreement layers settle into a single stack |
-| /update-pings | An update ping bounces down the signal line |
-| /agency/ | Business automation routes converge on a hub |
-| /agency/case-study | A case file unfolds into an evidence grid |
-| /agency/case-study?id=support-agent | Support messages lock into a response |
-| /agency/case-study?id=llm-portal | An internal model portal lights from its corners |
-| /agency/case-study?id=lead-intake | Lead packets move into their lanes |
-| /agency/case-study?id=ops-dashboard | Operational panels appear by priority |
-| /agency/case-study?id=discord-automation | Community commands dispatch through connected nodes |
-| /agency/case-study?id=kb-rag | Source fragments assemble into an open record |
-| /quantum-lab | Paired voxels move in correlated patterns |
-| /quantum-lab-chsh | Measurement axes resolve around a paired state |
-| /quantum-lab-depth | Circuit layers spread with increasing depth |
-| /404 | Missing fragments return to their signal |
+| / and /home | Real project imagery opens the editorial spread |
+| /work | Project portfolio opens in a left-to-right image sequence |
+| /services | Service examples reveal vertically as each section enters |
+| /about | Studio story lifts into place beside its project photograph |
+| /games | Arcade images open upward in play order |
+| /contact | Contact heading and inquiry panel move together |
+| /business-launch | Package and quote sections enter from opposite directions |
+| /case-studies | Case files enter as an alternating editorial index |
+| /case-studies/client-radar | Research milestones receive a tracking highlight |
+| /case-studies/community-game-servers | Hosting milestones settle one at a time |
+| /case-studies/custom-prints | Fabrication milestones descend in reading order |
+| /case-studies/demo-pipeline | Release milestones slide forward |
+| /case-studies/discord-assistant | Conversation headings alternate across milestones |
+| /case-studies/equestrian-events | Event milestones mark the course in sequence |
+| /case-studies/launch-os | Launch milestones lift through the article |
+| /case-studies/mission-control | Control-room milestones align in place |
+| /case-studies/network-edge | Network milestones highlight from the right edge |
+| /case-studies/self-hosted-ai | Compute milestones descend before the next section |
+| /case-studies/studio-site | Design milestones slide together across the article |
+| /case-studies/the-fleet | Fleet milestones highlight in alternating directions |
+| /case-studies/voxelburg | Town-building milestones rise in order |
+| /work/nadir | The dive screenshot is uncovered from the waterline |
+| /work/fable | The gallery image opens across the page like a spread |
+| /work/commonground | The city image is uncovered from the bottom |
+| /work/cretaceous | The park image opens from the right |
+| /servers | The server directory advances card by card |
+| /servers/paladise | The Paladise join card rises into view |
+| /servers/embervale | The Embervale join card lifts with a rust edge |
+| /servers/ficsit-sector-7 | The factory join instructions slide into place |
+| /servers/deadfall | The Deadfall join card settles down into place |
+| /servers/bloodmoor | A rust highlight passes over the Bloodmoor join title |
+| /servers/chernarus-expeditions | The Chernarus title and join steps alternate |
+| /servers/valheim | Valheim's title and join steps lift in sequence |
+| /servers/windrose | Windrose's address line settles from the left |
+| /palworld-server | The Paladise info and live panels settle from opposing directions |
+| /ai-tools | The tool directory comes into focus in reading order |
+| /3d-prints | Print options settle into a precise grid |
+| /announcements | The announcements masthead descends onto its index |
+| /applications | The application heading leads into its form |
+| /community | Community entries highlight like a directory |
+| /costs | Ledger and cost headings highlight in sequence |
+| /getting-started | Getting-started steps lift in reading order |
+| /ip | Rights and licensing headings carry a quiet imprint |
+| /partners | Partner blocks align from opposite sides |
+| /portfolio | Portfolio headings settle above the live catalog |
+| /privacy | Privacy headings receive a short reading highlight |
+| /rules | Rules headings enter sequentially from the left |
+| /showcase | Showcase entries present in a two-direction sequence |
+| /status | Status and health headings receive a measured highlight |
+| /studio-beta | The invite heading and form settle as a unit |
+| /support | Support headings align before the help options |
+| /team | Team sections open with a descending masthead |
+| /terms | Agreement headings align along the reading edge |
+| /update-pings | The updates heading pulses once like an editorial marker |
+| /agency/ | Consulting headline and section headings track into place |
+| /agency/case-study | The project heading settles into its reading frame |
+| /agency/case-study?id=support-agent | Project-specific reading-frame entrance |
+| /agency/case-study?id=llm-portal | Project-specific reading-frame entrance |
+| /agency/case-study?id=lead-intake | Project-specific reading-frame entrance |
+| /agency/case-study?id=ops-dashboard | Project-specific reading-frame entrance |
+| /agency/case-study?id=discord-automation | Project-specific reading-frame entrance |
+| /agency/case-study?id=kb-rag | Project-specific reading-frame entrance |
+| /quantum-lab | Experiment headings are highlighted in reading order |
+| /quantum-lab-chsh | Bell test headings advance in measurement order |
+| /quantum-lab-depth | Circuit depth headings and plots settle one layer at a time |
+| /404 | The recovery headline slides into the reading line |
 
-The origin handles the retired server aliases, /fivem-server, /rp/, /index, /start-a-project, and gated routes outside this static theme. It also serves live API and status data separately. The 404 design is available at /404. The production edge currently redirects unrecognized paths to /home.
+The origin manages the retired-server redirects, /fivem-server, /rp/, /index, /start-a-project, and gated routes. The /404 design works with the origin's existing routing behavior.
 
-Inner-page signatures use a lightweight canvas. Reduced motion renders the settled composition immediately. Page content, primary links, and hero backgrounds are already present in the HTML and CSS.
+Motion uses real project media and page content. Reduced motion and JavaScript-disabled mode preserve the reading order, content, and navigation.
