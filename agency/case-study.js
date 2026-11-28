@@ -20,6 +20,7 @@
   const tools = study.tools.map(tool => '<span class="tag">' + escape(tool) + "</span>").join("");
   const accent = /^#[\da-f]{6}$/i.test(project.accent) ? project.accent : "#4b4272";
 
+  content.dataset.caseProject = project.id;
   document.title = project.title + " — VoxelBox (Demo Case Study)";
   content.innerHTML =
     '<div class="modal-hero" style="background:linear-gradient(135deg,' + accent + ',rgba(61,139,255,.55))">' +

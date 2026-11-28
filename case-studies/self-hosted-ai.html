@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The AI stack — Case Study | VoxelBox</title>
   <meta name="description" content="Language models, image generation, speech, and private search — served from our own AI hardware, with cloud models pulled in only when a task earns it.">
-  <meta name="theme-color" content="#100e17">
+  <meta name="theme-color" content="#101526">
   <link rel="canonical" href="https://voxelbox.org/case-studies/self-hosted-ai">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <meta property="og:title" content="The AI stack — Case Study | VoxelBox">
@@ -18,20 +18,27 @@
   <link rel="stylesheet" href="/assets/engine-20261030.css">
   <script type="module" src="/assets/engine-20261030.js"></script>
   <script src="/assets/studio-data-20261030.js" defer></script>
-  <link rel="stylesheet" href="/assets/flagship-20261128.css">
-  <link rel="stylesheet" href="/assets/flagship-case-studies-20261128.css">
-  <script type="module" src="/assets/flagship-20261128.js"></script>
+  <link rel="stylesheet" href="/assets/glass-20261128.css?v=layouts20261128">
+  <link rel="stylesheet" href="/assets/glass-case-studies-20261128.css?v=layouts20261128">
+  <script type="module" src="/assets/glass-20261128.js?v=motion20261128"></script>
+  <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=1">
+  <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
+  <script type="module" src="/assets/voxelbox-site-motion.js?v=1"></script>
 </head>
-<body class="retained" data-flagship="case-study" data-route="case-studies/self-hosted-ai"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/home" aria-label="VoxelBox home"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1 31 9.5v17L16 35 1 26.5v-17L16 1Z" fill="currentColor"/><path d="m1.5 9.5 14.5 9 14.5-9M16 18.5V35M8.3 5.2l14.5 8.6v8.7" stroke="var(--paper)" stroke-width="1.6"/></svg><span>voxelbox<span class="reg">®</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/work">Work</a><a href="/services">What we do</a><a href="/games">Play</a><a href="/about">Studio</a></nav><div class="header-actions"><a href="/contact" class="header-contact">Let’s talk <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><button class="menu-toggle" aria-label="Index" aria-expanded="false" aria-controls="site-menu"><span>Index</span><span class="menu-glyph" aria-hidden="true">+</span></button></div></header><dialog id="site-menu" class="site-menu" aria-label="Site index"><div class="menu-top"><a class="brand" href="/home"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1 31 9.5v17L16 35 1 26.5v-17L16 1Z" fill="currentColor"/><path d="m1.5 9.5 14.5 9 14.5-9M16 18.5V35M8.3 5.2l14.5 8.6v8.7" stroke="var(--paper)" stroke-width="1.6"/></svg><span>voxelbox®</span></a><button class="menu-close" aria-label="Close site index">Close ×</button></div><div class="menu-layout"><nav aria-label="All main pages"><a href="/home"><small class="mono">00</small><span>Home</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/work"><small class="mono">01</small><span>The work</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/services"><small class="mono">02</small><span>What we do</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/games"><small class="mono">03</small><span>Other worlds</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/about"><small class="mono">04</small><span>The studio</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/contact"><small class="mono">05</small><span>Your next idea</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a></nav><div class="menu-secondary"><span class="mono">A LITTLE FURTHER</span><a href="/business-launch">Business Launch</a><a href="/studio-beta">Studio AI beta</a><a href="/community">Community</a><a href="/servers">Game servers</a><a href="/status">Service status</a><a href="/3d-prints">3D printing</a><a href="/support">Support</a><a href="/applications">Join us</a><a href="mailto:admin@voxelbox.org">admin@voxelbox.org ↗</a></div></div><div class="menu-bottom mono">INDEPENDENT IDEAS. REAL-WORLD EXECUTION.</div></dialog>
+<body class="retained" data-flagship="case-study" data-route="case-studies/self-hosted-ai" data-cs-layout="feature"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/home" aria-label="VoxelBox home"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1 31 9.5v17L16 35 1 26.5v-17L16 1Z" fill="currentColor"/><path d="m1.5 9.5 14.5 9 14.5-9M16 18.5V35M8.3 5.2l14.5 8.6v8.7" stroke="var(--paper)" stroke-width="1.6"/></svg><span>voxelbox<span class="reg">®</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/work">Work</a><a href="/services">What we do</a><a href="/games">Play</a><a href="/about">Studio</a></nav><div class="header-actions"><a href="/contact" class="header-contact">Let’s talk <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><button class="menu-toggle" aria-label="Index" aria-expanded="false" aria-controls="site-menu"><span>Index</span><span class="menu-glyph" aria-hidden="true">+</span></button></div></header><dialog id="site-menu" class="site-menu" aria-label="Site index"><div class="menu-top"><a class="brand" href="/home"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1 31 9.5v17L16 35 1 26.5v-17L16 1Z" fill="currentColor"/><path d="m1.5 9.5 14.5 9 14.5-9M16 18.5V35M8.3 5.2l14.5 8.6v8.7" stroke="var(--paper)" stroke-width="1.6"/></svg><span>voxelbox®</span></a><button class="menu-close" aria-label="Close site index">Close ×</button></div><div class="menu-layout"><nav aria-label="All main pages"><a href="/home"><small class="mono">00</small><span>Home</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/work"><small class="mono">01</small><span>The work</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/services"><small class="mono">02</small><span>What we do</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/games"><small class="mono">03</small><span>Other worlds</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/about"><small class="mono">04</small><span>The studio</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/contact"><small class="mono">05</small><span>Your next idea</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a></nav><div class="menu-secondary"><span class="mono">A LITTLE FURTHER</span><a href="/business-launch">Business Launch</a><a href="/studio-beta">Studio AI beta</a><a href="/community">Community</a><a href="/servers">Game servers</a><a href="/status">Service status</a><a href="/3d-prints">3D printing</a><a href="/support">Support</a><a href="/applications">Join us</a><a href="mailto:admin@voxelbox.org">admin@voxelbox.org ↗</a></div></div><div class="menu-bottom mono">INDEPENDENT IDEAS. REAL-WORLD EXECUTION.</div></dialog>
 <main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">case study · CS·04</span>
-      <h1>Models on metal <span class="g">we own.</span></h1>
-      <p class="lead">Language models, image generation, speech, and private search — served from our own AI hardware, with cloud models pulled in only when a task earns it.</p>
-      <div class="cs-tags cs-hero-tags"><span class="cs-tag cs-tag--live">in production</span><span class="cs-tag">self-hosted LLMs</span><span class="cs-tag">image gen</span><span class="cs-tag">speech</span><span class="cs-tag">infrastructure</span></div>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/contact">Build something like this <span class="ar">→</span></a>
+  <section class="page-hero" data-cs-hero="console">
+    <div class="wrap cs-hero-content">
+      <div class="cs-heading">
+        <span class="eyebrow">case study · CS·04</span>
+        <h1>Models on metal <span class="g">we own.</span></h1>
+      </div>
+      <div class="cs-hero-details">
+        <p class="lead">Language models, image generation, speech, and private search — served from our own AI hardware, with cloud models pulled in only when a task earns it.</p>
+        <div class="cs-tags cs-hero-tags"><span class="cs-tag cs-tag--live">in production</span><span class="cs-tag">self-hosted LLMs</span><span class="cs-tag">image gen</span><span class="cs-tag">speech</span><span class="cs-tag">infrastructure</span></div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact">Build something like this <span class="ar">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -42,54 +49,56 @@
       <a href="#build">The build</a>
       <a href="#outcome">The outcome</a>
     </nav>
-    <section class="sec" id="problem">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="eyebrow">the problem</span>
-          <h2>What we were handed.</h2>
-        </div>
-        <div class="cs-prose" data-reveal>
+    <div class="cs-chapters">
+      <section class="sec" id="problem">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <span class="eyebrow">the problem</span>
+            <h2>What we were handed.</h2>
+          </div>
+          <div class="cs-prose" data-reveal>
           <p>Building AI products on rented APIs means per-token bills, rate limits, and data leaving the building on every request. That's fine for a prototype; it's a poor foundation for products that run around the clock.</p>
           <p>We wanted to build AI features where the economics and the privacy are ours — and where an experiment that runs all night doesn't show up as an invoice.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="sec" id="build">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="eyebrow">what we built</span>
-          <h2>The system.</h2>
-        </div>
-        <div class="cs-prose" data-reveal>
+      <section class="sec" id="build">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <span class="eyebrow">what we built</span>
+            <h2>The system.</h2>
+          </div>
+          <div class="cs-prose" data-reveal>
           <p>A dedicated AI compute node serving open-weight language models behind one API, plus an image-generation studio, speech-to-text and text-to-speech, and a private meta-search engine.</p>
           <p>On top of it, a hybrid routing layer: local models handle the volume, and frontier cloud models are pulled in only for the tasks that genuinely need them. Running it for real also taught us the failure modes — the stack now has memory guardrails so one heavy job can't take the box down.</p>
-        </div>
-        <div class="facts" data-reveal>
+          </div>
+          <div class="facts" data-cs-evidence="rack" data-reveal>
           <div class="fact"><span class="k">LLM serving</span><p>Open-weight models behind one consistent API for every product.</p></div>
           <div class="fact"><span class="k">Image & speech</span><p>Generation, transcription, and voice — all on-prem.</p></div>
           <div class="fact"><span class="k">Hybrid brain</span><p>A router that picks local vs cloud per task, so cost follows value.</p></div>
           <div class="fact"><span class="k">Guardrails</span><p>Memory and load protection earned the hard way, in production.</p></div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="sec" id="outcome">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="eyebrow">the outcome</span>
-          <h2>What changed.</h2>
-        </div>
-        <div class="cs-prose" data-reveal>
+      <section class="sec" id="outcome">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <span class="eyebrow">the outcome</span>
+            <h2>What changed.</h2>
+          </div>
+          <div class="cs-prose" data-reveal>
           <p>Every AI feature we ship — Voxelburg's residents, the ops fleet, the assistants — runs on this stack. Fixed costs, no rate-limit surprises, and data that stays home by default.</p>
-        </div>
-        <div class="cs-pn" data-reveal>
-          <a href="/case-studies/demo-pipeline">← CS·03 — The demo pipeline</a>
+          </div>
+          <div class="cs-pn" data-reveal>
+            <a href="/case-studies/demo-pipeline">← CS·03 — The demo pipeline</a>
           <a href="/case-studies">All case studies</a>
           <a href="/case-studies/client-radar">CS·05 — Client Radar →</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </div>
 

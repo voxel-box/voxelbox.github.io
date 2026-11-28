@@ -338,6 +338,25 @@ STUDIES = [  # oldest first; rendered newest-first on the hub
 ]
 
 
+# Compose each study around the way its system works.
+LAYOUTS = {
+    # slug: (hero, article, evidence)
+    "community-game-servers": ("console", "board", "cluster"),
+    "custom-prints": ("plate", "spread", "steps"),
+    "demo-pipeline": ("masthead", "rail", "pipeline"),
+    "self-hosted-ai": ("console", "feature", "rack"),
+    "client-radar": ("scan", "comparison", "pipeline"),
+    "discord-assistant": ("portal", "spread", "threads"),
+    "mission-control": ("scan", "dashboard", "cluster"),
+    "the-fleet": ("portal", "rail", "ring"),
+    "network-edge": ("plate", "comparison", "rack"),
+    "voxelburg": ("masthead", "spread", "neighborhood"),
+    "studio-site": ("console", "feature", "neighborhood"),
+    "launch-os": ("plate", "board", "steps"),
+    "equestrian-events": ("masthead", "comparison", "lanes"),
+}
+
+
 def shared_shell() -> tuple[str, str]:
     """Keep generated pages in step with the homepage's static navigation."""
     homepage = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -361,7 +380,7 @@ def head(title, description, route):
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#100e17">
+  <meta name="theme-color" content="#101526">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <meta property="og:title" content="{title}">
@@ -374,17 +393,21 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/engine-20261030.css">
   <script type="module" src="/assets/engine-20261030.js"></script>
   <script src="/assets/studio-data-20261030.js" defer></script>
-  <link rel="stylesheet" href="/assets/flagship-20261128.css">
-  <link rel="stylesheet" href="/assets/flagship-case-studies-20261128.css">
-  <script type="module" src="/assets/flagship-20261128.js"></script>
+  <link rel="stylesheet" href="/assets/glass-20261128.css?v=layouts20261128">
+  <link rel="stylesheet" href="/assets/glass-case-studies-20261128.css?v=layouts20261128">
+  <script type="module" src="/assets/glass-20261128.js?v=motion20261128"></script>
+  <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=1">
+  <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
+  <script type="module" src="/assets/voxelbox-site-motion.js?v=1"></script>
 </head>
 """
 
 
-def open_page(title, description, route, page_type, header):
+def open_page(title, description, route, page_type, header, layout=None):
+    attrs = f' data-cs-layout="{layout}"' if layout else ""
     return (
         head(title, description, route)
-        + f'<body class="retained" data-flagship="{page_type}" data-route="{route}">'
+        + f'<body class="retained" data-flagship="{page_type}" data-route="{route}"{attrs}>'
         + '<a class="skip-link" href="#main">Skip to content</a>'
         + header.strip()
         + '\n<main id="main">'
@@ -394,6 +417,7 @@ def open_page(title, description, route, page_type, header):
 def render_detail(s, prev_s, next_s, header, footer):
     title = f"{html.unescape(s['title'].split(' — ')[0])} — Case Study | VoxelBox"
     route = f"case-studies/{s['slug']}"
+    hero, layout, evidence = LAYOUTS.get(s["slug"], ("masthead", "rail", "cluster"))
     tags = f'<span class="cs-tag cs-tag--live">{s["status"]}</span>' + "".join(
         f'<span class="cs-tag">{t}</span>' for t in s["tags"])
     problem = "\n".join(f"          <p>{p}</p>" for p in s["problem"])
@@ -412,15 +436,19 @@ def render_detail(s, prev_s, next_s, header, footer):
         pn.append(f'<a href="/case-studies/{next_s["slug"]}">CS·{next_s["num"]} — {html.escape(html.unescape(next_s["title"].split(" — ")[0]))} →</a>')
     pn_html = "\n          ".join(pn)
 
-    return f"""{open_page(title, s["summary"], route, "case-study", header)}
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">case study · CS·{s["num"]}</span>
-      <h1>{s["h1"]}</h1>
-      <p class="lead">{s["summary"]}</p>
-      <div class="cs-tags cs-hero-tags">{tags}</div>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/contact">Build something like this <span class="ar">→</span></a>{live_btn}
+    return f"""{open_page(title, s["summary"], route, "case-study", header, layout)}
+  <section class="page-hero" data-cs-hero="{hero}">
+    <div class="wrap cs-hero-content">
+      <div class="cs-heading">
+        <span class="eyebrow">case study · CS·{s["num"]}</span>
+        <h1>{s["h1"]}</h1>
+      </div>
+      <div class="cs-hero-details">
+        <p class="lead">{s["summary"]}</p>
+        <div class="cs-tags cs-hero-tags">{tags}</div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact">Build something like this <span class="ar">→</span></a>{live_btn}
+        </div>
       </div>
     </div>
   </section>
@@ -431,47 +459,49 @@ def render_detail(s, prev_s, next_s, header, footer):
       <a href="#build">The build</a>
       <a href="#outcome">The outcome</a>
     </nav>
-    <section class="sec" id="problem">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="eyebrow">the problem</span>
-          <h2>What we were handed.</h2>
-        </div>
-        <div class="cs-prose" data-reveal>
+    <div class="cs-chapters">
+      <section class="sec" id="problem">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <span class="eyebrow">the problem</span>
+            <h2>What we were handed.</h2>
+          </div>
+          <div class="cs-prose" data-reveal>
 {problem}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="sec" id="build">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="eyebrow">what we built</span>
-          <h2>The system.</h2>
-        </div>
-        <div class="cs-prose" data-reveal>
+      <section class="sec" id="build">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <span class="eyebrow">what we built</span>
+            <h2>The system.</h2>
+          </div>
+          <div class="cs-prose" data-reveal>
 {built}
-        </div>
-        <div class="facts" data-reveal>
+          </div>
+          <div class="facts" data-cs-evidence="{evidence}" data-reveal>
 {facts}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="sec" id="outcome">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <span class="eyebrow">the outcome</span>
-          <h2>What changed.</h2>
-        </div>
-        <div class="cs-prose" data-reveal>
+      <section class="sec" id="outcome">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <span class="eyebrow">the outcome</span>
+            <h2>What changed.</h2>
+          </div>
+          <div class="cs-prose" data-reveal>
 {outcome}
+          </div>
+          <div class="cs-pn" data-reveal>
+            {pn_html}
+          </div>
         </div>
-        <div class="cs-pn" data-reveal>
-          {pn_html}
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </div>
 
