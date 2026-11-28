@@ -361,7 +361,7 @@ def head(title, description, route):
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#100e17">
+  <meta name="theme-color" content="#101526">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <meta property="og:title" content="{title}">
@@ -374,9 +374,9 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/engine-20261030.css">
   <script type="module" src="/assets/engine-20261030.js"></script>
   <script src="/assets/studio-data-20261030.js" defer></script>
-  <link rel="stylesheet" href="/assets/flagship-20261128.css">
-  <link rel="stylesheet" href="/assets/flagship-case-studies-20261128.css">
-  <script type="module" src="/assets/flagship-20261128.js"></script>
+  <link rel="stylesheet" href="/assets/glass-20261128.css">
+  <link rel="stylesheet" href="/assets/glass-case-studies-20261128.css">
+  <script type="module" src="/assets/glass-20261128.js"></script>
 </head>
 """
 
