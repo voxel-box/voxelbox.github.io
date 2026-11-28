@@ -89,7 +89,9 @@ function init() {
   if (!("ResizeObserver" in window && "IntersectionObserver" in window)) return;
   const seed = [...label].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 721);
   setupScene(hero, style, seed);
-  if (Element.prototype.animate) animateContent(main, selector, shape, seed);
+  addReadingLine();
+  addLuster(main);
+  if (Element.prototype.animate) animateContent(main, selector, style[0], seed);
 }
 
 if (document.readyState === "complete") init();
@@ -129,6 +131,7 @@ function setupScene(hero, [shape, a, b], seed) {
   }
 
   function updateToggle() {
+    document.body.toggleAttribute("data-glass-paused", paused);
     toggle.hidden = media.matches;
     toggle.textContent = paused ? "Play motion" : "Pause motion";
   }
@@ -139,7 +142,7 @@ function setupScene(hero, [shape, a, b], seed) {
     catch { /* Motion control is still available for this page. */ }
     updateToggle();
     start();
-    if (paused) dispatchEvent(new Event("voxelbox-motion-pause"));
+    dispatchEvent(new Event("voxelbox-motion-change"));
   });
 
   hero.addEventListener("pointermove", event => {
@@ -174,13 +177,20 @@ function setupScene(hero, [shape, a, b], seed) {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     const compact = width < 700;
-    const x = width * (compact ? .82 : .78) + pointer.x * 58;
-    const y = height * .48 + pointer.y * 45;
+    const x = width * (compact ? .82 : .78) + pointer.x * 112;
+    const y = height * .48 + pointer.y * 72;
     const unit = Math.min(width * (compact ? .58 : .39), height * .82);
     context.save();
     context.translate(x, y);
     if (compact) context.globalAlpha = .64;
-    const phase = time * (.36 + seed % 11 * .036) + (seed % 150) / 70;
+    const phase = time * (.71 + seed % 11 * .048) + (seed % 150) / 70;
+    const drift = Math.sin(phase * .8) * unit * .39;
+    const light = context.createRadialGradient(drift, -unit * .1, 0, drift, -unit * .1, unit * .72);
+    light.addColorStop(0, a + "34");
+    light.addColorStop(.56, b + "22");
+    light.addColorStop(1, b + "00");
+    context.fillStyle = light;
+    context.fillRect(-unit * 1.2, -unit, unit * 2.4, unit * 2);
     drawOptic(context, shape, a, b, unit, phase, seed);
     context.restore();
     if (visible && !paused && !document.hidden) frame = requestAnimationFrame(render);
@@ -196,6 +206,7 @@ function setupScene(hero, [shape, a, b], seed) {
     paused = !motionAllowed();
     updateToggle();
     start();
+    dispatchEvent(new Event("voxelbox-motion-change"));
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(frame);
@@ -239,7 +250,7 @@ function drawPlanes(ctx, shape, a, b, size, time, seed, width) {
   const wafer = shape === "shutter";
   for (let index = 0; index < depth; index++) {
     const spacing = (index - (depth - 1) / 2);
-    const angle = (seed % 96 - 48) / 103 + Math.sin(time + index * .19) * .15;
+    const angle = (seed % 96 - 48) / 103 + Math.sin(time + index * .19) * .27;
     ctx.save();
     ctx.translate(spacing * size * .13, spacing * size * -.08);
     ctx.rotate(angle + (wafer ? spacing * .12 : .02 * spacing));
@@ -323,7 +334,11 @@ function drawWaves(ctx, shape, size, time, seed, width) {
 }
 
 function animateContent(main, selector, shape, seed) {
-  const nodes = [...main.querySelectorAll(selector)].slice(0, 14);
+  const groups = ".sec-head, section > h2, .process-section article, .contact-band h2, .detail-story, .server-join, .cs-block, .faq-item, .notice, .contact-band .button, .final .btn-row";
+  const nodes = [...new Set([
+    ...main.querySelectorAll(selector),
+    ...main.querySelectorAll(groups)
+  ])].slice(0, 52);
   if (!nodes.length && main.querySelector("h1")) nodes.push(main.querySelector("h1"));
   const animations = new Set();
   const positions = new Map(nodes.map((node, index) => [node, index]));
@@ -333,27 +348,89 @@ function animateContent(main, selector, shape, seed) {
       observer.unobserve(entry.target);
       if (!motionAllowed()) continue;
       const index = positions.get(entry.target);
-      const direction = (seed + index) % 2 ? 1 : -1;
-      const distance = direction * (11 + seed % 13);
-      const translation = (shape === "planes" || shape === "shutter")
-        ? distance + "px 8px"
-        : "0 " + Math.abs(distance) + "px";
-      const image = entry.target.tagName === "IMG";
-      const from = image ? { translate: translation, clipPath: "inset(0 0 9% 0)", opacity: .75 }
-        : { translate: translation, opacity: .78 };
-      const to = image ? { translate: "0 0", clipPath: "inset(0)", opacity: 1 }
-        : { translate: "0 0", opacity: 1 };
-      const animation = entry.target.animate([from, to], {
-        duration: 650 + seed % 220,
-        delay: Math.min(index, 4) * 73,
-        easing: "cubic-bezier(.18,.72,.16,1)"
+      const animation = entry.target.animate(entranceFrames(shape, seed, index, entry.target), {
+        duration: 850 + seed % 310,
+        delay: (index % 4) * 95,
+        easing: "cubic-bezier(.17,.68,.17,1)"
       });
       animations.add(animation);
       animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
     }
   }, { threshold: .14 });
   const stop = () => { animations.forEach(animation => animation.cancel()); };
-  addEventListener("voxelbox-motion-pause", stop);
+  addEventListener("voxelbox-motion-change", () => { if (!motionAllowed()) stop(); });
   media.addEventListener("change", () => { if (media.matches) stop(); });
   nodes.forEach(node => observer.observe(node));
+}
+
+
+function entranceFrames(shape, seed, index, element) {
+  const compact = innerWidth < 760;
+  const sign = (seed + index) % 2 ? 1 : -1;
+  const x = sign * (compact ? 11 : 32 + seed % 24);
+  const y = compact ? 22 : 33 + seed % 24;
+  const image = element.tagName === "IMG" || element.matches(".arcade-art,.detail-image,.ed-game-art");
+  const lights = {
+    planes: [x + "px 13px", ".96", ".5deg"],
+    shutter: [x + "px 0", ".94", sign * 2 + "deg"],
+    prism: ["0 " + y + "px", ".91", sign * 1.7 + "deg"],
+    echo: ["0 " + y * .57 + "px", ".93", "0deg"],
+    iris: ["0 " + y * .72 + "px", ".94", "0deg"],
+    tide: [x * .5 + "px " + y + "px", ".97", "0deg"],
+    ribbon: [x + "px " + y * .68 + "px", ".96", sign * 1.4 + "deg"]
+  };
+  const [translate, scale, rotate] = lights[shape];
+  if (image) {
+    const firstClip = index % 2 ? "inset(0 14% 0 0 round 16px)" : "inset(0 0 19% 0 round 16px)";
+    return [
+      { translate, scale: "1.065", clipPath: firstClip, opacity: .66, filter: "saturate(.58)" },
+      { translate: "0 0", scale: "1", clipPath: "inset(0)", opacity: 1, filter: "saturate(1)" }
+    ];
+  }
+  return [{ translate, scale, rotate, opacity: .64 }, { translate: "0 0", scale: "1", rotate: "0deg", opacity: 1 }];
+}
+
+function addReadingLine() {
+  const line = document.createElement("span");
+  line.className = "glass-reading-line";
+  line.setAttribute("aria-hidden", "true");
+  document.body.append(line);
+  let frame = 0;
+  const render = () => {
+    frame = 0;
+    const scroller = document.scrollingElement;
+    const height = scroller.scrollHeight - scroller.clientHeight;
+    const progress = height > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / height)) : 0;
+    line.style.setProperty("--glass-progress", progress.toFixed(4));
+  };
+  const schedule = () => {
+    if (!frame && motionAllowed()) frame = requestAnimationFrame(render);
+  };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule, { passive: true });
+  addEventListener("voxelbox-motion-change", schedule);
+  schedule();
+}
+
+function addLuster(main) {
+  const targets = main.querySelectorAll(".cs, .server-card, .project-picture, .arcade-feature, .card, .fact, .launch-package");
+  for (const target of [...targets].slice(0, 24)) {
+    if (!target.clientWidth) continue;
+    const glint = document.createElement("span");
+    glint.className = "glass-luster";
+    glint.setAttribute("aria-hidden", "true");
+    target.dataset.glassLuster = "";
+    target.append(glint);
+    let pending = false;
+    target.addEventListener("pointermove", event => {
+      if (pending || event.pointerType !== "mouse" || !motionAllowed()) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        const rect = target.getBoundingClientRect();
+        glint.style.setProperty("--glass-light-x", ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + "%");
+        glint.style.setProperty("--glass-light-y", ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + "%");
+      });
+    }, { passive: true });
+  }
 }

@@ -698,3 +698,58 @@
 @media (prefers-reduced-motion: reduce) {
   .gh-hero-project:hover, .gh-hero-project:focus-visible { transform: none; }
 }
+
+.gh-motion {
+  margin-bottom: 9px;
+  min-height: 40px;
+  padding-inline: 13px;
+  color: #edf1ff;
+  border: 1px solid #cceaff63;
+  border-radius: 40px;
+  background: #13172bc7;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.gh-motion:hover { background: #344168; }
+.gh-motion[hidden] { display: none; }
+
+@media (min-width: 1000px) {
+  .gh-feature { display: grid; grid-template-columns: minmax(0,.60fr) minmax(0,1.40fr); gap: 26px clamp(24px,5vw,78px); }
+  .gh-feature .gh-section-line { display: block; align-self: start; grid-row: span 2; }
+  .gh-feature .gh-section-line h2 { max-width: 8ch; }
+  .gh-feature .gh-section-line > a { margin-top: 17px; }
+  .gh-feature .gh-lead-spread { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); }
+  .gh-feature .gh-lead-spread > :nth-child(2) { margin-top: 62px; }
+  .gh-feature .gh-small-spread { margin-top: 0; }
+  .gh-feature .gh-small-spread .gh-project:nth-child(2) { margin-top: 29px; }
+}
+@media (max-width: 680px) {
+  .gh-motion { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gh-project[data-gh-revealed] .gh-image {
+    animation: gh-project-prism .95s cubic-bezier(.2,.73,.25,1) both;
+  }
+  .gh-index a[data-gh-revealed] {
+    animation: gh-index-dock .8s cubic-bezier(.2,.73,.25,1) both;
+  }
+  .official-showcase-card[data-gh-revealed] {
+    animation: gh-world-pulse .88s cubic-bezier(.18,.65,.22,1) both;
+  }
+  .gh-next[data-gh-revealed] .gh-next-links {
+    animation: gh-project-prism .95s cubic-bezier(.2,.73,.25,1) both;
+  }
+  @keyframes gh-project-prism {
+    from { clip-path: inset(0 0 17% 0 round 14px); transform: translateY(27px) scale(.975); filter: saturate(.65); }
+    to { clip-path: inset(0); transform: translateY(0) scale(1); filter: saturate(1); }
+  }
+  @keyframes gh-index-dock {
+    from { transform: translateX(24px); opacity: .68; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes gh-world-pulse {
+    from { transform: translateY(24px) scale(.94); box-shadow: inset 0 0 38px #c5e6ff45; }
+    to { transform: translateY(0) scale(1); }
+  }
+}

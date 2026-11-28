@@ -1,0 +1,522 @@
+/* Project pages lead with the actual work, while server guides lead with the join flow. */
+.ld-work,
+.ld-server {
+  --ld-space: clamp(1.15rem, 4.5vw, 4.5rem);
+  --ld-text: #e2ebf9;
+}
+.ld-work .ld-back,
+.ld-server .ld-back { min-height: 44px; align-self: start; color: var(--glass-ink); }
+.ld-work .ld-kicker,
+.ld-server .ld-kicker {
+  margin-top: 1.25rem;
+  color: var(--glass-color);
+  font-size: .76rem;
+  letter-spacing: .115em;
+  text-transform: uppercase;
+}
+.ld-work .ld-lead,
+.ld-server .ld-lead {
+  max-width: 36ch;
+  color: var(--ld-text);
+  font-size: clamp(1rem, 1.65vw, 1.38rem);
+  line-height: 1.55;
+}
+.ld-work .ld-action,
+.ld-server .ld-join-cta { margin-top: 1.35rem; }
+.ld-work .ld-copy,
+.ld-server .ld-copy { min-width: 0; align-self: center; }
+
+/* NADIR: the expedition manifest sits beside a submerged viewing window. */
+[data-flagship="work-detail"] .ld-dive .ld-work-hero {
+  display: grid;
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  align-items: center;
+  gap: var(--ld-space);
+  padding-bottom: clamp(4.4rem, 9vw, 9rem);
+  background:
+    radial-gradient(ellipse at 85% 8%, #26789789, transparent 62%),
+    linear-gradient(154deg, #07152c 20%, #0a3451);
+}
+.ld-dive .ld-dive-display {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(.45rem, 1.4vw, 1.4rem);
+  border: 1px solid #a0eeff64;
+  border-radius: 24px 24px 38px 38px;
+  background: linear-gradient(170deg, #89e6fb3c, #1c456660);
+  box-shadow: 0 28px 54px #041527a8, inset 0 1px #d5f7ff95;
+}
+[data-flagship="work-detail"] .ld-work .ld-image { margin: 0; }
+[data-flagship="work-detail"] .ld-dive .ld-image {
+  padding: 0;
+  border: 0;
+  border-radius: 12px 12px 27px 27px;
+  box-shadow: none;
+  overflow: hidden;
+}
+[data-flagship="work-detail"] .ld-dive .ld-image img {
+  aspect-ratio: 1.4;
+  object-position: 47% center;
+  border-radius: 0;
+}
+.ld-dive .ld-dive-display::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: 9% 0 auto;
+  height: 1px;
+  background: #a6edfe7a;
+  box-shadow: 0 0 25px 6px #50d9ff49;
+}
+[data-flagship="work-detail"] .ld-work .ld-work-story {
+  align-items: start;
+  padding: clamp(3.6rem, 7vw, 8rem) var(--glass-gutter);
+}
+.ld-dive-story .ld-side-label { color: var(--glass-blue); }
+.ld-work .ld-text p + p { margin-top: 1rem; }
+
+/* Fable: an art-directed magazine spread with a wide plate and narrow editorial margin. */
+[data-flagship="work-detail"] .ld-folio .ld-work-hero {
+  background:
+    radial-gradient(ellipse at 16% 81%, #414f8775, transparent 45%),
+    radial-gradient(ellipse at 91% 22%, #8a407e78, transparent 65%), #14162c;
+}
+.ld-folio .ld-folio-mast {
+  text-align: center;
+  border-bottom: 1px solid #e6c7ff40;
+  margin-bottom: clamp(1rem, 3vw, 3rem);
+  padding-bottom: clamp(1.25rem, 3vw, 3.15rem);
+}
+[data-flagship="work-detail"] .ld-folio .ld-folio-mast h1 {
+  max-width: none;
+  margin-inline: auto;
+  font-size: clamp(3.7rem, 10vw, 9.7rem);
+}
+.ld-folio .glass-motif { opacity: .42; }
+.ld-folio .ld-folio-spread {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr);
+  gap: clamp(1.35rem, 4vw, 4rem);
+  align-items: center;
+}
+[data-flagship="work-detail"] .ld-folio .ld-image {
+  padding: 0;
+  border-radius: 8px 30px 8px 30px;
+  overflow: hidden;
+  border-color: #eabaff9c;
+}
+[data-flagship="work-detail"] .ld-folio .ld-image img { border-radius: 0; aspect-ratio: 1.63; }
+.ld-folio .ld-folio-margin {
+  padding: clamp(1.2rem, 3vw, 3.4rem) 0 clamp(1.2rem, 3vw, 3.4rem) clamp(1.1rem, 3.2vw, 3.5rem);
+  border-left: 1px solid #e9cff76c;
+  background: linear-gradient(90deg,#211931b0,transparent);
+}
+.ld-folio .ld-folio-margin .ld-kicker { margin-top: 0; }
+.ld-folio .ld-folio-margin h2 { margin: .85rem 0; font-size: clamp(2rem, 3.65vw, 4.1rem); }
+.ld-folio .ld-folio-margin p:not(.mono) { color: var(--ld-text); font-size: clamp(.95rem,1.3vw,1.11rem); }
+.ld-folio .ld-folio-margin p:not(.mono) + p { margin-top: .75rem; }
+
+/* CommonGround: a planning-map hero with a readable glass caption over a real city. */
+[data-flagship="work-detail"] .ld-map .ld-work-hero {
+  display: grid;
+  align-items: end;
+  min-height: clamp(500px, 58vw, 865px);
+  background: #081c24;
+}
+[data-flagship="work-detail"] .ld-map .ld-work-hero > .ld-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+[data-flagship="work-detail"] .ld-map .ld-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  aspect-ratio: auto;
+  object-position: 51% center;
+}
+.ld-map .ld-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,#092323dc,#0923231f 75%),
+    linear-gradient(90deg,#092323ed 0%,#09232399 43%,transparent 76%);
+}
+.ld-map .ld-map-card {
+  width: min(100%,49rem);
+  min-width: 0;
+  padding: clamp(1.15rem, 4.5vw, 4rem);
+  border: 1px solid #c7f9ec68;
+  border-left: 4px solid #b2f2c5;
+  border-radius: 5px 23px 23px 5px;
+  background: #0e2a2bed;
+  box-shadow: 0 22px 54px #03141465;
+  backdrop-filter: blur(15px);
+}
+[data-flagship="work-detail"] .ld-map .ld-map-card h1 { font-size: clamp(2rem,5.35vw,6.1rem); }
+.ld-map .ld-map-story { grid-template-columns: minmax(0,1fr) minmax(0,.83fr); gap: var(--ld-space); }
+
+/* Cretaceous: a park exhibit with a framed capture and its adjacent field guide. */
+[data-flagship="work-detail"] .ld-exhibit .ld-work-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) minmax(0,.6fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  background: radial-gradient(ellipse at 9% 38%, #976b4499, transparent 64%), linear-gradient(110deg,#292430,#271d2d);
+}
+.ld-exhibit .ld-exhibit-visual {
+  padding: clamp(.7rem, 2.3vw, 2.45rem);
+  border-radius: 50% 50% 22px 22px / 18% 18% 22px 22px;
+  border: 1px solid #ffdfb78c;
+  background: linear-gradient(146deg,#ffd2a446,#3e263ec7 76%);
+}
+[data-flagship="work-detail"] .ld-exhibit .ld-image {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 50% 50% 10px 10px / 12% 12% 10px 10px;
+  overflow: hidden;
+}
+[data-flagship="work-detail"] .ld-exhibit .ld-image img { aspect-ratio: 1.45; border-radius: 0; }
+[data-flagship="work-detail"] .ld-exhibit .ld-exhibit-guide h1 { font-size: clamp(3.1rem, 6.2vw,7.2rem); }
+[data-flagship="work-detail"] .ld-exhibit .ld-exhibit-story {
+  display: block;
+  background: radial-gradient(ellipse at 50% 0%, #6c4d4471, transparent 80%);
+}
+.ld-exhibit .ld-exhibit-story .ld-text { width: min(100%, 58rem); margin-inline: auto; text-align: center; }
+
+/* Server guide basics. Lists, terms and addresses remain in the page markup. */
+.ld-server .ld-server-hero { min-width: 0; }
+.ld-server .ld-join {
+  width: min(calc(100% - 2 * var(--glass-gutter)), 84rem);
+  max-width: none;
+  margin: clamp(1.05rem,3vw,3.1rem) auto 0;
+  padding: clamp(1.15rem,3.8vw,3.75rem);
+}
+.ld-server .ld-join h2 { font-size: clamp(2.15rem, 4.5vw,4.4rem); }
+.ld-server .ld-join .text-link { margin-top: .9rem; }
+.ld-server .ld-join .ld-steps { list-style: none; padding: 0; margin: 1.3rem 0; counter-reset: glass-step; }
+.ld-server .ld-steps li {
+  counter-increment: glass-step;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1rem 1rem 3.65rem;
+  line-height: 1.58;
+  color: var(--ld-text);
+}
+.ld-server .ld-steps li + li { margin-top: .7rem; }
+.ld-server .ld-steps li::before {
+  content: counter(glass-step, decimal-leading-zero);
+  position: absolute;
+  inset: 1.14rem auto auto .9rem;
+  color: var(--glass-color);
+  font: 700 .86rem / 1 var(--glass-mono);
+}
+.ld-server .ld-connect-note {
+  width: fit-content;
+  padding: .52rem .85rem;
+  border: 1px solid #ffdbaa5a;
+  border-radius: 5px 13px 13px 5px;
+  background: #443421;
+  color: #ffe2b2;
+  font-size: .9rem;
+}
+.ld-server .ld-join-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .85rem;
+}
+.ld-server .server-address { min-width: 0; }
+.ld-server .server-address code { font-size: clamp(.89rem,1.5vw,1.18rem); line-height: 1.45; }
+.ld-server .server-address > span { color: #bbd3ec; font-size: .7rem; letter-spacing: .075em; }
+
+/* Paladise: a shoreline masthead and central address dock. */
+[data-flagship="server-detail"] .ld-shore .ld-server-hero {
+  text-align: center;
+  padding-bottom: clamp(4.4rem,9vw,9rem);
+  background: radial-gradient(ellipse at 50% 95%, #3068619a, transparent 53%),
+    radial-gradient(ellipse at 80% 20%, #25628b92, transparent 65%), linear-gradient(172deg,#0c2339,#123348);
+}
+.ld-shore .ld-copy :is(h1,.ld-lead) { margin-inline: auto; }
+[data-flagship="server-detail"] .ld-shore .ld-join {
+  max-width: 59rem;
+  border-radius: 33px;
+  background: linear-gradient(150deg,#2b5f66c9,#253b5b 67%);
+}
+.ld-shore .ld-address-dock {
+  margin: 1.65rem 0;
+  border-block: 1px solid #aeefe850;
+  background: #95e3eb0a;
+}
+.ld-shore .ld-address-dock .server-address { width: fit-content; margin: .25rem auto; border: 0; text-align: center; }
+.ld-shore .ld-address-dock code { color: #cbf9ed; font-size: clamp(1rem, 2.7vw,1.8rem); }
+.ld-shore .ld-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.ld-shore .ld-steps li { margin: 0; border-left: 1px solid #a2f9ed73; }
+.ld-shore .ld-join-end { text-align: end; }
+
+/* Embervale: a refuge offset against a narrow, stair-stepped join column. */
+.ld-refuge .ld-server-split {
+  display: grid;
+  grid-template-columns: minmax(0,1.13fr) minmax(0,.87fr);
+  align-items: center;
+  gap: 0;
+  margin-right: var(--glass-gutter);
+  padding-block: clamp(1.3rem,4vw,5rem);
+}
+[data-flagship="server-detail"] .ld-refuge .ld-server-hero {
+  padding-inline-end: clamp(2rem,4vw,5rem);
+  border-bottom-color: transparent;
+  border-radius: 0 30px 30px 0;
+  background: radial-gradient(ellipse at 68% 40%, #9d5b5366, transparent 61%), #1b2035;
+}
+[data-flagship="server-detail"] .ld-refuge .ld-join {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0 -1rem;
+  width: calc(100% + 1rem);
+  background: linear-gradient(155deg,#633b50,#322b46 64%);
+}
+.ld-refuge .glass-motif { opacity: .53; }
+.ld-refuge .ld-steps li { border-top: 1px solid #ffcca15e; }
+.ld-refuge .ld-steps li:nth-child(2) { margin-left: 1.3rem; }
+
+/* FICSIT: a connection console above a numbered assembly sequence. */
+[data-flagship="server-detail"] .ld-assembly .ld-server-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+  align-items: center;
+  gap: var(--ld-space);
+  background: repeating-linear-gradient(90deg,#ffe7a710 0 1px,transparent 1px 52px), linear-gradient(140deg,#262029,#50394499);
+}
+.ld-assembly .ld-console {
+  padding: clamp(1.2rem,3vw,3.16rem);
+  border: 1px solid #ffdaba84;
+  border-top: 4px solid #ffd4a0;
+  border-radius: 5px;
+  background: linear-gradient(144deg,#594436d9,#373149f1);
+}
+.ld-assembly .ld-console .server-address { margin: 0; padding: 0 0 1rem; border: 0; border-bottom: 1px solid #e4c09355; }
+.ld-assembly .ld-console .ld-join-cta { margin-top: .7rem; }
+[data-flagship="server-detail"] .ld-assembly .ld-join { border-radius: 8px; background: #252b40; }
+.ld-assembly .ld-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem; }
+.ld-assembly .ld-steps li { margin: 0; border: 1px solid #f6c68b67; border-left: 3px solid #f6c68b; background: #f8c98712; }
+
+/* Deadfall: the route caveat and endpoint stay visible at the checkpoint. */
+[data-flagship="server-detail"] .ld-checkpoint .ld-server-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+  align-items: center;
+  row-gap: .7rem;
+  column-gap: var(--ld-space);
+  background: radial-gradient(ellipse at 92% 64%, #52684d7f, transparent 60%), linear-gradient(147deg,#101c22,#252638);
+}
+.ld-checkpoint .ld-server-hero > .ld-back { justify-self: start; grid-column: 1 / -1; }
+.ld-checkpoint .ld-checkpoint-pane {
+  align-self: end;
+  padding: clamp(1.2rem,3vw,2.5rem);
+  border-left: 3px solid #b7d49c;
+  background: linear-gradient(145deg,#425448bb,#223737d9);
+  border-radius: 0 20px 20px 0;
+}
+.ld-checkpoint .ld-checkpoint-pane .server-address { margin-bottom: 0; }
+[data-flagship="server-detail"] .ld-checkpoint .ld-join {
+  display: grid;
+  grid-template-columns: minmax(0,.66fr) minmax(0,1.34fr);
+  gap: var(--ld-space);
+  align-items: start;
+  background: #232f3a;
+}
+.ld-checkpoint .ld-join .ld-steps { margin: 0; border-inline-start: 1px solid #a1caa872; }
+.ld-checkpoint .ld-steps li { border-bottom: 1px solid #a1caa84a; }
+
+/* Bloodmoor: an eclipse masthead with the access warning kept beside the steps. */
+[data-flagship="server-detail"] .ld-eclipse .ld-server-hero {
+  text-align: center;
+  padding-bottom: clamp(4.5rem,9vw,9rem);
+  background: radial-gradient(ellipse at 50% 48%, #632e4c9e, transparent 63%), linear-gradient(180deg,#22172a,#17182e);
+}
+.ld-eclipse .ld-copy { display: flex; align-items: center; flex-direction: column; }
+.ld-eclipse .ld-copy .ld-back { align-self: center; }
+.ld-eclipse .ld-copy .ld-lead { max-width: 32rem; }
+[data-flagship="server-detail"] .ld-eclipse .ld-join {
+  position: relative;
+  z-index: 1;
+  max-width: 65rem;
+  margin-top: clamp(-4rem, -3vw, -1rem);
+  background: linear-gradient(153deg,#58354d,#2e2944 67%);
+  border-radius: 50px 50px 12px 12px;
+}
+.ld-eclipse .ld-steps li { border-bottom: 1px solid #ffd3cb54; }
+.ld-eclipse .ld-gate { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ld-eclipse .ld-gate .server-address { margin: 0; flex: 1 1 16rem; }
+
+/* Chernarus: a dispatch sheet places field instructions and access note side by side. */
+[data-flagship="server-detail"] .ld-dispatch .ld-server-hero {
+  padding-bottom: clamp(3.1rem,6vw,6rem);
+  background: linear-gradient(154deg,#426b636b,#27364b 68%), #1c2636;
+}
+.ld-dispatch .ld-dispatch-head {
+  display: grid;
+  grid-template-columns: minmax(0,1.22fr) minmax(0,.78fr);
+  align-items: end;
+  gap: var(--ld-space);
+}
+.ld-dispatch .ld-dispatch-head > :last-child {
+  padding: clamp(.9rem,2.5vw,2.2rem);
+  border: 1px solid #bcebd548;
+  border-radius: 14px;
+  background: #17293ce6;
+}
+[data-flagship="server-detail"] .ld-dispatch .ld-dispatch-head h1 { margin-bottom: 0; font-size: clamp(3.6rem,7vw,7.45rem); }
+[data-flagship="server-detail"] .ld-dispatch .ld-join {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+  align-items: center;
+  gap: var(--ld-space);
+  border-radius: 2px 23px 23px 2px;
+  background: linear-gradient(147deg,#315052,#273547);
+}
+.ld-dispatch .ld-steps li { border-top: 1px solid #b7ead45f; }
+.ld-dispatch .ld-dispatch-side { padding-left: clamp(1rem,3vw,2.4rem); border-left: 1px solid #b7ead46a; }
+
+/* Valheim: a ridge horizon above a two-part invitation. */
+[data-flagship="server-detail"] .ld-ridge .ld-server-hero {
+  min-height: clamp(490px,42vw,680px);
+  display: grid;
+  align-items: end;
+  background: linear-gradient(167deg,#20334b,#1a263b 56%,#101d30);
+}
+.ld-ridge .ld-ridge-line {
+  position: absolute !important;
+  inset: 28% 0 0 20%;
+  z-index: 0 !important;
+  background: linear-gradient(147deg,#a0c8ec4c,#3550702b);
+  clip-path: polygon(0 92%,13% 74%,25% 74%,35% 31%,51% 64%,68% 7%,82% 63%,100% 42%,100% 100%,0 100%);
+  pointer-events: none;
+}
+[data-flagship="server-detail"] .ld-ridge .ld-join { border-radius: 8px 32px 8px 32px; background: #243b53; }
+.ld-ridge .ld-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.05rem; }
+.ld-ridge .ld-steps li { margin: 0; background: #c5e6ff12; border-top: 1px solid #b0d5fa80; }
+
+/* Windrose: two conjoined chart panes and an invitation route down the panel. */
+.ld-chart .ld-chart-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);
+  align-items: stretch;
+  margin: clamp(1.2rem, 4vw, 4.6rem) var(--glass-gutter) 0;
+  border: 1px solid #a4ddf45d;
+  border-radius: 34px;
+  overflow: clip;
+  background: #1f344e74;
+}
+[data-flagship="server-detail"] .ld-chart .ld-server-hero {
+  display: grid;
+  align-items: center;
+  padding-inline: clamp(1.3rem,4vw,4.3rem);
+  border-bottom: 0;
+  background: radial-gradient(ellipse at 82% 30%, #3871937c, transparent 66%), linear-gradient(175deg,#183049,#1c233c);
+}
+[data-flagship="server-detail"] .ld-chart .ld-join {
+  align-self: center;
+  margin: var(--ld-space) 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid #abd7ef67;
+  background: none;
+  box-shadow: none;
+}
+.ld-chart .glass-motif { opacity: .58; }
+.ld-chart .ld-steps li { margin: 0 0 0 1rem; border-left: 1px dashed #9cddfa95; }
+.ld-chart .ld-steps li::before { color: #c0ecfb; }
+
+@media (max-width: 760px) {
+  [data-flagship] .ld-work .ld-work-hero,
+  .ld-folio .ld-folio-spread,
+  .ld-server :is(.ld-server-split,.ld-dispatch-head,.ld-chart-stage),
+  [data-flagship] .ld-server :is(.ld-server-hero,.ld-join),
+  .ld-server .ld-steps {
+    grid-template-columns: minmax(0,1fr);
+  }
+  [data-flagship="work-detail"] .ld-dive .ld-work-hero,
+  [data-flagship="work-detail"] .ld-exhibit .ld-work-hero { padding-bottom: 5rem; }
+  .ld-work .ld-copy { order: 0; }
+  .ld-exhibit .ld-exhibit-visual { order: 1; }
+  .ld-folio .ld-folio-margin { padding: 1.25rem 0 0; border-left: 0; border-top: 1px solid #e9cff76c; }
+  [data-flagship="work-detail"] .ld-map .ld-work-hero { min-height: 0; padding-bottom: 1.3rem; }
+  [data-flagship="work-detail"] .ld-map .ld-work-hero > .ld-image { position: relative; margin: 0 0 -2.8rem; border-radius: 15px 15px 0 0; }
+  [data-flagship="work-detail"] .ld-map .ld-image img { aspect-ratio: 1.2; }
+  .ld-map .ld-image::after { background: linear-gradient(0deg,#092323db,transparent 72%); }
+  .ld-folio .ld-folio-margin { background: none; }
+  .ld-server .ld-join { margin-top: 1rem; }
+  .ld-refuge .ld-server-split { margin: 0; padding-top: 0; }
+  [data-flagship="server-detail"] .ld-refuge .ld-server-hero { border-radius: 0; }
+  [data-flagship="server-detail"] .ld-refuge .ld-join { margin: 1rem auto 0; width: calc(100% - 2 * var(--glass-gutter)); }
+  [data-flagship="server-detail"] .ld-chart .ld-join { margin: 0; border-left: 0; border-top: 1px solid #abd7ef67; }
+  .ld-dispatch .ld-dispatch-side { padding: 1rem 0 0; border-left: 0; border-top: 1px solid #b7ead46a; }
+  [data-flagship="server-detail"] .ld-dispatch .ld-dispatch-head h1 { font-size: clamp(3.1rem,12vw,5.8rem); }
+  .ld-shore .ld-join-heading { gap: .5rem; }
+}
+
+/* Scroll-linked accents remain static without support, reduced motion, or site motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:not([data-glass-paused]) main[data-glass-motion].ld-work .ld-image {
+      animation: ld-frame-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
+    }
+    body:not([data-glass-paused]) main[data-glass-motion].ld-dive .ld-dive-display::after {
+      animation: ld-waterline linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 66%;
+    }
+    body:not([data-glass-paused]) main[data-glass-motion].ld-folio .ld-image { --ld-angle: -3deg; }
+    body:not([data-glass-paused]) main[data-glass-motion].ld-exhibit .ld-image { --ld-angle: 2.5deg; }
+    body:not([data-glass-paused]) main[data-glass-motion].ld-map .ld-image {
+      animation: ld-map-survey linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    body:not([data-glass-paused]) main[data-glass-motion] :is(.ld-join,.ld-console,.ld-checkpoint-pane,.ld-work-story) [data-detail-move],
+    body:not([data-glass-paused]) main[data-glass-motion].ld-server :is(.ld-console,.ld-checkpoint-pane)[data-detail-move] {
+      animation: ld-join-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 29%;
+    }
+    .ld-shore { --ld-slide: -22px; }
+    .ld-refuge { --ld-slide: 25px; }
+    .ld-assembly { --ld-slide: -35px; }
+    .ld-checkpoint { --ld-slide: 19px; }
+    .ld-eclipse { --ld-slide: -17px; }
+    .ld-dispatch { --ld-slide: 26px; }
+    .ld-ridge { --ld-slide: 28px; }
+    .ld-chart { --ld-slide: -29px; }
+  }
+}
+@keyframes ld-frame-reveal {
+  from { transform: translateY(25px) rotate(var(--ld-angle,0deg)) scale(.95); }
+  to { transform: none; }
+}
+@keyframes ld-map-survey {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.13); }
+}
+@keyframes ld-waterline {
+  from { translate: 0 0; opacity: .25; }
+  35% { opacity: 1; }
+  to { translate: 0 110px; opacity: .2; }
+}
+@keyframes ld-join-in {
+  from { translate: 0 var(--ld-slide,24px); opacity: .8; }
+  to { translate: 0 0; opacity: 1; }
+}

@@ -417,3 +417,41 @@ body[data-flagship="agency"] {
     scroll-behavior: auto !important;
   }
 }
+
+.glass-reading-line {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 22;
+  transform: scaleX(var(--glass-progress, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg,var(--glass-blue),var(--glass-violet),var(--glass-apricot));
+  box-shadow: 0 0 13px #b0ecfd90;
+  pointer-events: none;
+}
+
+[data-glass-luster] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.glass-luster {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--glass-light-x,50%) var(--glass-light-y,50%), #e3efff3d, #d6bbfa13 34%, transparent 65%);
+  transition: opacity .35s ease;
+}
+[data-glass-luster]:is(:hover,:focus-within) > .glass-luster { opacity: 1; }
+
+body[data-glass-paused] *,
+body[data-glass-paused] *::before,
+body[data-glass-paused] *::after {
+  animation-duration: .001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+}
+body[data-glass-paused] :is(.glass-reading-line,.glass-luster) { display: none; }
