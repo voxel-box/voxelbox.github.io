@@ -629,53 +629,6 @@
   .gh-prism, .gh-aurora { transform: none; }
 }
 
-.gh-hero-project {
-  position: absolute;
-  right: var(--gh-padding);
-  bottom: 34px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 8px 14px 8px 8px;
-  border: 1px solid #eeebff78;
-  border-radius: 17px;
-  background: linear-gradient(136deg, #59547baa, #28274ccb);
-  box-shadow: 0 15px 38px #0b10279c, inset 0 1px 0 #e7e5ff54;
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  color: var(--gh-ink);
-  transition: transform .3s, background .3s, border-color .3s;
-}
-
-.gh-hero-project:hover,
-.gh-hero-project:focus-visible {
-  border-color: var(--gh-lilac);
-  background: linear-gradient(136deg, #77618ad9, #423b62f2);
-  transform: translateY(-4px);
-}
-
-.gh-hero-project img {
-  flex: 0 0 auto;
-  width: 57px;
-  height: 45px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.gh-hero-project small,
-.gh-hero-project strong { display: block; }
-.gh-hero-project small { font-size: .71rem; color: var(--gh-muted); }
-.gh-hero-project strong { color: var(--gh-ink); letter-spacing: -.035em; }
-.gh-hero-arrow { padding-left: .4rem; color: var(--gh-ice); }
-
-@media (max-width: 825px) {
-  .gh-hero-project { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gh-hero-project:hover, .gh-hero-project:focus-visible { transform: none; }
-}
-
 .gh-motion {
   margin-bottom: 9px;
   min-height: 40px;
@@ -706,7 +659,7 @@
 
 .glass-home:not([data-gh-motion-active]) :is(
   .gh-intro-copy, .gh-prism img, .gh-aurora, .gh-project, .gh-image img,
-  .gh-hero-project, .gh-button, .gh-index a, .gh-arrow
+  .gh-button, .gh-index a, .gh-arrow
 ) {
   animation: none;
   transition: none;
