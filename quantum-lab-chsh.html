@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Bell pair exceeded the classical limit | VoxelBox Quantum Lab</title>
+<meta name="description" content="VoxelBox Quantum Lab measures a CHSH score above the classical limit on IBM quantum hardware.">
+<meta name="theme-color" content="#f3f1e8">
+<link rel="canonical" href="https://voxelbox.org/quantum-lab-chsh">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/quantum-lab-20261120.css">
+<link rel="stylesheet" href="/assets/flagship-20261128.css"><script type="module" src="/assets/flagship-20261128.js"></script></head>
+<body data-flagship="article" data-route="quantum-lab-chsh" class="ql-page">
+<header class="ql-top"><a href="/home#quantum-lab">← VoxelBox Quantum Lab</a></header>
+<main><article class="ql-article">
+<h1>Our Bell pair exceeded the classical limit</h1>
+<p><em>VoxelBox Quantum Lab · November 20, 2026</em></p>
+<p>Our <a href="/quantum-lab">first hardware experiment</a> showed that changing how we measure two qubits can reveal a difference between a Bell pair and a classical mixture. This time, we used four combinations of measurement settings to ask a sharper question. Could the Bell pair’s correlations exceed the classical limit?</p>
+<p>On IBM’s <code>ibm_fez</code> quantum processor, we measured a <strong>CHSH score of 2.6465</strong>. The classical limit is <strong>2.0000</strong>.</p>
+<h2>How four measurements turn into one score</h2>
+<p>We prepared the same Bell pair for each circuit. Each qubit had two possible measurement settings, labeled A0 and A1 for the first qubit and B0 and B1 for the second. We ran each of the four combinations 1,024 times on the same physical qubits.</p>
+<p>For each setting, we scored matching bits as +1 and different bits as −1, then averaged those scores to get a correlation called <strong>E</strong>. A positive E means the bits mostly matched. A negative E means they mostly differed.</p>
+<p>The CHSH score adds the first three correlations and subtracts the fourth. That last setting is supposed to favor different bits. A local classical model with preassigned answers for the settings cannot get all four of those patterns at once. Its average score is limited to 2 in magnitude.</p>
+<h2>Simulator and hardware</h2>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th style="text-align:right">CHSH score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classical limit</td>
+<td style="text-align:right">2.0000</td>
+</tr>
+<tr>
+<td>IBM <code>ibm_fez</code> hardware</td>
+<td style="text-align:right"><strong>2.6465</strong></td>
+</tr>
+<tr>
+<td>Qiskit simulator, 1,024 shots per setting</td>
+<td style="text-align:right">2.7949</td>
+</tr>
+<tr>
+<td>Ideal Bell pair</td>
+<td style="text-align:right">2.8284</td>
+</tr>
+</tbody>
+</table>
+<p>The hardware score cleared the classical bound by <strong>0.6465</strong> and fell <strong>0.1484</strong> below the sampled simulator score. Gate and readout errors can contribute to the difference. This run did not isolate their effects.</p>
+<p>Both qubits were on the same chip and the four settings ran as separate circuits. This is a demonstration of a CHSH violation on a quantum processor. A loophole-free Bell test requires a different experimental setup.</p>
+<details>
+<summary>Raw IBM hardware counts and correlations</summary>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align:right">00</th>
+<th style="text-align:right">01</th>
+<th style="text-align:right">10</th>
+<th style="text-align:right">11</th>
+<th style="text-align:right">E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0 B0</td>
+<td style="text-align:right">445</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">85</td>
+<td style="text-align:right">415</td>
+<td style="text-align:right">+0.6797</td>
+</tr>
+<tr>
+<td>A0 B1</td>
+<td style="text-align:right">419</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">115</td>
+<td style="text-align:right">408</td>
+<td style="text-align:right">+0.6152</td>
+</tr>
+<tr>
+<td>A1 B0</td>
+<td style="text-align:right">461</td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">387</td>
+<td style="text-align:right">+0.6562</td>
+</tr>
+<tr>
+<td>A1 B1</td>
+<td style="text-align:right">93</td>
+<td style="text-align:right">416</td>
+<td style="text-align:right">452</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right">−0.6953</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>Run details</strong><br />
+IBM Quantum Open Plan · <code>ibm_fez</code> · physical qubits 0 and 1 · November 20, 2026</p>
+<h2>Next in the lab</h2>
+<p>We’ll insert pairs of controlled-NOT gates that cancel each other in an ideal circuit, then see how the hardware score changes as the circuit gets deeper. The simulator gives us a baseline for how much the score can move through sampling alone.</p>
+
+<p><a href="/quantum-lab-depth">Lab Post 03 · How extra gates changed our Bell test</a></p>
+</article></main>
+</body></html>
