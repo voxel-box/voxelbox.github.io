@@ -37,6 +37,11 @@ CSP = (
 )
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Several review tabs may fetch their styles and imagery at the same time.
+    request_queue_size = 64
+
+
 class PreviewHandler(BaseHTTPRequestHandler):
     def respond(self, status, content_type, body, headers=None):
         self.send_response(status)
@@ -197,7 +202,7 @@ def main():
     root = args.root.resolve()
     if not (root / "index.html").is_file():
         parser.error(f"index.html is missing in {root}")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler) as server:
+    with PreviewServer(("127.0.0.1", args.port), PreviewHandler) as server:
         server.site_root = root
         server.quiet = args.quiet
         server.exercise_forms = args.exercise_forms

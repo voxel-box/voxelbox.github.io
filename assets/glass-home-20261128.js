@@ -138,6 +138,10 @@ function render() {
 
   const viewport = window.innerHeight;
   const heroBounds = stage?.getBoundingClientRect();
+  const autoSwitch = selectedProject >= 0 && !projectChosen
+    && (!gameplay || gameplay.hidden) && !prism.contains(document.activeElement);
+  const shot = autoSwitch ? prismPanels[selectedProject].querySelector(".gh-prism-shot") : null;
+  const shotBottom = shot?.getBoundingClientRect().bottom;
   const measurements = chapters.map(chapter => chapter.element.getBoundingClientRect());
 
   if (stage && heroBounds?.height && heroBounds.width) {
@@ -148,9 +152,10 @@ function render() {
     stage.style.setProperty("--gh-y", y * 65 + "px");
     stage.style.setProperty("--gh-scroll", exit * 90 + "px");
     stage.style.setProperty("--gh-turn", x * 7 + "deg");
-    if (selectedProject >= 0 && !projectChosen && !prism.contains(document.activeElement)) {
-      const interval = Math.min(110, Math.max(68, viewport * .11));
-      const distance = Math.max(0, -heroBounds.top);
+    if (shotBottom !== undefined) {
+      const interval = Math.min(122, Math.max(84, viewport * .13));
+      const revealDistance = viewport * .94 - shotBottom;
+      const distance = Math.max(0, Math.min(-heroBounds.top, revealDistance));
       showProject(Math.min(prismPanels.length - 1, Math.floor(distance / interval)));
     }
   }

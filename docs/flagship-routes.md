@@ -86,3 +86,11 @@ The header catches light on arrival, the site index opens in sequence, and the f
 - Case studies animate their milestones and evidence. Project pages give their screenshots separate exhibition treatments. The agency cases, portfolio feed, and Quantum Lab results have their own accents.
 - Server join guides use motion tied to each world, from Paladise's tide to Windrose's chart. The live Paladise panel has a separate entrance that leaves the status data and its presentation intact.
 - The motion control and system reduced-motion preference apply to the shared shell and route-specific effects. Static content remains usable if the motion scripts or animation APIs are unavailable.
+
+## Release polish
+
+- The shared header keeps navigation, contact and the Index reachable at small widths. The Index opens as a keyboard-accessible panel and the footer presents the enquiry link in plain language.
+- Home places more of the featured work in the first screen. The motion control sits beside the chapter links, and the prism waits until its image is in view before changing projects during scroll.
+- Editorial pages use a clearer action order and consistent control sizes. Project and server details, case navigation, policy text, and Quantum Lab data tables stay readable on narrow screens.
+- The Arcade lists seven distinct destinations. Lanternmarch keeps its public play link, and the earlier alias still resolves outside the Arcade.
+- Self-hosted WOFF2 fonts preserve the original typefaces and use the existing TrueType files as fallbacks.
