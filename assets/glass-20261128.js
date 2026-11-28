@@ -94,13 +94,16 @@ function init() {
   if (Element.prototype.animate) animateContent(main, selector, style[0], seed);
 }
 
-if (document.readyState === "complete") init();
-else addEventListener("DOMContentLoaded", init, { once: true });
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", init, { once: true });
+else init();
+
+function storedPause() {
+  try { return localStorage.getItem(storageKey) === "paused"; }
+  catch { return null; }
+}
 
 function motionAllowed() {
-  if (media.matches) return false;
-  try { return localStorage.getItem(storageKey) !== "paused"; }
-  catch { return true; }
+  return !media.matches && !document.body.hasAttribute("data-glass-paused") && storedPause() !== true;
 }
 
 function setupScene(hero, [shape, a, b], seed) {
@@ -122,7 +125,8 @@ function setupScene(hero, [shape, a, b], seed) {
   let frame;
   let lastFrame = 0;
   let time = 0;
-  let paused = !motionAllowed();
+  let userPaused = storedPause() ?? false;
+  let paused = userPaused || media.matches;
 
   function start() {
     cancelAnimationFrame(frame);
@@ -130,19 +134,25 @@ function setupScene(hero, [shape, a, b], seed) {
     frame = requestAnimationFrame(render);
   }
 
-  function updateToggle() {
+  function syncPlayback() {
+    paused = userPaused || media.matches;
     document.body.toggleAttribute("data-glass-paused", paused);
     toggle.hidden = media.matches;
-    toggle.textContent = paused ? "Play motion" : "Pause motion";
+    toggle.textContent = userPaused ? "Play motion" : "Pause motion";
+    start();
+    dispatchEvent(new Event("voxelbox-motion-change"));
+  }
+
+  function refreshPreference() {
+    userPaused = storedPause() ?? userPaused;
+    syncPlayback();
   }
 
   toggle.addEventListener("click", () => {
-    paused = !paused;
-    try { localStorage.setItem(storageKey, paused ? "paused" : "on"); }
+    userPaused = !userPaused;
+    try { localStorage.setItem(storageKey, userPaused ? "paused" : "on"); }
     catch { /* Motion control is still available for this page. */ }
-    updateToggle();
-    start();
-    dispatchEvent(new Event("voxelbox-motion-change"));
+    syncPlayback();
   });
 
   hero.addEventListener("pointermove", event => {
@@ -202,18 +212,18 @@ function setupScene(hero, [shape, a, b], seed) {
     if (visible) start();
     else cancelAnimationFrame(frame);
   }).observe(hero);
-  media.addEventListener("change", () => {
-    paused = !motionAllowed();
-    updateToggle();
-    start();
-    dispatchEvent(new Event("voxelbox-motion-change"));
+  media.addEventListener("change", syncPlayback);
+  addEventListener("storage", event => {
+    if (event.key === null || event.key === storageKey) refreshPreference();
+  });
+  addEventListener("pageshow", event => {
+    if (event.persisted) refreshPreference();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelAnimationFrame(frame);
     else if (visible) start();
   });
-  updateToggle();
-  start();
+  syncPlayback();
 }
 
 function drawOptic(ctx, shape, a, b, size, time, seed) {

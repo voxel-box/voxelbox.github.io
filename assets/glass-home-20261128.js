@@ -1,80 +1,134 @@
-const stage = document.querySelector("[data-home-motion]");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const key = "voxelbox-glass-motion";
-const button = document.querySelector(".gh-motion");
-let paused = false;
-try { paused = localStorage.getItem(key) === "paused"; }
-catch { /* Motion can still be managed on this page. */ }
+const home = document.querySelector(".glass-home");
+const stage = home?.querySelector("[data-home-motion]");
+const button = home?.querySelector(".gh-motion");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const storageKey = "voxelbox-glass-motion";
 
-function motionAllowed() { return !paused && !reducedMotion.matches; }
+const chapters = [
+  ["design", "gallery"],
+  ["systems", "systems"],
+  ["worlds", "worlds"],
+  ["server-showcase", "servers"],
+  ["quantum-lab", "lab"],
+  ["possibility", "contact"]
+].flatMap(([id, scene]) => {
+  const element = document.getElementById(id);
+  if (!element || !home?.contains(element)) return [];
+  element.dataset.ghScrollScene = scene;
+  return [{element, opening: null, travel: null}];
+});
+
+let paused = false;
+let frame = 0;
+let pointer = null;
+
+function restorePreference() {
+  try {
+    paused = localStorage.getItem(storageKey) === "paused";
+  } catch {
+    /* The controls also work when storage is unavailable. */
+  }
+}
+
+const clamp = value => Math.min(1, Math.max(0, value));
+const motionAllowed = () => !paused && !reducedMotion.matches;
+
+function render() {
+  frame = 0;
+  if (!motionAllowed()) return;
+
+  const viewport = window.innerHeight;
+  const heroBounds = stage?.getBoundingClientRect();
+  const measurements = chapters.map(chapter => chapter.element.getBoundingClientRect());
+
+  if (stage && heroBounds?.height && heroBounds.width) {
+    const x = pointer ? clamp((pointer.x - heroBounds.left) / heroBounds.width) - .5 : 0;
+    const y = pointer ? clamp((pointer.y - heroBounds.top) / heroBounds.height) - .5 : 0;
+    const exit = clamp(-heroBounds.top / heroBounds.height);
+    stage.style.setProperty("--gh-x", x * 96 + "px");
+    stage.style.setProperty("--gh-y", y * 65 + "px");
+    stage.style.setProperty("--gh-scroll", exit * 90 + "px");
+    stage.style.setProperty("--gh-turn", x * 7 + "deg");
+  }
+
+  measurements.forEach((bounds, index) => {
+    const chapter = chapters[index];
+    const range = Math.max(150, Math.min(viewport * .56, bounds.height * .72));
+    const opening = clamp((viewport * .91 - bounds.top) / range).toFixed(3);
+    const travel = clamp((viewport - bounds.top) / (viewport + bounds.height)).toFixed(3);
+
+    if (opening !== chapter.opening) {
+      chapter.opening = opening;
+      chapter.element.style.setProperty("--gh-opening", opening);
+    }
+    if (travel !== chapter.travel) {
+      chapter.travel = travel;
+      chapter.element.style.setProperty("--gh-travel", travel);
+    }
+  });
+}
+
+function schedule() {
+  if (!frame && motionAllowed()) frame = requestAnimationFrame(render);
+}
+
 function syncMotion() {
-  document.body.toggleAttribute("data-glass-paused", !motionAllowed());
+  const active = motionAllowed();
+  document.body.toggleAttribute("data-glass-paused", !active);
+  home?.toggleAttribute("data-gh-motion-active", active);
   if (button) {
     button.hidden = reducedMotion.matches;
     button.textContent = paused ? "Play motion" : "Pause motion";
   }
-}
-button?.addEventListener("click", () => {
-  paused = !paused;
-  try { localStorage.setItem(key, paused ? "paused" : "on"); }
-  catch { /* Motion can still be managed on this page. */ }
-  syncMotion();
-});
-reducedMotion.addEventListener("change", syncMotion);
-syncMotion();
-
-if (stage) {
-  let pointer = null;
-  let frame = 0;
-
-  const render = () => {
+  if (active) {
+    schedule();
+  } else {
+    cancelAnimationFrame(frame);
     frame = 0;
-    const bounds = stage.getBoundingClientRect();
-    const shiftX = pointer ? (pointer.x - bounds.left) / bounds.width - .5 : 0;
-    const shiftY = pointer ? (pointer.y - bounds.top) / bounds.height - .5 : 0;
-    const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
-    stage.style.setProperty("--gh-x", String(shiftX * 96) + "px");
-    stage.style.setProperty("--gh-y", String(shiftY * 65) + "px");
-    stage.style.setProperty("--gh-scroll", String(progress * 90) + "px");
-  };
+    pointer = null;
+    for (const property of ["--gh-x", "--gh-y", "--gh-scroll", "--gh-turn"]) {
+      stage?.style.removeProperty(property);
+    }
+  }
+  dispatchEvent(new Event("voxelbox-motion-change"));
+}
 
-  const schedule = () => {
-    if (!frame && motionAllowed()) frame = window.requestAnimationFrame(render);
-  };
+if (home) {
+  button?.addEventListener("click", () => {
+    paused = !paused;
+    try {
+      localStorage.setItem(storageKey, paused ? "paused" : "on");
+    } catch {
+      /* The current page still retains the preference. */
+    }
+    syncMotion();
+  });
 
-  stage.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return;
+  stage?.addEventListener("pointermove", event => {
+    if (!motionAllowed() || event.pointerType !== "mouse") return;
     pointer = {x: event.clientX, y: event.clientY};
     schedule();
   }, {passive: true});
-
-  stage.addEventListener("pointerleave", () => {
+  stage?.addEventListener("pointerleave", () => {
     pointer = null;
     schedule();
   }, {passive: true});
 
-  window.addEventListener("scroll", schedule, {passive: true});
-  window.addEventListener("resize", schedule, {passive: true});
-  reducedMotion.addEventListener("change", () => {
-    if (frame) window.cancelAnimationFrame(frame);
-    frame = 0;
-    pointer = null;
-    for (const property of ["--gh-x", "--gh-y", "--gh-scroll"]) {
-      stage.style.removeProperty(property);
-    }
+  addEventListener("scroll", schedule, {passive: true});
+  addEventListener("resize", schedule, {passive: true});
+  addEventListener("load", schedule, {once: true});
+  document.fonts?.ready.then(schedule);
+  addEventListener("storage", event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    paused = event.newValue === "paused";
+    syncMotion();
   });
-}
-
-if ("IntersectionObserver" in window) {
-  const reveal = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (motionAllowed()) entry.target.setAttribute("data-gh-revealed", "");
-      reveal.unobserve(entry.target);
-    }
-  }, {threshold: .12});
-
-  document.querySelectorAll(".gh-project, .gh-index a, .gh-worlds, .gh-lab-chart, .gh-server-grid > a, .gh-next").forEach((panel) => {
-    reveal.observe(panel);
+  addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    restorePreference();
+    syncMotion();
   });
+  reducedMotion.addEventListener("change", syncMotion);
+  restorePreference();
+  syncMotion();
 }

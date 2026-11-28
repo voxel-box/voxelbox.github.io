@@ -1,0 +1,320 @@
+/* The light follows the material on each case study: paper, ink, glass, or a diagram. */
+body[data-route="case-studies/community-game-servers"] {
+  --vd-evidence-motion: vd-orbit;
+  --vd-evidence-light: radial-gradient(ellipse at 78% 35%, #d9f7ff5d, transparent 48%);
+}
+body[data-route="case-studies/custom-prints"] {
+  --vd-evidence-motion: vd-rise;
+  --vd-evidence-light: repeating-linear-gradient(0deg, #ffe2ba55 0 2px, #ffbd8430 3px 5px, transparent 5px 16px);
+}
+body[data-route="case-studies/demo-pipeline"] {
+  --vd-evidence-motion: vd-relay;
+  --vd-evidence-light: linear-gradient(98deg, transparent 13%, #9ec9ff4d 48%, #dbdeff70 50%, transparent 55%);
+}
+body[data-route="case-studies/self-hosted-ai"] {
+  --vd-evidence-motion: vd-shutter;
+  --vd-evidence-light: repeating-linear-gradient(0deg, transparent 0 7px, #c8d4ff4b 8px 9px, transparent 9px 14px);
+}
+body[data-route="case-studies/client-radar"] {
+  --vd-evidence-motion: vd-orbit;
+  --vd-evidence-light: repeating-radial-gradient(ellipse at 96% 88%, transparent 0 18px, #98ecd575 20px 22px, transparent 23px 38px);
+}
+body[data-route="case-studies/discord-assistant"] {
+  --vd-evidence-motion: vd-reply;
+  --vd-evidence-light: radial-gradient(ellipse at 77% 16%, #cdacff6c, transparent 58%);
+}
+body[data-route="case-studies/equestrian-events"] {
+  --vd-evidence-motion: vd-lanes;
+  --vd-evidence-light: repeating-linear-gradient(-17deg, transparent 0 13px, #ffe1ae4d 14px 16px, transparent 17px 31px);
+}
+body[data-route="case-studies/launch-os"] {
+  --vd-evidence-motion: vd-gate;
+  --vd-evidence-light: conic-gradient(from 104deg at 51% 100%, transparent, #ffce9d6e, #ff9da74a, transparent 63%);
+}
+body[data-route="case-studies/mission-control"] {
+  --vd-evidence-motion: vd-shutter;
+  --vd-evidence-light: repeating-linear-gradient(90deg, #80e8f74c 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(0deg, transparent 0 16px, #9bd7ff39 16px 17px, transparent 17px 27px);
+}
+body[data-route="case-studies/network-edge"] {
+  --vd-evidence-motion: vd-gate;
+  --vd-evidence-light: linear-gradient(90deg, #9be9db7d, #385f9d3d 30%, transparent 65%);
+}
+body[data-route="case-studies/studio-site"] {
+  --vd-evidence-motion: vd-window;
+  --vd-evidence-light: linear-gradient(120deg, #e6c4ffd0 -12%, #ffb9a64f 22%, transparent 66%);
+}
+body[data-route="case-studies/the-fleet"] {
+  --vd-evidence-motion: vd-orbit;
+  --vd-evidence-light: conic-gradient(from 210deg at 76% 48%, transparent, #c1e7ff65, transparent 28% 55%, #9eadf24d, transparent 81%);
+}
+body[data-route="case-studies/voxelburg"] {
+  --vd-evidence-motion: vd-rise;
+  --vd-evidence-light: repeating-linear-gradient(90deg, #c5f3d658 0 12px, transparent 13px 20px);
+}
+
+@keyframes vd-relay {
+  from { translate: -72% 0; opacity: .18; }
+  48% { opacity: .8; }
+  to { translate: 70% 0; opacity: .22; }
+}
+
+@keyframes vd-orbit {
+  from { rotate: -23deg; scale: .81; opacity: .1; }
+  55% { opacity: .79; }
+  to { rotate: 17deg; scale: 1.3; opacity: .28; }
+}
+
+@keyframes vd-rise {
+  from { clip-path: inset(86% 0 0); translate: 0 19%; opacity: .1; }
+  67% { opacity: .74; }
+  to { clip-path: inset(0); translate: 0 -14%; opacity: .32; }
+}
+
+@keyframes vd-shutter {
+  from { clip-path: inset(0 100% 0 0); opacity: .68; }
+  60% { clip-path: inset(0); opacity: .58; }
+  to { clip-path: inset(0 0 0 47%); opacity: .28; }
+}
+
+@keyframes vd-reply {
+  from { translate: var(--vd-reply-from, -55%) 10%; scale: .78; opacity: .12; }
+  58% { opacity: .83; }
+  to { translate: 0 0; scale: 1; opacity: .33; }
+}
+
+@keyframes vd-lanes {
+  from { translate: 56% 24%; }
+  to { translate: -35% -18%; }
+}
+
+@keyframes vd-gate {
+  from { clip-path: polygon(0 0, 4% 0, 32% 100%, 0 100%); opacity: .77; }
+  to { clip-path: polygon(54% 0, 100% 0, 100% 100%, 0 100%); opacity: .36; }
+}
+
+@keyframes vd-window {
+  from { clip-path: inset(16% 76% 13% 5% round 10px); opacity: .2; }
+  55% { opacity: .68; }
+  to { clip-path: inset(0 round 10px); opacity: .22; }
+}
+
+@keyframes vd-dive-frame {
+  from { object-position: 47% 36%; scale: 1.02; }
+  to { object-position: 47% 62%; scale: 1.09; }
+}
+
+@keyframes vd-folio-frame {
+  from { clip-path: inset(3% 17% 5% 0); filter: saturate(.84); }
+  to { clip-path: inset(0); filter: saturate(1); }
+}
+
+@keyframes vd-map-frame {
+  from { transform: scale(1.115) translate(-2%, 1.5%); }
+  to { transform: scale(1) translate(0, 0); }
+}
+
+@keyframes vd-exhibit-frame {
+  from { clip-path: ellipse(59% 40% at 52% 45%); filter: saturate(.77); }
+  to { clip-path: ellipse(78% 82% at 50% 50%); filter: saturate(1); }
+}
+
+@keyframes vd-caption-trace {
+  from { scale: .16 1; opacity: .3; }
+  65% { opacity: 1; }
+  to { scale: 1 1; opacity: .8; }
+}
+
+@keyframes vd-thumb-window {
+  from { scale: .7; translate: 12% 9%; }
+  to { scale: 1; translate: 0 0; }
+}
+
+@keyframes vd-table-pair {
+  from { background-position: -130% 0; }
+  to { background-position: 170% 0; }
+}
+
+@keyframes vd-circuit-light {
+  from { translate: -102% 0; }
+  to { translate: 102% 0; }
+}
+
+@keyframes vd-legal-tab {
+  from { scale: 1 .2; opacity: .35; }
+  to { scale: 1 1; opacity: .82; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Case-study evidence reacts to scroll using the same accent as its illustrated hero. */
+    body[data-flagship="case-study"]:not([data-glass-paused]) main[data-glass-motion] .facts .fact::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: var(--vd-evidence-light, linear-gradient(100deg, transparent, #9fbcf149, transparent));
+      animation: var(--vd-evidence-motion, vd-relay) 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 45%;
+    }
+
+    body[data-flagship="case-study"]:not([data-glass-paused]) main[data-glass-motion] .facts .fact:nth-child(even) {
+      --vd-reply-from: 55%;
+    }
+
+    body[data-flagship="case-study"]:not([data-glass-paused]) main[data-glass-motion] .facts .fact:nth-child(even)::after {
+      animation-range: entry 9% cover 51%;
+    }
+
+    body[data-flagship="case-study"]:not([data-glass-paused]) main[data-glass-motion] .cs-chapters .sec-head h2,
+    body[data-flagship="work-detail"]:not([data-glass-paused]) main[data-glass-motion] :is(.ld-work-story,.ld-folio-margin) h2 {
+      position: relative;
+    }
+
+    body[data-flagship="case-study"]:not([data-glass-paused]) main[data-glass-motion] .cs-chapters .sec-head h2::after,
+    body[data-flagship="work-detail"]:not([data-glass-paused]) main[data-glass-motion] :is(.ld-work-story,.ld-folio-margin) h2::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -.31rem 0;
+      width: min(100%, 8rem);
+      height: 2px;
+      background: linear-gradient(90deg, var(--glass-color), transparent);
+      transform-origin: left;
+      animation: vd-caption-trace 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    /* The dossier index opens like a folio. Live cards receive the same effect as they arrive. */
+    body[data-route="portfolio"]:not([data-glass-paused]) main[data-glass-motion] .holos .holo {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    body[data-route="case-studies"]:not([data-glass-paused]) main[data-glass-motion] .cs-list .cs:not(:focus-within)::after,
+    body[data-route="portfolio"]:not([data-glass-paused]) main[data-glass-motion] .holos .holo:not(:focus-within)::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(135deg, #d6cdff50, transparent 51%);
+      animation: vd-window 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 44%;
+    }
+
+    body[data-route="case-studies"]:not([data-glass-paused]) main[data-glass-motion] .cs-list .cs:first-child::after {
+      background: repeating-linear-gradient(115deg, transparent 0 18px, #e5dcff39 18px 19px, transparent 20px 26px);
+      animation-name: vd-shutter;
+    }
+
+    body[data-route="portfolio"]:not([data-glass-paused]) main[data-glass-motion] .holos .holo:nth-child(3n + 2)::after {
+      background: linear-gradient(43deg, #83ecff5e, #90c2ff12 51%, transparent);
+      animation-name: vd-shutter;
+    }
+
+    /* Move the image inside its existing frame while the story and controls stay still. */
+    body[data-flagship="work-detail"]:not([data-glass-paused]) main[data-glass-motion] .ld-image img {
+      animation: var(--vd-image-motion) 1ms linear both;
+      animation-timeline: view();
+      animation-range: cover 4% cover 82%;
+    }
+
+    .ld-dive { --vd-image-motion: vd-dive-frame; }
+    .ld-folio { --vd-image-motion: vd-folio-frame; }
+    .ld-map { --vd-image-motion: vd-map-frame; }
+    .ld-exhibit { --vd-image-motion: vd-exhibit-frame; }
+
+    /* The agency's service and case content is assembled at runtime. */
+    body[data-route="agency"]:not([data-glass-paused]) main[data-glass-motion] .project .mock-window {
+      animation: vd-thumb-window 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 48%;
+    }
+
+    body[data-route="agency"]:not([data-glass-paused]) main[data-glass-motion] .service .icon {
+      animation: vd-orbit 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 43%;
+    }
+
+    body[data-route="agency/case-study"]:not([data-glass-paused]) main[data-glass-motion] .cs-block {
+      position: relative;
+      overflow: clip;
+    }
+
+    body[data-route="agency/case-study"]:not([data-glass-paused]) main[data-glass-motion] .cs-block::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: 0 auto auto 0;
+      width: min(14rem, 85%);
+      height: 2px;
+      background: linear-gradient(90deg, var(--glass-color), transparent);
+      transform-origin: left;
+      animation: vd-caption-trace 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 42%;
+    }
+
+    /* Draw attention to the comparison without moving measurement values or changing bar widths. */
+    body:is([data-route="quantum-lab"],[data-route="quantum-lab-chsh"]):not([data-glass-paused]) main[data-glass-motion] .ql-article tbody td {
+      background-image: linear-gradient(112deg, transparent, #b7c4ff3b, transparent);
+      background-repeat: no-repeat;
+      background-size: 65% 100%;
+      animation: vd-table-pair 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 39%;
+    }
+
+    body[data-route="quantum-lab-chsh"]:not([data-glass-paused]) main[data-glass-motion] .ql-article tbody tr:nth-child(even) td {
+      animation-direction: reverse;
+    }
+
+    body[data-route="quantum-lab-depth"]:not([data-glass-paused]) main[data-glass-motion] .ql-depth-bar {
+      position: relative;
+      overflow: clip;
+    }
+
+    body[data-route="quantum-lab-depth"]:not([data-glass-paused]) main[data-glass-motion] .ql-depth-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 12%, #e8fffab5 49%, transparent 85%);
+      animation: vd-circuit-light 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 44%;
+    }
+
+    /* Reference pages leave the text fixed. The rails mark each arriving section or rule. */
+    body:is([data-route="privacy"],[data-route="terms"],[data-route="ip"],[data-route="rules"],[data-route="ai-tools"]):not([data-glass-paused])
+      main[data-glass-motion] :is(.sec .card,.sec .mod,.sec .fact,.sec .notice,.grid .card) {
+      position: relative;
+    }
+
+    body:is([data-route="privacy"],[data-route="terms"],[data-route="ip"],[data-route="rules"],[data-route="ai-tools"]):not([data-glass-paused])
+      main[data-glass-motion] :is(.sec .card,.sec .mod,.sec .fact,.sec .notice,.grid .card)::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: .65rem auto .65rem -1px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(var(--glass-color), transparent);
+      transform-origin: top;
+      animation: vd-legal-tab 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    body:is([data-route="terms"],[data-route="rules"]):not([data-glass-paused])
+      main[data-glass-motion] :is(.sec .card,.sec .notice)::after {
+      inset: .6rem -1px .6rem auto;
+      transform-origin: bottom;
+    }
+  }
+}

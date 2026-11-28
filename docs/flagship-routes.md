@@ -76,3 +76,13 @@ The origin retains redirect and status handling for retired servers, /fivem-serv
 The motion control pauses inner-page optics across navigation. Reduced motion uses still compositions. The page content and navigation are available without canvas or JavaScript.
 
 Below the fold, the shared motion engine brings in content-specific panels and moves a reading line with scroll. Pause is available on the homepage and inner pages and persists across navigation.
+
+## Site-wide motion
+
+The header catches light on arrival, the site index opens in sequence, and the footer's edge lights as it enters view. Supported browsers reveal same-origin pages through a glass aperture. These transitions leave normal links, direct visits, and browser history in place. Chapter markers sweep into view as the reader reaches them.
+
+- The homepage gives the work, systems, games, servers, lab results, and enquiry prompt separate scroll treatments. The opening sculpture also tilts with the pointer.
+- Galleries reflect across their real project images. The arcade adds a film-edge effect, the services index traces progress through its chapters, and contact and beta inputs react to focus.
+- Case studies animate their milestones and evidence. Project pages give their screenshots separate exhibition treatments. The agency cases, portfolio feed, and Quantum Lab results have their own accents.
+- Server join guides use motion tied to each world, from Paladise's tide to Windrose's chart. The live Paladise panel has a separate entrance that leaves the status data and its presentation intact.
+- The motion control and system reduced-motion preference apply to the shared shell and route-specific effects. Static content remains usable if the motion scripts or animation APIs are unavailable.

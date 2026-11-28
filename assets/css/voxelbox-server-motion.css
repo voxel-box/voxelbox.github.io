@@ -1,0 +1,76 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-site-motion] .ld-steps li[data-motion-arrived]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor 36%, transparent 90%);
+    color: var(--glass-color);
+    animation: var(--join-signal) 1.16s cubic-bezier(.2,.7,.2,1) both;
+    animation-delay: var(--join-delay, 0s);
+  }
+
+  .ld-steps li:nth-child(2) { --join-delay: .13s; }
+  .ld-steps li:nth-child(3) { --join-delay: .21s; }
+  .ld-shore { --join-signal: voxel-signal-tide; }
+  .ld-refuge { --join-signal: voxel-signal-ember; }
+  .ld-assembly { --join-signal: voxel-signal-belt; }
+  .ld-checkpoint { --join-signal: voxel-signal-check; }
+  .ld-eclipse { --join-signal: voxel-signal-eclipse; }
+  .ld-dispatch { --join-signal: voxel-signal-dispatch; }
+  .ld-ridge { --join-signal: voxel-signal-ridge; }
+  .ld-chart { --join-signal: voxel-signal-chart; }
+
+  [data-site-motion] .ld-assembly .ld-steps li[data-motion-arrived]::after { background: repeating-linear-gradient(90deg,currentColor 0 15px,transparent 15px 23px); }
+  [data-site-motion] .ld-checkpoint .ld-steps li[data-motion-arrived]::after { inset: 0 auto 0 0; width: 2px; height: auto; background: linear-gradient(180deg, transparent, currentColor, transparent); }
+  [data-site-motion] .ld-chart .ld-steps li[data-motion-arrived]::after { background: repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 10px); }
+
+  [data-site-motion] .server-live-panel[data-motion-arrived] { animation: voxel-live-panel-rim 1.32s ease-out both; }
+}
+
+@keyframes voxel-signal-tide {
+  from { scale: .15 1; translate: -19% 0; opacity: 0; }
+  40% { opacity: .95; }
+  to { scale: .86 1; translate: 12% 0; opacity: 0; }
+}
+@keyframes voxel-signal-ember {
+  from { scale: .32 1; translate: 0 9px; opacity: 0; }
+  35% { opacity: .84; }
+  to { scale: .8 1; translate: 0 -4px; opacity: 0; }
+}
+@keyframes voxel-signal-belt {
+  from { clip-path: inset(0 100% 0 0); opacity: .8; }
+  72% { clip-path: inset(0); opacity: .7; }
+  to { clip-path: inset(0 0 0 100%); opacity: 0; }
+}
+@keyframes voxel-signal-check {
+  from { scale: 1 .08; translate: 0 -38%; opacity: 0; }
+  42% { opacity: 1; }
+  to { scale: 1 .75; translate: 0 14%; opacity: 0; }
+}
+@keyframes voxel-signal-eclipse {
+  from { scale: .02 1; opacity: 0; }
+  38% { opacity: .9; }
+  to { scale: .88 1; opacity: 0; }
+}
+@keyframes voxel-signal-dispatch {
+  from { scale: .43 1; translate: 23% 0; opacity: 0; }
+  44% { opacity: .92; }
+  to { scale: .7 1; translate: -14% 0; opacity: 0; }
+}
+@keyframes voxel-signal-ridge {
+  from { scale: .48 1; translate: 0 9px; opacity: 0; }
+  27%, 52% { opacity: .88; }
+  to { scale: .9 1; translate: 0 -6px; opacity: 0; }
+}
+@keyframes voxel-signal-chart {
+  from { clip-path: inset(0 62% 0 25%); opacity: 0; }
+  45% { opacity: .88; }
+  to { clip-path: inset(0 0 0 76%); opacity: 0; }
+}
+@keyframes voxel-live-panel-rim {
+  from { outline: 1px solid #97f1df00; outline-offset: -8px; }
+  28% { outline-color: #97f1dfb0; }
+  to { outline: 1px solid #97f1df00; outline-offset: 3px; }
+}

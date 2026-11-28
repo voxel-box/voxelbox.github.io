@@ -1,0 +1,310 @@
+/* Primary-page motion is decorative. Shared route entrances and static layout stay independent. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-route="work"]:not([data-glass-paused]) .project-picture::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    width: 34%;
+    transform: translateX(-145%) skewX(-19deg);
+    background: linear-gradient(90deg, transparent, #b6f2ff43 44%, #e9f5ff70 51%, transparent);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  body[data-route="work"]:not([data-glass-paused]) .project-picture:is(:hover, :focus-visible)::before {
+    animation: work-gallery-reflection .85s cubic-bezier(.18,.6,.22,1) both;
+  }
+
+  body[data-route="contact"]:not([data-glass-paused]) #inquiry-form fieldset {
+    position: relative;
+  }
+  body[data-route="contact"]:not([data-glass-paused]) #inquiry-form fieldset:focus-within::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -9px;
+    width: 2px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #bfb4ff, #a3e3f8 69%, transparent);
+    box-shadow: 0 0 12px #bfb4ff45;
+    transform-origin: top;
+    animation: contact-focus-path .38s cubic-bezier(.2,.7,.3,1) both;
+    pointer-events: none;
+  }
+
+  body[data-route="servers"]:not([data-glass-paused]) .server-card h3 a svg {
+    transition: translate .2s var(--glass-ease, ease);
+  }
+  body[data-route="servers"]:not([data-glass-paused]) .server-card h3 a:is(:hover,:focus-visible) svg {
+    translate: 4px -4px;
+  }
+
+  body[data-route="studio-beta"]:not([data-glass-paused]) [data-beta-form] .field:not(.hp) {
+    position: relative;
+  }
+  body[data-route="studio-beta"]:not([data-glass-paused]) [data-beta-form] .field:not(.hp):focus-within::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #91e3ee, #c0b4ff 70%, transparent);
+    transform-origin: left;
+    animation: beta-input-underline .42s cubic-bezier(.2,.7,.3,1) both;
+    pointer-events: none;
+  }
+
+  @keyframes work-gallery-reflection {
+    from { transform: translateX(-145%) skewX(-19deg); }
+    to { transform: translateX(438%) skewX(-19deg); }
+  }
+  @keyframes contact-focus-path {
+    from { transform: scaleY(.12); opacity: .45; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes beta-input-underline {
+    from { transform: scaleX(.02); opacity: .6; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  @supports (animation-timeline: view()) {
+    body[data-route="work"]:not([data-glass-paused]) .project-picture:not(:is(:hover,:focus-visible))::before {
+      animation: work-gallery-reflection linear both;
+      animation-timeline: view();
+      animation-range: entry 32% cover 54%;
+    }
+
+    body[data-route="games"]:not([data-glass-paused]) .arcade-art {
+      position: relative;
+      isolation: isolate;
+    }
+    body[data-route="games"]:not([data-glass-paused]) .arcade-art::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 auto;
+      height: clamp(4px, 1vw, 10px);
+      transform-origin: left;
+      background: repeating-linear-gradient(90deg, #ffb487cf 0 11px, transparent 11px 19px);
+      animation: games-film-edge linear both;
+      animation-timeline: view();
+      animation-range: entry 16% cover 40%;
+      pointer-events: none;
+    }
+
+    body[data-route="services"]:not([data-glass-paused]) .gpl-services {
+      view-timeline-name: --services-chapters;
+    }
+    body[data-route="services"]:not([data-glass-paused]) .gpl-contents::after {
+      content: "";
+      position: absolute;
+      inset: 12px auto 12px -1px;
+      width: 2px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #91e3ee, #bfb4ff, #ffb487);
+      box-shadow: 0 0 12px #91e3ee55;
+      transform-origin: top;
+      animation: services-chapter-progress linear both;
+      animation-timeline: --services-chapters;
+      animation-range: entry 18% exit 52%;
+      pointer-events: none;
+    }
+
+    body[data-route="about"]:not([data-glass-paused]) .gp-studio-figure img {
+      animation: about-photo-framing linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    body[data-route="about"]:not([data-glass-paused]) .studio-principles article {
+      position: relative;
+    }
+    body[data-route="about"]:not([data-glass-paused]) .studio-principles article::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      transform-origin: left;
+      background: linear-gradient(90deg, #bfb4ff, #91e3ee65 44%, transparent);
+      animation: about-note-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 30%;
+      pointer-events: none;
+    }
+
+    @keyframes games-film-edge {
+      0% { transform: scaleX(.15); opacity: 0; }
+      65% { transform: scaleX(1); opacity: .85; }
+      100% { transform: scaleX(1); opacity: 0; }
+    }
+    @keyframes services-chapter-progress {
+      from { transform: scaleY(.04); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes about-photo-framing {
+      from { transform: scale(1.085) translateY(-2.4%); }
+      to { transform: scale(1.085) translateY(2.4%); }
+    }
+    @keyframes about-note-rule {
+      from { transform: scaleX(.06); opacity: .35; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-route="status"]:not([data-glass-paused]) main a[href="https://status.voxelbox.org"] {
+    position: relative;
+  }
+  body[data-route="status"]:not([data-glass-paused]) main a[href="https://status.voxelbox.org"]:is(:hover,:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 4px;
+    height: 2px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(90deg, #142841 0 4px, transparent 4px 10px);
+    background-size: 10px 100%;
+    animation: status-link-flow .75s linear 4;
+    pointer-events: none;
+  }
+
+  @keyframes status-link-flow {
+    from { background-position-x: 0; }
+    to { background-position-x: 10px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    body[data-route="announcements"]:not([data-glass-paused]) [data-bot] .bot-ic {
+      position: relative;
+    }
+    body[data-route="announcements"]:not([data-glass-paused]) [data-bot] .bot-ic::after {
+      content: "";
+      position: absolute;
+      inset: -4px -5px;
+      border: 1px solid currentColor;
+      border-radius: 5px;
+      animation: announcements-dispatch-mark linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 26%;
+      pointer-events: none;
+    }
+
+    body[data-route="community"]:not([data-glass-paused]) .mods .mod {
+      position: relative;
+      overflow: clip;
+      isolation: isolate;
+    }
+    body[data-route="community"]:not([data-glass-paused]) .mods .mod::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto -26px -23px auto;
+      width: clamp(90px, 16vw, 210px);
+      aspect-ratio: 1;
+      border: 1px solid #ad9bfa7d;
+      border-radius: 30% 70% 60% 40%;
+      box-shadow: 0 0 0 13px #93b6ff20, 0 0 0 26px #b0c4ff12;
+      animation: community-orbit-open linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 48%;
+      pointer-events: none;
+    }
+    body[data-route="community"]:not([data-glass-paused]) .mods .mod:nth-child(even)::after {
+      animation-direction: reverse;
+    }
+
+    body[data-route="servers"]:not([data-glass-paused]) :is(.gpl-directory-labels, .server-card) {
+      position: relative;
+    }
+    body[data-route="servers"]:not([data-glass-paused]) :is(.gpl-directory-labels, .server-card)::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px -1px;
+      height: 1px;
+      transform-origin: left;
+      background: linear-gradient(90deg, #91e3ee, #bfb4ff 72%, transparent);
+      box-shadow: 0 0 9px #91e3ee70;
+      animation: servers-directory-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 31%;
+      pointer-events: none;
+    }
+
+    body[data-route="servers"]:not([data-glass-paused]) .server-card::after { display: none; }
+    @media (max-width: 610px) {
+      body[data-route="servers"]:not([data-glass-paused]) .server-card::after { display: block; }
+    }
+
+    body[data-route="studio-beta"]:not([data-glass-paused]) #signup .fact {
+      position: relative;
+    }
+    body[data-route="studio-beta"]:not([data-glass-paused]) #signup .fact::before {
+      content: "";
+      position: absolute;
+      inset: 9px 9px auto auto;
+      width: 1.8rem;
+      height: 1.1rem;
+      border: solid #91e3eea3;
+      border-width: 1px 1px 0 0;
+      transform-origin: top right;
+      animation: beta-fact-corner linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 38%;
+      pointer-events: none;
+    }
+
+    body[data-route="status"]:not([data-glass-paused]) .mods .mod {
+      position: relative;
+    }
+    body[data-route="status"]:not([data-glass-paused]) .mods .mod::after {
+      content: "";
+      position: absolute;
+      inset: auto 18px 7px;
+      height: 2px;
+      transform-origin: left;
+      background: repeating-linear-gradient(90deg, #91e3ee66 0 7px, transparent 7px 12px);
+      animation: status-card-connection linear both;
+      animation-timeline: view();
+      animation-range: entry 24% cover 37%;
+      pointer-events: none;
+    }
+
+    body[data-route="business-launch"]:not([data-glass-paused]) .gpl-launch-timeline li::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -2px;
+      width: 2px;
+      transform-origin: top;
+      background: linear-gradient(180deg, #ffb487, #efc0a65c);
+      box-shadow: 0 0 10px #ffb48740;
+      animation: launch-step-edge linear both;
+      animation-timeline: view();
+      animation-range: entry 13% cover 31%;
+      pointer-events: none;
+    }
+
+    @keyframes announcements-dispatch-mark {
+      0% { transform: scale(.75); opacity: 0; }
+      37% { transform: scale(1); opacity: .85; }
+      100% { transform: scale(1.33); opacity: 0; }
+    }
+    @keyframes community-orbit-open {
+      from { transform: rotate(-30deg) scale(.66); opacity: .32; }
+      to { transform: rotate(36deg) scale(1); opacity: .75; }
+    }
+    @keyframes servers-directory-rule {
+      from { transform: scaleX(.08); opacity: .26; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes beta-fact-corner {
+      from { transform: scale(.2); opacity: .2; }
+      to { transform: scale(1); opacity: .85; }
+    }
+    @keyframes status-card-connection {
+      from { transform: scaleX(.04); opacity: .45; }
+      to { transform: scaleX(1); opacity: .88; }
+    }
+    @keyframes launch-step-edge {
+      from { transform: scaleY(.04); opacity: .3; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+  }
+}
