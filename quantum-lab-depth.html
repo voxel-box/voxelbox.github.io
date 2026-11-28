@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How extra gates changed our Bell test | VoxelBox Quantum Lab</title>
+<meta name="description" content="VoxelBox Quantum Lab measures how extra two-qubit gates change the CHSH score on IBM hardware.">
+<meta name="theme-color" content="#f3f1e8">
+<link rel="canonical" href="https://voxelbox.org/quantum-lab-depth">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/quantum-lab-20261120.css">
+<link rel="stylesheet" href="/assets/quantum-depth-20261120.css">
+<link rel="stylesheet" href="/assets/flagship-20261128.css"><script type="module" src="/assets/flagship-20261128.js"></script></head>
+<body data-flagship="article" data-route="quantum-lab-depth" class="ql-page">
+<header class="ql-top"><a href="/home#quantum-lab">← VoxelBox Quantum Lab</a></header>
+<main><article class="ql-article ql-depth-post">
+<h1>How extra gates changed our Bell test</h1>
+<p><em>VoxelBox Quantum Lab · November 20, 2026</em></p>
+<p>In <a href="/quantum-lab-chsh">Lab Post 02</a>, our Bell pair exceeded the classical CHSH limit on an IBM quantum processor. This time, we made the circuit longer to see how well those correlations held up. With no extra gate pairs, the hardware scored <strong>2.5586</strong>. With two extra pairs, it fell to <strong>1.7773</strong>, below the classical limit of <strong>2.0000</strong>.</p>
+<h2>Add gates that should undo each other</h2>
+<p>A controlled-NOT, or CNOT, flips the second qubit when the first qubit is 1. Apply the same gate twice and the second flip undoes the first. In an ideal circuit, adding a pair of these gates leaves the measurement probabilities unchanged.</p>
+<p>We inserted <strong>0, 1, 2, or 4 extra CNOT pairs</strong> after preparing the Bell pair and before measuring it. Each version used the same four CHSH measurement settings. After compiling for IBM’s <code>ibm_fez</code> processor, we confirmed that each setting contained <strong>1, 3, 5, or 9 two-qubit gates</strong>, respectively, including the gate that prepared the Bell pair. The circuits ran on physical qubits 0 and 1 in one job, with 1,024 shots per setting at each depth.</p>
+<h2>Where the hardware score crossed the limit</h2>
+<figure class="ql-depth" aria-labelledby="depth-chart-caption">
+<figcaption id="depth-chart-caption">CHSH score by number of extra CNOT pairs</figcaption>
+<div aria-hidden="true">
+<div class="ql-depth-key"><span>Spark simulator</span><span class="ql-depth-ibm">IBM hardware</span><span class="ql-depth-limit">Classical limit at 2.0</span><span class="ql-depth-under">IBM below limit</span></div>
+<div class="ql-depth-axis"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+<div class="ql-depth-group"><strong>0 extra pairs</strong>
+<div class="ql-depth-row"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:93.16333%"></span></div><span class="ql-depth-value">2.7949</span></div>
+<div class="ql-depth-row"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:85.28667%"></span></div><span class="ql-depth-value">2.5586</span></div>
+</div>
+<div class="ql-depth-group"><strong>1 extra pair</strong>
+<div class="ql-depth-row"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:92.90333%"></span></div><span class="ql-depth-value">2.7871</span></div>
+<div class="ql-depth-row"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:77.80000%"></span></div><span class="ql-depth-value">2.3340</span></div>
+</div>
+<div class="ql-depth-group"><strong>2 extra pairs</strong>
+<div class="ql-depth-row"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:95.50667%"></span></div><span class="ql-depth-value">2.8652</span></div>
+<div class="ql-depth-row ql-depth-below"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:59.24333%"></span></div><span class="ql-depth-value">1.7773</span></div>
+</div>
+<div class="ql-depth-group"><strong>4 extra pairs</strong>
+<div class="ql-depth-row"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:93.62000%"></span></div><span class="ql-depth-value">2.8086</span></div>
+<div class="ql-depth-row ql-depth-below"><div class="ql-depth-track"><span class="ql-depth-bar" style="width:19.85667%"></span></div><span class="ql-depth-value">0.5957</span></div>
+</div>
+</div></figure>
+<p>The simulator scores came from an earlier Qiskit CPU run on Spark. The same shot count and seed reproduced all four scores on Windows. An ideal Bell pair has a CHSH score of <strong>2.8284</strong> at every depth in this experiment. The small differences in the simulator scores come from sampling.</p>
+<table>
+<thead>
+<tr>
+<th>Extra CNOT pairs</th>
+<th style="text-align:right">Compiled two-qubit gates</th>
+<th style="text-align:right">Spark simulator</th>
+<th style="text-align:right">IBM hardware</th>
+<th style="text-align:right">IBM sampling standard error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2.7949</td>
+<td style="text-align:right">2.5586</td>
+<td style="text-align:right">0.0480</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2.7871</td>
+<td style="text-align:right">2.3340</td>
+<td style="text-align:right">0.0507</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2.8652</td>
+<td style="text-align:right"><strong>1.7773</strong></td>
+<td style="text-align:right">0.0557</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">2.8086</td>
+<td style="text-align:right"><strong>0.5957</strong></td>
+<td style="text-align:right">0.0591</td>
+</tr>
+</tbody>
+</table>
+<h2>What we learned</h2>
+<p>The hardware score dropped at every depth we tested. The two-pair result fell <strong>0.2227</strong> below the classical limit, a difference about four times its estimated sampling standard error. At four pairs, the hardware score was nearly <strong>2 points</strong> below the run’s no-extra-pairs baseline.</p>
+<p>The hardware trend was much larger than the variation we saw in the simulator. It shows how adding operations can degrade the correlations we measure even when those operations cancel in ideal math. This single job does not separate gate errors, readout errors, and hardware drift. A score below 2 means this CHSH measurement did not show a violation at that depth. The score alone cannot tell us whether entanglement was completely lost.</p>
+<p><a href="/quantum-lab">Start with Lab Post 01</a> or <a href="/quantum-lab-chsh">see how we calculated CHSH in Lab Post 02</a>.</p>
+</article></main>
+</body></html>

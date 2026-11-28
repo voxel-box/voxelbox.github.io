@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Bell pair showed us on a real quantum computer | VoxelBox Quantum Lab</title>
+<meta name="description" content="VoxelBox Quantum Lab compares a Bell pair and a classical mixture in Qiskit and on IBM quantum hardware.">
+<meta name="theme-color" content="#f3f1e8">
+<link rel="canonical" href="https://voxelbox.org/quantum-lab">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/quantum-lab-20261120.css">
+<link rel="stylesheet" href="/assets/flagship-20261128.css"><script type="module" src="/assets/flagship-20261128.js"></script></head>
+<body data-flagship="article" data-route="quantum-lab" class="ql-page">
+<header class="ql-top"><a href="/home#quantum-lab">← VoxelBox Quantum Lab</a></header>
+<main><article class="ql-article">
+<h1>What a Bell pair showed us on a real quantum computer</h1>
+<p><em>VoxelBox Quantum Lab · November 20, 2026</em></p>
+<p>Two pairs of bits can look almost identical when you measure them one way and behave very differently when you measure them another way. In VoxelBox Quantum Lab’s first hardware experiment, we saw that difference on IBM’s <code>ibm_fez</code> quantum processor. In the second measurement setting, the Bell pair gave matching bits <strong>94.3%</strong> of the time. The classical comparison matched <strong>49.4%</strong> of the time.</p>
+<h2>We prepared two kinds of pairs</h2>
+<p>For the classical comparison, imagine flipping a coin and using it to pick either two zeros or two ones. Every pair starts with matching bits. In the experiment, we gave both starting states equal weight by running the same number of trials for each.</p>
+<p>For the Bell pair, we started with two qubits in <code>00</code> and applied two quantum gates. The result was an entangled state that combines the <code>00</code> and <code>11</code> possibilities with a definite phase relationship. That relationship matters when we change how we measure the pair.</p>
+<p>We measured each preparation in two ways. The <strong>Z basis</strong> is the standard way to read the qubits as zeros and ones. To measure in the <strong>X basis</strong>, we applied a Hadamard gate to each qubit just before readout. That change lets the possibilities in the Bell state interfere. In an ideal Bell pair, the contributions to the mismatched outcomes cancel. With the classical mixture, the two starting states are prepared in separate trials, so there is no interference between them.</p>
+<h2>Simulator and hardware results</h2>
+<p>We ran the same six circuits in a local Qiskit statevector simulator and on IBM’s <code>ibm_fez</code> processor through the Open Plan. Each circuit ran 1,024 times. Each Bell row uses one circuit, and each classical row combines two circuits. <strong>Match</strong> is the percentage of trials that returned <code>00</code> or <code>11</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Preparation</th>
+<th>Measurement basis</th>
+<th style="text-align:right">Qiskit simulator</th>
+<th style="text-align:right">IBM hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bell pair</td>
+<td>Z</td>
+<td style="text-align:right">100.0%</td>
+<td style="text-align:right">95.0% (973 / 1,024)</td>
+</tr>
+<tr>
+<td>Classical mixture</td>
+<td>Z</td>
+<td style="text-align:right">100.0%</td>
+<td style="text-align:right">96.5% (1,976 / 2,048)</td>
+</tr>
+<tr>
+<td>Bell pair</td>
+<td>X</td>
+<td style="text-align:right">100.0%</td>
+<td style="text-align:right">94.3% (966 / 1,024)</td>
+</tr>
+<tr>
+<td>Classical mixture</td>
+<td>X</td>
+<td style="text-align:right">50.3%</td>
+<td style="text-align:right">49.4% (1,012 / 2,048)</td>
+</tr>
+</tbody>
+</table>
+<p>In Z, both preparations mostly gave matching bits. In X, the hardware results were separated by about <strong>45 percentage points</strong>. The classical mixture’s four outcomes appeared roughly equally often, while most Bell-pair measurements still gave matching bits.</p>
+<p>The hardware Bell pair produced 58 mismatches in X, compared with zero in the ideal simulator. Gate imperfections and readout errors can contribute to that difference. This run did not measure their contributions separately.</p>
+<h2>What the experiment showed</h2>
+<p>Changing the measurement basis made the Bell pair’s quantum coherence visible. The classical preparation had matching bits built in, which was enough to make the Z results look similar. Measuring in X exposed the phase relationship in the Bell state through interference. We saw the same pattern on a real processor even with imperfect results.</p>
+<p>This two-basis comparison illustrates coherence for the preparations we tested. A Bell inequality test would require additional measurement settings.</p>
+<p><strong>Run details</strong><br />
+IBM <code>ibm_fez</code> · physical qubits 0 and 1 · November 20, 2026 · 1,024 trials per circuit · Qiskit simulator seed 42</p>
+<details>
+<summary>Raw IBM hardware counts</summary>
+<table>
+<thead>
+<tr>
+<th>Circuit</th>
+<th style="text-align:right">00</th>
+<th style="text-align:right">01</th>
+<th style="text-align:right">10</th>
+<th style="text-align:right">11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bell pair, Z</td>
+<td style="text-align:right">469</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">504</td>
+</tr>
+<tr>
+<td>Prepared 00, Z</td>
+<td style="text-align:right">1,004</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Prepared 11, Z</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">972</td>
+</tr>
+<tr>
+<td>Bell pair, X</td>
+<td style="text-align:right">493</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">473</td>
+</tr>
+<tr>
+<td>Prepared 00, X</td>
+<td style="text-align:right">254</td>
+<td style="text-align:right">260</td>
+<td style="text-align:right">264</td>
+<td style="text-align:right">246</td>
+</tr>
+<tr>
+<td>Prepared 11, X</td>
+<td style="text-align:right">281</td>
+<td style="text-align:right">249</td>
+<td style="text-align:right">263</td>
+<td style="text-align:right">231</td>
+</tr>
+</tbody>
+</table>
+</details>
+
+
+<h2>Continue with the CHSH experiment</h2>
+<p><a href="/quantum-lab-chsh">Our Bell pair exceeded the classical limit</a></p>
+
+<p><a href="/quantum-lab-depth">Lab Post 03 · How extra gates changed our Bell test</a></p>
+</article></main>
+</body></html>
