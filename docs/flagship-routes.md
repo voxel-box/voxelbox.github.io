@@ -4,11 +4,11 @@ The route inventory combines the live sitemap, shared navigation, unlisted publi
 
 | Route | Layout | Signature motion |
 | --- | --- | --- |
-| / and /home | Split prism stage followed by a left-hand work headline and staggered project spread | An original glass sculpture reacts to pointer and scroll while project windows open across the page |
-| /work | Gallery sidebar beside a featured project and filterable project wall | Lens shutters uncover project images |
+| / and /home | Intro beside a glass viewer featuring real NADIR, Lanternmarch and VoxelBox Studio captures | Scroll or choose a project with the mouse, touch or keyboard. Each capture reveals differently and the background sculpture follows the pointer. The optional gameplay clip loads when played. |
+| /work | Gallery sidebar beside a featured image and filterable contact sheet, with responsive previews | Lens shutters uncover project images |
 | /services | Persistent service contents beside separate service chapters | Prism layers separate as each service arrives |
 | /about | Offset studio photo essay with its principles in a separate band | A layered iris opens around the studio story |
-| /games | Wide game-screen feature with a glass caption and arcade catalog | A ribbon bends around the arcade's featured game |
+| /games | Cinema marquee, wide game-screen feature and a tiered arcade catalog | A ribbon and warm projection light frame the featured game |
 | /contact | Two-lane enquiry view with contact options and form | Glass panes draw together around the inquiry |
 | /business-launch | Launch summary followed by a guided package timeline | Light climbs a stepped prism beside the launch package |
 | /case-studies | Spotlight dossier and a separate case directory | An index of refractive folios fans open |
@@ -66,9 +66,9 @@ The route inventory combines the live sitemap, shared navigation, unlisted publi
 | /agency/case-study?id=ops-dashboard | Wide evidence and narrow tool lanes | Glass panes align like an operations dashboard |
 | /agency/case-study?id=discord-automation | Tall solution panel beside the problem and results | A routing ribbon joins the automation headings |
 | /agency/case-study?id=kb-rag | Alternating single-column source cards | A prism breaks the case into source layers |
-| /quantum-lab | Centered research feature with wide evidence tables | Paired wavefronts precede the Bell-pair measurements |
-| /quantum-lab-chsh | Two-column Bell test opening with full-width results | The lens rotates through Bell measurement angles |
-| /quantum-lab-depth | Circuit-depth plot beside the reading column | Refracted circuit layers separate before the depth plot |
+| /quantum-lab | Bell-pair observation notebook with wide evidence tables | Paired wavefronts precede the Bell-pair measurements |
+| /quantum-lab-chsh | Plum notebook insert with the Bell test setup and full-width results | The lens rotates through Bell measurement angles |
+| /quantum-lab-depth | Green graph-paper insert with the circuit-depth plot beside the reading column | Refracted circuit layers separate before the depth plot |
 | /404 | Self-contained recovery card with centered actions | A fragmented light ribbon finds the recovery links |
 
 The origin retains redirect and status handling for retired servers, /fivem-server, /rp/, /index, /start-a-project, and gated routes. The /404 design remains available through its existing route.

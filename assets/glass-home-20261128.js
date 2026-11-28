@@ -3,6 +3,11 @@ const stage = home?.querySelector("[data-home-motion]");
 const button = home?.querySelector(".gh-motion");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const storageKey = "voxelbox-glass-motion";
+const prism = stage?.querySelector("[data-project-prism]");
+const prismTabs = [...(prism?.querySelectorAll("[data-prism-tabs] a") ?? [])];
+const prismPanels = [...(prism?.querySelectorAll("[data-prism-panel]") ?? [])];
+const gameplay = prism?.querySelector(".gh-prism-gameplay");
+const watchGameplay = prism?.querySelector(".gh-prism-watch");
 
 const chapters = [
   ["design", "gallery"],
@@ -21,6 +26,8 @@ const chapters = [
 let paused = false;
 let frame = 0;
 let pointer = null;
+let selectedProject = -1;
+let projectChosen = false;
 
 function restorePreference() {
   try {
@@ -32,6 +39,98 @@ function restorePreference() {
 
 const clamp = value => Math.min(1, Math.max(0, value));
 const motionAllowed = () => !paused && !reducedMotion.matches;
+
+function stopGameplay(restoreFocus = false) {
+  if (!gameplay || gameplay.hidden) return;
+  const hadFocus = gameplay === document.activeElement;
+  gameplay.pause();
+  gameplay.hidden = true;
+  watchGameplay.hidden = false;
+  if (restoreFocus && hadFocus) watchGameplay.focus({preventScroll: true});
+}
+
+function setupGameplay() {
+  if (!watchGameplay || !gameplay?.canPlayType("video/webm")) return;
+  const still = gameplay.closest(".gh-prism-shot")?.querySelector("img");
+  watchGameplay.hidden = false;
+  watchGameplay.addEventListener("click", () => {
+    if (still?.currentSrc) gameplay.poster = still.currentSrc;
+    gameplay.hidden = false;
+    watchGameplay.hidden = true;
+    if (gameplay.readyState) gameplay.currentTime = 0;
+    gameplay.focus({preventScroll: true});
+    gameplay.play().catch(() => stopGameplay(true));
+  });
+  gameplay.addEventListener("ended", () => stopGameplay(true));
+}
+
+function showProject(index) {
+  if (!prismPanels[index] || selectedProject === index) return;
+  stopGameplay();
+  selectedProject = index;
+  prism.dataset.prismProject = prismPanels[index].id;
+  prismPanels.forEach((panel, position) => {
+    const active = position === index;
+    panel.hidden = !active;
+    prismTabs[position].setAttribute("aria-selected", String(active));
+    prismTabs[position].tabIndex = active ? 0 : -1;
+  });
+}
+
+function chooseProject(index) {
+  projectChosen = true;
+  prism.setAttribute("data-prism-manual", "");
+  showProject(index);
+}
+
+function setupPrism() {
+  if (!prismTabs.length || prismTabs.length !== prismPanels.length) return;
+  const tabList = prism.querySelector("[data-prism-tabs]");
+  tabList.setAttribute("role", "tablist");
+  prismTabs.forEach((tab, index) => {
+    const panel = prismPanels[index];
+    tab.id = panel.id + "-tab";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      chooseProject(index);
+    });
+  });
+
+  tabList.addEventListener("keydown", event => {
+    const current = prismTabs.indexOf(event.target);
+    if (current < 0) return;
+    const last = prismTabs.length - 1;
+    const next = {
+      ArrowLeft: current === 0 ? last : current - 1,
+      ArrowRight: current === last ? 0 : current + 1,
+      Home: 0,
+      End: last,
+      " ": current
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    chooseProject(next);
+    prismTabs[next].focus({preventScroll: true});
+  });
+
+  function chooseFromFragment() {
+    const index = prismPanels.findIndex(panel => "#" + panel.id === location.hash);
+    if (index < 0) return;
+    chooseProject(index);
+  }
+
+  chooseFromFragment();
+  if (selectedProject < 0) showProject(0);
+  prism.setAttribute("data-prism-ready", "");
+  addEventListener("hashchange", chooseFromFragment);
+  setupGameplay();
+}
 
 function render() {
   frame = 0;
@@ -49,6 +148,11 @@ function render() {
     stage.style.setProperty("--gh-y", y * 65 + "px");
     stage.style.setProperty("--gh-scroll", exit * 90 + "px");
     stage.style.setProperty("--gh-turn", x * 7 + "deg");
+    if (selectedProject >= 0 && !projectChosen && !prism.contains(document.activeElement)) {
+      const interval = Math.min(110, Math.max(68, viewport * .11));
+      const distance = Math.max(0, -heroBounds.top);
+      showProject(Math.min(prismPanels.length - 1, Math.floor(distance / interval)));
+    }
   }
 
   measurements.forEach((bounds, index) => {
@@ -83,6 +187,7 @@ function syncMotion() {
   if (active) {
     schedule();
   } else {
+    stopGameplay();
     cancelAnimationFrame(frame);
     frame = 0;
     pointer = null;
@@ -94,6 +199,7 @@ function syncMotion() {
 }
 
 if (home) {
+  setupPrism();
   button?.addEventListener("click", () => {
     paused = !paused;
     try {

@@ -1,0 +1,351 @@
+/* The lab's paper, ink, and measurement styles are shared across the three experiments. */
+body.ql-page[data-flagship="article"] {
+  --qn-ink: #202835;
+  --qn-muted: #4e5663;
+  --qn-paper: #faf6ea;
+  --qn-line: #c4c9cb;
+  --qn-accent: #235a79;
+  --qn-pencil: #d4e5ed;
+  --qn-annotation: #e4edf1;
+  --qn-shell: #121e2f;
+  background: radial-gradient(ellipse at 50% 12%, #31435b, var(--qn-shell) 52%);
+}
+
+body.ql-page[data-route="quantum-lab-chsh"] {
+  --qn-paper: #faf3ef;
+  --qn-accent: #743c61;
+  --qn-pencil: #e9d4df;
+  --qn-annotation: #f2e0e8;
+  --qn-shell: #221b2d;
+  background: radial-gradient(ellipse at 51% 13%, #46354c, var(--qn-shell) 57%);
+}
+
+body.ql-page[data-route="quantum-lab-depth"] {
+  --qn-paper: #f2f6ec;
+  --qn-accent: #285f52;
+  --qn-pencil: #c9e1d8;
+  --qn-annotation: #e0eee5;
+  --qn-shell: #13282a;
+  background: radial-gradient(ellipse at 50% 12%, #304743, var(--qn-shell) 55%);
+}
+
+body.ql-page .ql-top {
+  padding-inline: max(5%, calc((100% - 72rem) / 2));
+  border-bottom: 1px solid #c6dbef4d;
+  background: #121b2cda;
+}
+
+body.ql-page .ql-top a {
+  color: #e6f1ff;
+}
+
+body.ql-page[data-flagship="article"] .ql-article {
+  --ql-paper: var(--qn-paper);
+  --ql-ink: var(--qn-ink);
+  --ql-muted: var(--qn-muted);
+  --ql-line: var(--qn-line);
+  --ql-green: var(--qn-accent);
+  box-sizing: border-box;
+  width: min(calc(100% - 1.25rem), 73rem);
+  margin: clamp(1.1rem, 4.4vw, 4.2rem) auto;
+  padding: clamp(.9rem, 4.7vw, 4.1rem);
+  border: 1px solid #e5dcc6;
+  border-top: 5px solid var(--qn-accent);
+  border-radius: 8px 8px 19px 9px;
+  color: var(--qn-ink);
+  background:
+    linear-gradient(90deg, transparent 0 calc(100% - 7px), #c7bca02c calc(100% - 7px)),
+    var(--qn-paper);
+  box-shadow: 0 28px 65px #050c15a9, inset 0 -5px #afa58725;
+  color-scheme: light;
+}
+
+[data-flagship="article"].ql-page .ql-article .glass-motif {
+  height: clamp(260px, 40vw, 475px);
+  opacity: .22;
+  mix-blend-mode: multiply;
+}
+
+[data-flagship="article"].ql-page .ql-article h1 {
+  margin-bottom: .43em;
+  color: var(--qn-ink);
+  font-size: clamp(2.22rem, 6.3vw, 6rem);
+  line-height: .99;
+  letter-spacing: -.067em;
+  overflow-wrap: anywhere;
+}
+
+[data-flagship="article"].ql-page .ql-article h2 {
+  margin-top: clamp(1.9rem, 5vw, 4rem);
+  color: var(--qn-accent);
+  font-size: clamp(1.65rem, 3.65vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -.053em;
+  padding-top: .5em;
+  border-top: 1px solid var(--qn-line);
+}
+
+[data-flagship="article"].ql-page .ql-article p {
+  color: var(--qn-ink);
+  line-height: 1.68;
+}
+
+[data-flagship="article"].ql-page .ql-article > p:first-of-type {
+  margin-top: .7em;
+  color: var(--qn-accent);
+  font: 650 clamp(.74rem, 1.3vw, .86rem)/1.55 ui-monospace, monospace;
+}
+
+[data-flagship="article"].ql-page .ql-article > p:first-of-type em {
+  font-style: normal;
+}
+
+[data-flagship="article"].ql-page .ql-article > p:nth-of-type(2) {
+  padding: clamp(.9rem, 3.2vw, 1.8rem);
+  border: 1px solid var(--qn-line);
+  border-left: 4px solid var(--qn-accent);
+  border-radius: 0 15px 15px 0;
+  background: var(--qn-annotation);
+}
+
+[data-flagship="article"].ql-page .ql-article p strong {
+  color: var(--qn-accent);
+}
+
+[data-flagship="article"].ql-page .ql-article :is(a,summary) {
+  color: var(--qn-accent);
+  text-underline-offset: .22em;
+}
+
+[data-flagship="article"].ql-page .ql-article :is(a,summary,button):focus-visible {
+  outline: 2px solid var(--qn-accent);
+  outline-offset: 4px;
+}
+
+[data-flagship="article"].ql-page .ql-article code {
+  color: var(--qn-accent);
+  overflow-wrap: anywhere;
+}
+
+[data-flagship="article"].ql-page .ql-article table {
+  width: 100%;
+  background-color: #ffffff6b;
+  border: 1px solid var(--qn-line);
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-flagship="article"].ql-page .ql-article :is(th,td) {
+  padding: .69em .63em;
+  color: var(--qn-ink);
+  border-bottom: 1px solid var(--qn-line);
+  overflow-wrap: anywhere;
+}
+
+[data-flagship="article"].ql-page .ql-article th {
+  color: var(--qn-ink);
+  background: var(--qn-pencil);
+  font-size: .92em;
+  line-height: 1.35;
+}
+
+[data-flagship="article"].ql-page .ql-article tbody tr:nth-child(even) {
+  background: #ffffff7e;
+}
+
+[data-flagship="article"].ql-page .ql-article details {
+  box-sizing: border-box;
+  margin-block: 1.6rem;
+  padding: 0 clamp(.45rem, 2.3vw, 1.2rem);
+  border: 1px solid var(--qn-line);
+  border-radius: 10px;
+  background: #fffcf57e;
+}
+
+[data-flagship="article"].ql-page .ql-article details[open] {
+  padding-bottom: clamp(.55rem, 2.3vw, 1.2rem);
+}
+
+[data-flagship="article"].ql-page .ql-article summary {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+[data-flagship="article"].ql-page .ql-article details th:first-child { width: 29%; }
+
+[data-flagship="article"].ql-page main .glass-has-scene > .glass-motion-button {
+  z-index: 5;
+  background-color: #eff4fa;
+  border-color: #536c82;
+  color: #1f364a;
+}
+
+[data-flagship="article"].ql-page main .glass-has-scene > .glass-motion-button:hover {
+  background-color: #dce9f2;
+}
+
+/* The first notebook pairs the two preparations within a single observation. */
+[data-route="quantum-lab"] .ql-article > h1 {
+  max-width: 16.5ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+[data-route="quantum-lab"] .ql-article > p:first-of-type { text-align: center; }
+
+[data-route="quantum-lab"] .ql-article > table:first-of-type th:nth-child(1) { width: 26%; }
+[data-route="quantum-lab"] .ql-article > table:first-of-type th:nth-child(2) { width: 20%; }
+[data-route="quantum-lab"] .ql-article > table:first-of-type th:nth-child(3) { width: 20%; }
+
+[data-route="quantum-lab"] .ql-article > table:first-of-type tbody tr:nth-last-child(-n + 2) {
+  background: var(--qn-annotation);
+}
+
+[data-route="quantum-lab"] .ql-article > table:first-of-type tbody tr:nth-last-child(-n + 2) td:last-child {
+  color: var(--qn-accent);
+  font-weight: 720;
+}
+
+/* The CHSH spread gives the classical limit and measured hardware score their own note. */
+[data-route="quantum-lab-chsh"] .ql-article > p:nth-of-type(3) {
+  padding: clamp(.68rem, 2.45vw, 1.35rem);
+  border-block: 1px solid #cabbc5;
+  background: #fff9fd93;
+}
+
+[data-route="quantum-lab-chsh"] .ql-article > table:first-of-type th:last-child { width: 28%; }
+
+[data-route="quantum-lab-chsh"] .ql-article > table:first-of-type tbody tr:nth-child(2) {
+  background: var(--qn-annotation);
+}
+
+[data-route="quantum-lab-chsh"] .ql-article > table:first-of-type tbody tr:nth-child(2) td {
+  color: var(--qn-accent);
+}
+
+[data-route="quantum-lab-chsh"] .ql-article details th:first-child { width: 22%; }
+[data-route="quantum-lab-chsh"] .ql-article details th:last-child { width: 23%; }
+
+/* Circuit depth is a graph-paper insert. The source bar widths and 2.0 reference stay fixed. */
+[data-route="quantum-lab-depth"] .ql-article > .ql-depth {
+  padding: clamp(.7rem, 2.7vw, 1.5rem);
+  border: 1px solid #95aea6;
+  border-radius: 11px;
+  background:
+    repeating-linear-gradient(90deg, #71958922 0 1px, transparent 1px 19px),
+    repeating-linear-gradient(0deg, #71958922 0 1px, transparent 1px 19px),
+    #eaf2e7;
+  box-shadow: 0 11px 30px #435c492e, inset 0 0 0 4px #ffffff6e;
+}
+
+[data-route="quantum-lab-depth"] .ql-depth figcaption {
+  color: #1c483e;
+  line-height: 1.3;
+}
+
+[data-route="quantum-lab-depth"] .ql-depth-group:has(.ql-depth-below) > strong {
+  color: #723917;
+}
+
+[data-route="quantum-lab-depth"] .ql-article > table:first-of-type tbody tr:nth-last-child(-n + 2) td:nth-child(4) {
+  color: #723917;
+  background-color: #f4e5d7;
+}
+
+[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(2) { width: 18%; }
+[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(3) { width: 19%; }
+[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(4) { width: 23%; }
+
+@media (min-width: 51rem) {
+  [data-route="quantum-lab-chsh"].ql-page .ql-article {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    column-gap: clamp(1.4rem, 4.5vw, 4.2rem);
+  }
+
+  [data-route="quantum-lab-chsh"].ql-page .ql-article > h1 {
+    font-size: clamp(2.45rem, 5.25vw, 5.4rem);
+  }
+
+  [data-route="quantum-lab-depth"] .ql-article > .ql-depth {
+    grid-row: 3 / span 5;
+    margin-top: 1em;
+  }
+
+  [data-flagship="article"].ql-page main .glass-has-scene > .glass-motion-button {
+    right: clamp(.75rem, 2vw, 1.25rem);
+  }
+}
+
+@media (max-width: 44rem) {
+  body.ql-page[data-flagship="article"] .ql-article { margin-top: .88rem; }
+
+  [data-flagship="article"].ql-page .ql-article > h1 {
+    font-size: clamp(2.05rem, 10.35vw, 4rem);
+  }
+
+  [data-flagship="article"].ql-page .ql-article > p:nth-of-type(2) { font-size: 1rem; }
+
+  [data-flagship="article"].ql-page .ql-article table {
+    font-size: clamp(.66rem, 2.4vw, .83rem);
+    line-height: 1.32;
+  }
+
+  [data-flagship="article"].ql-page .ql-article :is(th,td) { padding: .58em .34em; }
+
+  [data-flagship="article"].ql-page main .glass-has-scene > .glass-motion-button { margin: .6rem 0 0 auto; }
+
+  [data-route="quantum-lab-depth"] .ql-depth-row { grid-template-columns: minmax(0, 1fr) 3.25rem; }
+  [data-route="quantum-lab-depth"] .ql-depth-axis { margin-right: 3.5rem; }
+}
+
+@keyframes qn-paired-observations {
+  from { box-shadow: inset 2px 0 #5386a4; }
+  to { box-shadow: inset 0 0 #5386a4; }
+}
+
+@keyframes qn-hardware-trace {
+  from { background-position: -160% center; }
+  to { background-position: 205% center; }
+}
+
+@keyframes qn-depth-crossing {
+  from { box-shadow: inset 0 0 0 #783916; }
+  to { box-shadow: inset 0 2px #783916; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body.ql-page[data-flagship="article"]:not([data-glass-paused]) main[data-glass-motion] .ql-article tbody td {
+      animation: none;
+      background-image: none;
+    }
+
+    body[data-route="quantum-lab"]:not([data-glass-paused]) main[data-glass-motion]
+      .ql-article > table:first-of-type tbody tr:nth-last-child(-n + 2) td:last-child {
+      animation: qn-paired-observations 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 45%;
+    }
+
+    body[data-route="quantum-lab-chsh"]:not([data-glass-paused]) main[data-glass-motion]
+      .ql-article > table:first-of-type tbody tr:nth-child(2) td {
+      background-image: linear-gradient(112deg, transparent, #96346445, transparent);
+      background-repeat: no-repeat;
+      background-size: 60% 100%;
+      animation: qn-hardware-trace 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 43%;
+    }
+
+    body[data-route="quantum-lab-depth"]:not([data-glass-paused]) main[data-glass-motion] .ql-depth-bar::before {
+      display: none;
+    }
+
+    body[data-route="quantum-lab-depth"]:not([data-glass-paused]) main[data-glass-motion] .ql-depth-group:has(.ql-depth-below) {
+      animation: qn-depth-crossing 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 9% cover 44%;
+    }
+  }
+}
