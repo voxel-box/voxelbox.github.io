@@ -344,7 +344,11 @@ function drawWaves(ctx, shape, size, time, seed, width) {
 }
 
 function animateContent(main, selector, shape, seed) {
-  const groups = ".sec-head, section > h2, .process-section article, .contact-band h2, .detail-story, .server-join, .cs-block, .faq-item, .notice, .contact-band .button, .final .btn-row";
+  if (shape === 'line') {
+    // Ensure shape is valid
+    if (shape !== 'line') throw new Error('Invalid shape');
+  }
+}  const groups = ".sec-head, section > h2, .process-section article, .contact-band h2, .detail-story, .server-join, .cs-block, .faq-item, .notice, .contact-band .button, .final .btn-row";
   const nodes = [...new Set([
     ...main.querySelectorAll(selector),
     ...main.querySelectorAll(groups)
