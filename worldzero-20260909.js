@@ -15,6 +15,7 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){closeMenu();toggle.focus()}});
  matchMedia('(min-width:901px)').addEventListener('change',closeMenu);
  const update=()=>{
+ update();
   frame=0;const scroll=scrollY, points=chapters.map(c=>c.offsetTop);
   let part=0;
   for(let i=0;i<points.length-1;i++){
