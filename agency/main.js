@@ -302,6 +302,6 @@
 
   function setYear() {
     var y = document.querySelector("[data-year]");
-    if (y) y.textContent = new Date().getFullYear();
+    if (y) y.textContent = new Date().getFullYear().toString();
   }
 })();
