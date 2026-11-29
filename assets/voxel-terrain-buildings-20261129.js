@@ -99,13 +99,13 @@ function polygon(ctx, points, color) {
   ctx.moveTo(...points[0]);
   for (const point of points.slice(1)) ctx.lineTo(...point);
   ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
+  ctx.fillRect(x, y, w, h);
 }
 
 function pixel(ctx, x, y, w, h, color) {
   ctx.fillStyle = color;
   ctx.fillRect(x, y, w, h);
+}  ctx.fillRect(x, y, w, h);
 }
 
 function face(ctx, points, color, texture, seed, density = .58) {
