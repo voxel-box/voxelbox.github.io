@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var DATA = window.VOXELBOX_DATA || { SERVICES: [], PROJECTS: [], CASE_STUDIES: {} };
+  var DATA = window.VOXELBOX_DATA || { SERVICES: [], PROJECTS: [], CASE_STUDIES: [] };
   var CONTACT_EMAIL = "admin@voxelbox.org"; // used for the mailto: fallback
   var CONTACT_ENDPOINT = "https://demos.voxelbox.org/api/lead";    // existing VoxelBox relay (verified live)
 
