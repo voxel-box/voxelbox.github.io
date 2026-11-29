@@ -414,10 +414,11 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
-function settlementRows(plots, width) {
+function settlementRows(plots, width, levelWork) {
   const rows = [];
   for (const plot of plots) {
-    let row = rows.find(([first]) => first.step === plot.step && Math.abs(first.top - plot.top) < 16);
+    const level = levelWork && plot.step?.section.id === "design";
+    let row = rows.find(([first]) => first.step === plot.step && (level || Math.abs(first.top - plot.top) < 16));
     if (!row) rows.push(row = []);
     row.push(plot);
   }
@@ -429,20 +430,21 @@ function settlementRows(plots, width) {
       row,
       left: first.x - first.scale * 128,
       right: last.x + last.scale * 128,
+      level: levelWork && first.step?.section.id === "design",
       visibility: clamp((first.clip?.[1] ?? width) / (width * .24), 0, 1),
     };
   });
 }
 
-function settlementElevation(plots, offset, width, height, lift, shoulder) {
-  const rows = settlementRows(plots, width);
+function settlementElevation(plots, offset, width, height, lift, shoulder, levelWork) {
+  const rows = settlementRows(plots, width, levelWork);
   return worldX => {
     const x = worldX - offset;
     const native = relief(worldX, terrain[2], 2, height, lift);
     const roll = Math.sin(worldX / 157) * 13 + Math.sin(worldX / 62) * 5 +
       (hash(Math.floor(worldX / (step * 3)), 0, 40) - .5) * step;
     let crest = native;
-    for (const {row, left, right, visibility} of rows) {
+    for (const {row, left, right, visibility, level} of rows) {
       const outside = Math.max(left - x, x - right, 0);
       if (outside >= shoulder || visibility === 0) continue;
       let index = 0;
@@ -451,10 +453,11 @@ function settlementElevation(plots, offset, width, height, lift, shoulder) {
       const to = row[index + 1] ?? from;
       const fraction = to === from ? 0 : clamp((x - from.x) / (to.x - from.x), 0, 1);
       const foot = from.y + (to.y - from.y) * fraction;
-      const grade = foot - 12 * from.scale - step;
+      const scale = level ? from.scale + (to.scale - from.scale) * fraction : from.scale;
+      const grade = foot - 12 * scale - step;
       const weight = (1 - outside / shoulder) * visibility;
       const blend = weight * weight * (3 - 2 * weight);
-      const planted = Math.max(height * .28, Math.min(foot - step * .5, grade + roll));
+      const planted = Math.max(height * .28, Math.min(foot - step * .5, grade + roll * (level ? .5 : 1)));
       crest = Math.min(crest, native + (planted - native) * blend);
     }
     return floorTo(crest, step);
@@ -478,6 +481,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
   const rise = panoramic ? height * clamp((viewportHeight - 920) * .00023, 0, .12) : 0;
   const elevations = [.32, .61, .96, 1.04].map(depth => depth * rise);
   const connectedRoute = home || path === "work" || path === "games";
+  const levelWork = home && viewportWidth >= 1120;
   const settlementReach = Math.min(610, Math.max(width * .31, height * .46));
   let mist;
   if (viewportWidth <= 760) {
@@ -536,7 +540,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
       const end = Math.ceil((offset + width) / tileWidth);
       const lift = elevations[index] + (connectedFrame && index === 2 ? height * .048 : 0);
       const elevation = index === 2 && connectedRoute
-        ? settlementElevation(buildings, offset, width, height, lift, settlementReach) : null;
+        ? settlementElevation(buildings, offset, width, height, lift, settlementReach, levelWork) : null;
       for (let tile = first; tile < end; tile++) {
         const profile = elevation && Array.from({length: (tileWidth + 2 * tileMargin) / step + 1},
           (_, i) => elevation(tile * tileWidth - tileMargin + i * step));
