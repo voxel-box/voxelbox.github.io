@@ -46,7 +46,7 @@ body[data-route="case-studies/studio-site"] {
 }
 body[data-route="case-studies/the-fleet"] {
   --vd-evidence-motion: vd-orbit;
-  --vd-evidence-light: conic-gradient(from 210deg at 76% 48%, transparent, #c1e7ff65, transparent 28% 55%, #9eadf24d, transparent 81%);
+  --vd-evidence-light: conic-gradient(from 210deg at 76% 48%, transparent, #c1e7ff65, transparent 28% 55%, #9eadf24 50%, transparent 81%);
 }
 body[data-route="case-studies/voxelburg"] {
   --vd-evidence-motion: vd-rise;
