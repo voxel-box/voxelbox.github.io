@@ -267,7 +267,7 @@
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px 26px;
 }
 [data-layout="agency-case"] [data-cs-content] .cs-block { padding: clamp(15px,2.4vw,30px); border: 1px solid var(--glass-line); border-radius: 17px; background: #314367af; }
-[data-layout="agency-case"] [data-cs-content] .modal-body > .btn { justify-self: start; }
+[data-layout="agency-case"] [data-cs-content] .modal-body > .btn { justify-self: flex-start; }
 
 /* Quantum stories use three different approaches to their evidence. */
 [data-layout="lab-article"] .ql-article { width: min(90%,1050px); }
