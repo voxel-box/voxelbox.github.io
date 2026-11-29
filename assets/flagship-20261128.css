@@ -169,7 +169,7 @@ body[data-flagship] {
 [data-flagship="case-study"] main .page-hero {
   background-image: linear-gradient(105deg, #130d1f 26%, transparent 90%), radial-gradient(ellipse at 76% 40%, #45335a, transparent 68%);
 }
-[data-flagship="case-study"] .flagship-milestone-in { animation: flagship-milestone .65s ease-out both; }
+[data-flagship="case-study"] .flagship-milestone-in { animation: flagship-milestone .65s ease-out; }
 @keyframes flagship-milestone {
   from { box-shadow: inset 4px 0 var(--flag-lilac); }
   to { box-shadow: inset 0 0 transparent; }
