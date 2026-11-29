@@ -22,7 +22,7 @@
     if (attrs) for (var k in attrs) { if (attrs[k] != null) node.setAttribute(k, attrs[k]); }
     if (html != null) node.innerHTML = html;
     return node;
-  }
+  }:
   function $(sel, root) { return (root || document).querySelector(sel); }
 
   document.addEventListener("DOMContentLoaded", function () {
