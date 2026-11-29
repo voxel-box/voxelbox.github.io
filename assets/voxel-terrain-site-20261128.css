@@ -281,8 +281,7 @@ body[data-flagship] main[data-glass-primary="contact"] #inquiry-form .brief-opti
   color: var(--terrain-ink);
 }
 body[data-flagship] main[data-glass-primary="contact"] .gp-intro::after { --terrain-grid-ink: var(--terrain-green); }
-body[data-flagship] main[data-glass-primary="contact"] .field :is(input, select, textarea):not([type="hidden"]) {
-  background: var(--terrain-paper);
+body[data-flagship] main[data-glass-primary="contact"] .field :is(input, select, textarea):not([type="hidden"]) { display: block; padding: .5rem; }  background: var(--terrain-paper);
   color: var(--terrain-ink);
   border-color: var(--terrain-green);
 }
