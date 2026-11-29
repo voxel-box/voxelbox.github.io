@@ -307,9 +307,9 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     }
   }
 
-  function paintGround(ctx, buildings, offset) {
+  function paintGround(ctx, buildings, offset, withHillsides = true) {
     drawTrails(ctx, buildings, offset);
-    paintLayer(ctx, buildings, drawBuildingGround);
+    if (withHillsides) paintLayer(ctx, buildings, drawBuildingGround);
   }
 
   function paintBuildings(ctx, buildings, time) {

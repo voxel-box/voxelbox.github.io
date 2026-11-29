@@ -1,5 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=meadow1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=lowland1";
 import {mountWorldStory} from "./voxel-terrain-story-20261129.js?v=baked1";
 
 const ink = "#152327";
@@ -388,6 +388,63 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
+function drawLowland(ctx, plots, offset, width, height, lift) {
+  const layer = terrain[2];
+  const bank = [];
+  const visible = plots.filter(({x, y, scale, clip, opacity}) => {
+    const margin = 110 * scale;
+    return opacity > .25 && y >= height * .12 && y < height && x >= -margin && x <= width + margin &&
+      (!clip || (x >= clip[0] - margin && x <= clip[0] + clip[1] + margin && y >= clip[2] && y <= clip[2] + clip[3]));
+  }).sort((left, right) => left.x - right.x);
+
+  for (const {x, y, scale} of visible) {
+    const bankSite = {x, y: y + 18 * scale, edge: 68 * scale};
+    const previous = bank.at(-1);
+    const distance = previous ? x - previous.x : Infinity;
+    // At narrow widths a second row can be directly in front of the first row.
+    // Both sit on the land below the higher bank instead of cutting a cliff between them.
+    if (previous && (distance < step * 2 || (distance < width * .27 && Math.abs(bankSite.y - previous.y) > distance * .55))) {
+      previous.y = Math.min(previous.y, bankSite.y);
+      previous.edge = Math.max(previous.edge, bankSite.edge);
+    } else bank.push(bankSite);
+  }
+  if (!bank.length) return;
+
+  const edge = width * .2;
+  const arrival = clamp((width - bank[0].x) / edge, 0, 1);
+  const departure = clamp(bank.at(-1).x / edge, 0, 1);
+  ctx.save();
+  ctx.globalAlpha *= Math.min(arrival, departure);
+  let index = 0;
+  for (let worldX = floorTo(offset, step); worldX < offset + width; worldX += step) {
+    const x = worldX - offset;
+    const ground = relief(worldX, layer, 2, height, lift);
+    while (bank[index + 1] && x >= bank[index + 1].x) index++;
+    const left = bank[index];
+    const right = bank[index + 1];
+    let surface = left.y;
+    if (right) {
+      const run = right.x - left.x;
+      const start = left.x + Math.min(left.edge, run * .24);
+      const end = right.x - Math.min(right.edge, run * .24);
+      const mix = clamp((x - start) / (end - start), 0, 1);
+      surface += (right.y - left.y) * mix * mix * (3 - 2 * mix);
+    }
+    const y = floorTo(surface + Math.sin(worldX / 92) * 5, step);
+    const depth = ground - y;
+    if (depth < step) continue;
+    // The thin, light turf edge continues past the buildings, above the deeper terrain.
+    block(ctx, x, y + step, step, depth, "#8ca695");
+    block(ctx, x, y + step, step, Math.min(2 * step, depth), "#a8b9a3");
+    const band = Math.min(7 * step, depth);
+    for (let row = y; row < y + band; row += step) {
+      const sample = hash(worldX / step, row / step, 126);
+      if (sample > .46) glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, row, sample > .86 ? "#c0cfb7" : "#6e9280");
+    }
+  }
+  ctx.restore();
+}
+
 function drawMeadows(ctx, plots, offset, width, shoulder) {
   const rows = [];
   for (const plot of plots) {
@@ -506,13 +563,14 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
       const offset = Math.round(world * layer.speed + view);
       const first = Math.floor(offset / tileWidth);
       const end = Math.ceil((offset + width) / tileWidth);
+      const lift = elevations[index] + (connectedFrame && index === 2 ? height * .048 : 0);
       for (let tile = first; tile < end; tile++) {
-        const lift = elevations[index] + (connectedFrame && index === 2 ? height * .048 : 0);
         const {ground, top} = tileFor(cut, index, tile, height, lift, tileLimit);
         ctx.drawImage(ground, tile * tileWidth - offset, top);
       }
       if (index !== 2) return;
-      if (connectedFrame) drawMeadows(ctx, buildings, groundOffset, width, meadowReach);
+      if (home) drawLowland(ctx, buildings, groundOffset, width, height, lift);
+      else if (connectedFrame) drawMeadows(ctx, buildings, groundOffset, width, meadowReach);
       if (storyPan) return;
       for (let current = 0; current <= lastChapter; current++) {
         const x = current * chapterStride + landmarkOrigin - world - view;
@@ -532,7 +590,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         if (opacity > 0) site(ctx, current, x, ground, size, time, opacity);
       }
     });
-    if (!connectedFrame) sites?.paintGround(ctx, buildings, groundOffset);
+    if (home || !connectedFrame) sites?.paintGround(ctx, buildings, groundOffset, !home);
     const atmosphere = mist || (storyPan && valleyMist);
     if (atmosphere) {
       travelers(ctx, time, world, view, width, height);
