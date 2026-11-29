@@ -1,5 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=baked1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=meadow1";
 import {mountWorldStory} from "./voxel-terrain-story-20261129.js?v=baked1";
 
 const ink = "#152327";
@@ -129,14 +129,8 @@ function relief(worldX, layer, index, height, lift = 0) {
   return floorTo(y - lift, step);
 }
 
-function terrainTint(layer, index, worldX) {
-  const region = worldX / (mapWidth * 1.35) + index * .38;
-  const shade = Math.max(0, Math.sin(region * 1.33 + index)) * (index < 2 ? .22 : .2);
-  return colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
-}
-
 function tileFor(cache, index, tile, height, lift, limit) {
-  const key = `${index}:${tile}`;
+  const key = `${index}:${tile}:${lift}`;
   if (cache.has(key)) {
     const value = cache.get(key);
     cache.delete(key);
@@ -156,7 +150,9 @@ function tileFor(cache, index, tile, height, lift, limit) {
   for (let col = 0; col < tileWidth; col += step) {
     const worldX = start + col;
     const y = relief(worldX, layer, index, height, lift);
-    const tint = terrainTint(layer, index, worldX);
+    const region = worldX / (mapWidth * 1.35) + index * .38;
+    const shade = Math.max(0, Math.sin(region * 1.33 + index)) * (index < 2 ? .22 : .2);
+    const tint = colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
     const treeBand = index === 0 ? 20 : step;
     block(ctx, col, y + treeBand, step, height - y + step, tint);
     for (let row = y - step; row < Math.min(height + step, y + layer.band); row += step) {
@@ -392,36 +388,52 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
-function buildSlopes(ctx, plots, offset, width, height, lift) {
-  const layer = terrain[2];
-  const slopes = plots.filter(plot => plot.step).map(plot => ({
-    x: plot.x,
-    y: Math.max(height * .35, plot.y + 28 * plot.scale),
-    crest: 76 * plot.scale,
-    shoulder: 310 * plot.scale,
-  }));
-  if (!slopes.length) return;
-  for (let worldX = floorTo(offset, step); worldX < offset + width; worldX += step) {
-    const x = worldX - offset;
-    const ground = relief(worldX, layer, 2, height, lift);
-    let y = ground;
-    for (const slope of slopes) {
-      const distance = Math.abs(x - slope.x);
-      if (distance >= slope.shoulder || slope.y >= ground) continue;
-      const rise = clamp((slope.shoulder - distance) / (slope.shoulder - slope.crest), 0, 1);
-      y = Math.min(y, ground - (ground - slope.y) * rise * rise * (3 - 2 * rise));
-    }
-    if (ground - y < step) continue;
-    y = floorTo(y, step);
-    block(ctx, x, y + step, step, ground - y, terrainTint(layer, 2, worldX));
-    for (let row = y; row < ground + step; row += step) {
-      const sample = hash(worldX / step, row / step, 126);
-      if (sample > .32) glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, row, sample > .83 ? "#aec4aa" : "#4a7062");
+function drawMeadows(ctx, plots, offset, width, shoulder) {
+  const rows = [];
+  for (const plot of plots) {
+    if (!plot.step) continue;
+    let row = rows.find(([first]) => first.step === plot.step && Math.abs(first.top - plot.top) < 16);
+    if (!row) rows.push(row = []);
+    row.push(plot);
+  }
+  rows.sort(([a], [b]) => a.y - b.y);
+
+  for (const row of rows) {
+    row.sort((a, b) => a.x - b.x);
+    const first = row[0];
+    const last = row.at(-1);
+    const start = Math.max(0, first.x - shoulder);
+    const end = Math.min(width, last.x + shoulder);
+    let index = 0;
+    for (let worldX = floorTo(offset + start, step); worldX < offset + end; worldX += step) {
+      const x = worldX - offset;
+      while (index + 1 < row.length && x >= row[index + 1].x) index++;
+      const from = row[index];
+      const to = row[index + 1] ?? from;
+      const fraction = to === from ? 0 : clamp((x - from.x) / (to.x - from.x), 0, 1);
+      const scale = from.scale + (to.scale - from.scale) * fraction;
+      const foot = from.y + (to.y - from.y) * fraction;
+      const edge = clamp(Math.min(x - first.x + shoulder, last.x + shoulder - x) / shoulder, 0, 1);
+      const weight = edge * edge * (3 - 2 * edge);
+      const texture = (hash(Math.floor(worldX / 27), 0, 141) - .5) * step;
+      const roll = Math.sin(worldX / 104) * 9 + Math.sin(worldX / 235) * 12 + texture;
+      const crest = floorTo(foot + 9 * scale + roll + (1 - weight) * 20, step);
+      const depth = Math.round(clamp(72 * scale, 45, 92) / step) * step;
+      for (let distance = 0; distance <= depth; distance += step) {
+        const y = crest + distance;
+        const sample = hash(worldX / step, y / step, 126);
+        const fade = 1 - distance / (depth + step);
+        if (sample < (1.1 - fade * weight) * .44) continue;
+        ctx.globalAlpha = .74 * weight * fade ** 1.55;
+        block(ctx, x, y, step, step, distance <= step ? "#a4b69e" : "#779884");
+        if (sample > .61) glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, y, "#345e50");
+      }
     }
   }
+  ctx.globalAlpha = 1;
 }
 
-function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, home, routeAnchor, sites, story) {
+function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, path, home, routeAnchor, sites, story) {
   const compact = viewportWidth <= 650;
   const panoramic = viewportWidth >= 1700 && viewportWidth >= viewportHeight * 2;
   const height = compact ? 880 : 760;
@@ -437,6 +449,8 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
   const size = compact ? clamp(width / 620, .56, .77) : clamp(districtWidth / 1190, .89, panoramic ? 1.24 : 1.44);
   const rise = panoramic ? height * clamp((viewportHeight - 920) * .00023, 0, .12) : 0;
   const elevations = [.32, .61, .96, 1.04].map(depth => depth * rise);
+  const connectedRoute = home || path === "work" || path === "games";
+  const meadowReach = clamp(width * .28, 170, 440);
   let mist;
   if (viewportWidth <= 760) {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -462,10 +476,14 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     const storyFrame = story?.render(scroll);
     const trackTravel = sites?.trackTravel(scroll, viewportHeight, storyFrame) ?? 0;
     const homeStory = home && storyFrame;
-    const storyPan = homeStory || storyFrame?.entered;
+    const connectedFrame = connectedRoute && storyFrame;
+    const storyPan = connectedFrame || storyFrame?.entered;
     const groundTravel = trackTravel + (storyPan ? storyFrame.x : 0);
     const base = storyPan ? routeAnchor : progress;
-    const world = base * chapterStride + groundTravel * width / (viewportWidth * terrain[2].speed);
+    const groundScale = width / (viewportWidth * terrain[2].speed);
+    // Work and Play begin at the same map coordinates as their matching sections of Home.
+    const origin = connectedFrame ? routeAnchor * viewportWidth * groundScale : base * chapterStride;
+    const world = origin + groundTravel * groundScale;
     const chapter = Math.floor(progress);
     const transition = progress - chapter;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -475,12 +493,13 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     block(ctx, 0, 0, width, height, colorBetween(skies[chapter], skies[Math.min(chapter + 1, skies.length - 1)], transition));
     cloudsInView(ctx, sky, time, world, view, width, height, compact);
     crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view),
-      Math.round(height * (compact ? .54 : homeStory ? .132 : .25)));
+      Math.round(height * (compact ? .54 : connectedFrame ? .132 : .25)));
     dispatch(ctx, time, world, view, width, height);
     const groundOffset = Math.round(world * terrain[2].speed + view);
     const buildings = sites?.project({
       cameraOffset: groundOffset, stride: chapterStride, view, width, height, speed: terrain[2].speed,
-      relief: x => relief(x, terrain[2], 2, height, elevations[2]), moving, scroll, story, storyFrame
+      relief: x => relief(x, terrain[2], 2, height, elevations[2]), moving, scroll, story, storyFrame,
+      groundReach: connectedFrame ? meadowReach : 0,
     }) || [];
 
     terrain.forEach((layer, index) => {
@@ -488,11 +507,12 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
       const first = Math.floor(offset / tileWidth);
       const end = Math.ceil((offset + width) / tileWidth);
       for (let tile = first; tile < end; tile++) {
-        const {ground, top} = tileFor(cut, index, tile, height, elevations[index], tileLimit);
+        const lift = elevations[index] + (connectedFrame && index === 2 ? height * .048 : 0);
+        const {ground, top} = tileFor(cut, index, tile, height, lift, tileLimit);
         ctx.drawImage(ground, tile * tileWidth - offset, top);
       }
       if (index !== 2) return;
-      if (homeStory) buildSlopes(ctx, buildings, groundOffset, width, height, elevations[2]);
+      if (connectedFrame) drawMeadows(ctx, buildings, groundOffset, width, meadowReach);
       if (storyPan) return;
       for (let current = 0; current <= lastChapter; current++) {
         const x = current * chapterStride + landmarkOrigin - world - view;
@@ -512,11 +532,13 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         if (opacity > 0) site(ctx, current, x, ground, size, time, opacity);
       }
     });
-    sites?.paintGround(ctx, buildings, groundOffset);
+    if (!connectedFrame) sites?.paintGround(ctx, buildings, groundOffset);
     const atmosphere = mist || (storyPan && valleyMist);
     if (atmosphere) {
       travelers(ctx, time, world, view, width, height);
+      const clearing = connectedFrame && !home ? clamp(storyFrame.x / (storyFrame.width * .66), 0, 1) : 0;
       const reveal = homeStory ? clamp(storyFrame.x / (storyFrame.width * .34), 0, 1)
+        : connectedFrame ? .58 + clearing * .42
         : home ? clamp((scroll - viewportHeight * .06) / (viewportHeight * .40), 0, 1) : 1;
       ctx.globalAlpha = reveal * reveal * (3 - 2 * reveal);
       block(ctx, 0, 0, width, height, atmosphere);
@@ -668,7 +690,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     if (!paint) arrive(source, initialTarget());
     canvas.width = w;
     canvas.height = h;
-    paint = makeScene(ctx, w, h, width, height, home, routeAnchor, sites, story);
+    paint = makeScene(ctx, w, h, width, height, path, home, routeAnchor, sites, story);
     paint(progress, time, motionAllowed());
     if (sites) {
       measure();

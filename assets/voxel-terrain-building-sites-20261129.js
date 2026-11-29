@@ -232,7 +232,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     return activeTrack.scrollLeft * smooth(visibleHeight / 74) * smooth(visibleWidth / Math.min(150, bounds.width));
   }
 
-  function project({cameraOffset, stride, view, width, height, speed, relief, moving, scroll, story, storyFrame}) {
+  function project({cameraOffset, stride, view, width, height, speed, relief, moving, scroll, story, storyFrame, groundReach}) {
     const mode = moving ? "moving" : "static";
     if (document.body.dataset.worldBuildings !== mode) {
       document.body.dataset.worldBuildings = mode;
@@ -269,7 +269,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const visibleBottom = Math.min(step ? storyFrame.pinTop + storyFrame.height : viewport.bottom, viewport.bottom);
       if (visibleRight <= visibleLeft || visibleBottom <= visibleTop ||
           hitBottom < visibleTop - 135 * size || hitTop > visibleBottom + 16) continue;
-      const shoulder = step ? Math.max(60, 230 * size) : 60;
+      const shoulder = step ? Math.max(60, 230 * size, groundReach * projection) : 60;
       if (right < visibleLeft - shoulder || left > visibleRight + shoulder) continue;
       const shape = {left, right, top: hitTop, bottom: hitBottom};
       const text = worldAnchored ? reading.reduce((covered, region) => Math.max(covered, overlap(shape, region, scroll, trackOffsets, storyFrame)), 0) : 0;

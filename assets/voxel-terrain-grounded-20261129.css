@@ -324,3 +324,201 @@ body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-
     font-size: .9375rem;
   }
 }
+
+/* Work and Play use the same open scenery and compact labels as the home chapters. */
+body[data-world-buildings] main.landmark-route [data-world-story-step] {
+  --building-muted: #233b33;
+  --building-accent: #123a2f;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-opening {
+  padding-block: clamp(35px, 5.5svh, 80px) clamp(24px, 4.5svh, 68px);
+}
+
+body[data-world-buildings] main.landmark-route .landmark-opening .landmark-summary {
+  max-width: 39ch;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] {
+  --building-slot: clamp(218px, 34svh, 421px);
+  width: min(100%, clamp(31rem, 56svh, 51rem));
+  justify-self: center;
+  margin-block-end: 0;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .world-building-site {
+  --world-building-fill: .94;
+  grid-area: 1 / 1;
+  width: 100%;
+  margin-inline: 0;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-plate {
+  grid-area: 2 / 1;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-copy {
+  grid-area: 3 / 1;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] [data-world-building] :is(.landmark-copy, .landmark-plate) {
+  margin-inline: 0;
+  padding-inline: 0;
+  text-align: start;
+  text-shadow: 0 1px 3px #eee9d8c9;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] :is(.landmark-copy, .landmark-plate) {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-copy h2 {
+  font-size: clamp(1.7rem, 3.2svh, 3.125rem);
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-index {
+  padding-block-start: clamp(32px, 10.2svh, 124px);
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-index .landmark-index-heading {
+  width: 100%;
+  margin-block-end: clamp(11px, 2svh, 24px);
+  padding: .45rem 0;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .work-filters button {
+  padding-inline: clamp(6px, 1vw, 12px);
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-grid > [data-world-building] {
+  --building-slot: clamp(162px, 23svh, 246px);
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-grid .world-building-site {
+  --world-building-fill: .9;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-tail {
+  padding: clamp(30px, 7.5svh, 110px) 0;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-index[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-index[tabindex="-1"]:focus-visible h2 {
+  outline: 2px solid var(--terrain-green);
+  outline-offset: 4px;
+}
+
+@media (min-width: 1120px) {
+  body[data-world-buildings][data-flagship][data-route] main.landmark-route [data-world-story-step] .landmark-grid[data-world-track] {
+    --world-track-card: calc((100% - 3 * var(--world-track-gap)) / 4);
+  }
+}
+
+@media (min-width: 1840px) {
+  body[data-world-buildings][data-flagship][data-route] main.landmark-route [data-world-story-step] .landmark-games[data-world-track] {
+    --world-track-card: calc((100% - 4 * var(--world-track-gap)) / 5);
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-opening {
+    gap: clamp(11px, 3.3vw, 23px);
+    padding-block: clamp(14px, 3svh, 26px) clamp(18px, 4svh, 35px);
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-intro-links {
+    gap: 5px 12px;
+    margin-block-start: 12px;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route [data-world-story-step] .landmark-intro > .glass-motion-button:not([hidden]) {
+    margin-block-start: 6px;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] {
+    --building-slot: clamp(154px, 43vw, 235px);
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] :is(.landmark-plate, .landmark-copy) {
+    padding-inline: .2rem;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-plate {
+    margin-block-start: .35rem;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-index {
+    padding-block-start: clamp(72px, 15.5svh, 132px);
+  }
+
+  body[data-world-buildings] main.landmark-play [data-world-story-step] > .landmark-index {
+    padding-block-start: clamp(88px, 17.5svh, 150px);
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-grid > [data-world-building] {
+    --building-slot: clamp(136px, 39vw, 184px);
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-world-buildings] main.landmark-work [data-world-story-step] > .landmark-index {
+    padding-block-start: 58px;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] {
+    --building-slot: 125px;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-board {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    column-gap: .45rem;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .world-building-site {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-plate {
+    grid-area: 1 / 2;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-copy {
+    grid-area: 2 / 2;
+    padding-block-start: .15rem;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-copy h2 {
+    font-size: 1.48rem;
+  }
+
+  body[data-world-buildings] main.landmark-play [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-copy {
+    display: contents;
+  }
+
+  body[data-world-buildings] main.landmark-play [data-world-story-step] .landmark-sign--feature[data-world-building] .world-building-site {
+    grid-area: 1 / 1 / span 3;
+  }
+
+  body[data-world-buildings] main.landmark-play [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-copy h2 {
+    grid-area: 2 / 2;
+  }
+
+  body[data-world-buildings] main.landmark-play [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-action {
+    grid-area: 3 / 2;
+    justify-self: start;
+  }
+
+  body[data-world-buildings] main.landmark-play [data-world-story-step] .landmark-sign--feature[data-world-building] .landmark-copy :is(p, .landmark-extra) {
+    grid-column: 1 / -1;
+  }
+}
