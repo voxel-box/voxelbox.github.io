@@ -206,7 +206,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const ratio = Number.parseFloat(getComputedStyle(site.slot).getPropertyValue("--world-building-fill"));
       const size = Math.min(rect.width * (ratio || .83) / bounds.width, rect.height * .98 / bounds.height);
       const midpoint = (rect.left + rect.right) / 2;
-      const documentTop = rect.top;
+      const documentTop = rect.top + rect.height * 0.02;
       const anchorScroll = site.opening || rect.step ? 0 : Math.max(0, Math.min(end, documentTop + rect.height / 2 - viewport.height * .51));
       const cameraAtAnchor = Math.round(progressAt(anchorScroll) * stride * speed + view);
       const worldX = (midpoint - viewport.left) / projection + cameraAtAnchor;
