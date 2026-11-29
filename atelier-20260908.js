@@ -5,7 +5,7 @@
     const open = button.getAttribute('aria-pressed') !== 'true';
     button.setAttribute('aria-pressed', String(open));
     document.querySelector('.world-frame').classList.toggle('exploded', open);
-    button.innerHTML = open ? 'Build it again <span>↙</span>' : 'Pull it apart <span>↗</span>';
+    button.innerHTML = open ? 'Build it again <span>↙</span>' : 'Pull it apart <span>↑</span>';
     document.querySelector('.world-caption').textContent = open ? 'Every big idea starts with small pieces.' : 'An idea, taking shape.';
   });
   const toggle = document.querySelector('.nav-toggle');
