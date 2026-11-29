@@ -336,6 +336,28 @@ body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .w
 }
 body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap .btn--ghost:hover { background: var(--terrain-mint); }
 
+@media (max-width: 540px) {
+  .route-landscape { bottom: auto; height: 100%; height: 100lvh; }
+  body[data-flagship]:has(> .route-landscape) {
+    --route-gap: clamp(20px, 4svh, 39px);
+    --route-open: clamp(25px, 5.5svh, 46px);
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="work"], [data-glass-primary="games"], [data-glass-primary="about"]) .gp-intro {
+    padding-block: 50px var(--route-open);
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="work"], [data-glass-primary="games"], [data-glass-primary="about"]) .gp-intro .gp-lead {
+    padding: 14px 0;
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="work"], [data-glass-primary="games"], [data-glass-primary="about"]) .gp-intro .gp-lead::before {
+    inset: -18px calc(-1 * var(--route-gutter));
+  }
+  body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap { padding-inline: 10px; }
+  body[data-flagship]:has(> .route-landscape) main:not(.landmark-route) > :is(.gp-intro, .page-hero, .banner) h1 {
+    font-size: clamp(2.45rem, 11vw, 3.15rem);
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Keep all corners of the link focusable: only the image layer gets the pixel cut. */
 body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .project,
 body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-cinema .gp-game-feature,

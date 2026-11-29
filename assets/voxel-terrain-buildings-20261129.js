@@ -322,7 +322,7 @@ export function drawBuilding(ctx, {x, y, scale = 1, kind = "work", seed = 0, act
   const [u0, v0, u1, v1, z] = main;
   const [from, to] = entry;
   ctx.save();
-  ctx.translate(Math.round(x), Math.round(y));
+  ctx.translate(x, y);
   ctx.scale(scale, scale);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(sprite, spriteBounds.x, spriteBounds.y);
@@ -388,7 +388,7 @@ export function drawBuildingGround(ctx, {x, y, scale = 1, seed = 0}) {
   const salt = typeof seed === "string" ? [...seed].reduce((value, char) => Math.imul(value, 31) + char.codePointAt(0), 17) : seed;
   const hill = hillsideFor(salt);
   ctx.save();
-  ctx.translate(Math.round(x), Math.round(y));
+  ctx.translate(x, y);
   ctx.scale(scale, scale);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(hill, hillsideBounds.x, hillsideBounds.y);

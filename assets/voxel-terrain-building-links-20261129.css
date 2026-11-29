@@ -17,10 +17,12 @@ body[data-world-buildings] {
 .world-building-hits { display: none; }
 
 body[data-world-buildings] .world-building-hits {
-  position: fixed;
+  position: absolute;
   z-index: 5;
-  inset: 0;
+  inset: 0 0 auto;
   display: block;
+  height: 0;
+  overflow: visible;
   pointer-events: none;
 }
 
@@ -590,4 +592,241 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
   body[data-world-buildings] .landmark-opening [data-world-building].landmark-sign--feature .landmark-plate { grid-row: 1; }
   body[data-world-buildings] .landmark-opening [data-world-building].landmark-sign--feature .landmark-copy { grid-row: 2; }
   body[data-world-buildings] .landmark-opening [data-world-building].landmark-sign--feature .world-building-site { grid-row: 3; }
+}
+
+/* On mobile the feature has a clear plot and the smaller destinations read as stops on one trail. */
+@media (max-width: 760px) {
+  body[data-world-buildings] {
+    --building-slot: clamp(105px, 30vw, 151px);
+    --building-feature-slot: clamp(190px, 56vw, 250px);
+    --building-halo-inset: min(3.6vw, 16px);
+    --mobile-caption-halo:
+      radial-gradient(ellipse 85% 92% at 43% 46%, #000 45%, #000000e8 63%, #000000a5 78%, transparent 100%),
+      linear-gradient(to right, transparent, #000 min(6vw, 22px) calc(100% - min(6vw, 22px)), transparent),
+      linear-gradient(to bottom, transparent, #000 14px calc(100% - 14px), transparent);
+  }
+
+  body[data-world-buildings] .landmark-opening {
+    gap: clamp(15px, 4.2vw, 30px);
+    padding-block-end: clamp(24px, 6vw, 42px);
+  }
+
+  body[data-world-buildings] .landmark-opening [data-world-building].landmark-sign--feature > .landmark-board > .world-building-site {
+    --world-building-fill: .92;
+    width: calc(100% + 3vw);
+    margin-inline: -1.5vw;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building] .landmark-plate {
+    width: auto;
+    padding: .2rem .58rem 0;
+    margin-inline: 0;
+    font-size: .74rem;
+    line-height: 1.38;
+    text-align: start;
+    letter-spacing: .04em;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building] .landmark-copy {
+    width: 100%;
+    padding: .29rem .58rem 0;
+    column-gap: .74rem;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--feature .landmark-copy h2 {
+    font-size: clamp(1.7rem, 6.6vw, 2.3rem);
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building] .landmark-copy p {
+    max-width: 49ch;
+    margin-block-start: .32rem;
+    font-size: .9375rem;
+    line-height: 1.42;
+  }
+
+  body[data-world-buildings] [data-world-building] :is(.landmark-action, .landmark-extra a) {
+    min-height: 44px;
+    margin-block: 0;
+    font-size: .875rem;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building] :is(.landmark-copy, .landmark-plate)::before { content: none; }
+
+  body[data-world-buildings] .landmark-route [data-world-building] .landmark-board::before {
+    inset: calc(var(--building-slot) - 8px) calc(-1 * var(--building-halo-inset)) -9px;
+    content: "";
+    background: var(--building-paper);
+    clip-path: none;
+    box-shadow: none;
+    mask-image: var(--mobile-caption-halo);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+
+  body[data-world-buildings] .landmark-index:has([data-world-building]) .landmark-index-heading { margin-block-end: clamp(10px, 3vw, 23px); }
+
+  body[data-world-buildings] :is(
+    .landmark-grid,
+    .landscape-home .gh-small-spread,
+    .landscape-home .gh-index,
+    .landscape-home .gh-server-grid,
+    main .server-grid,
+    main .cs-list
+  ):has([data-world-building]) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(15px, 4.3vw, 31px);
+  }
+
+  body[data-world-buildings] [data-world-building].gh-prism-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .26rem;
+  }
+
+  body[data-world-buildings] [data-world-building] .gh-prism-shot > .world-building-site,
+  body[data-world-buildings] [data-world-building].gh-worlds > .world-building-site { --world-building-fill: .91; }
+
+  body[data-world-buildings] [data-world-building] .gh-prism-caption { padding: .43rem .64rem .25rem; gap: .26rem; }
+  body[data-world-buildings] [data-world-building] .gh-prism-caption h3 { margin-block: .15em; }
+  body[data-world-buildings] [data-world-building] .gh-prism-caption p:not(.gh-prism-category) { margin-block-start: .3rem; font-size: .9375rem; line-height: 1.42; }
+
+  body[data-world-buildings] [data-world-building] .gh-prism-watch:not([hidden]) {
+    justify-self: start;
+    margin: .16rem 0 0 .6rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-building].gh-worlds > :is(.gh-section-lead, .gh-world-links) {
+    padding: .35rem .66rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-building].gh-worlds .gh-world-links { gap: .16rem .82rem; }
+  body[data-world-buildings] .landscape-home .gh-project-prism:has([data-world-building]) .gh-prism-tabs { margin-block-end: .4rem; }
+
+  body[data-world-buildings] :is(
+    [data-world-building] .gh-prism-caption,
+    [data-world-building] .gh-project-info,
+    [data-world-building].gh-worlds > .gh-section-lead,
+    [data-world-building].gh-worlds > .gh-world-links,
+    [data-world-building].gh-next > :is(.gh-section-lead, .gh-actions, .gh-next-links),
+    .landmark-index:has([data-world-building]) .landmark-index-heading
+  )::before {
+    inset-block: -9px;
+    mask-image: var(--mobile-caption-halo);
+    mask-composite: intersect;
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main [data-world-building]:is(
+    .gh-index > a, .official-showcase-card, .server-grid > .server-card, .cs-list > a.cs
+  )::before {
+    inset-block-end: -8px;
+    mask-image: var(--mobile-caption-halo);
+    mask-composite: intersect;
+  }
+
+  body[data-world-buildings][data-route="servers"][data-flagship] main .server-roster:has([data-world-building]) .server-roster-heading {
+    position: relative;
+    isolation: isolate;
+    padding: .4rem .55rem;
+    color: var(--building-ink);
+    background: transparent;
+  }
+
+  body[data-world-buildings][data-route="servers"] main .server-roster:has([data-world-building]) .server-roster-heading::before {
+    position: absolute;
+    z-index: -1;
+    inset: -8px calc(-1 * var(--building-halo-inset));
+    content: "";
+    background: var(--building-paper);
+    mask-image: var(--mobile-caption-halo);
+    mask-composite: intersect;
+  }
+
+  body[data-world-buildings][data-route="servers"][data-flagship] main .server-grid .server-card[data-world-building] > p {
+    color: var(--building-muted);
+  }
+
+  body[data-world-buildings][data-route="servers"][data-flagship] main .server-grid .server-card[data-world-building] .gpl-game-label span { color: var(--building-accent); }
+
+  body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] {
+    overflow: visible;
+    gap: .43rem .55rem;
+    background: transparent;
+  }
+
+  body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building]::before { animation: none; }
+
+  body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] h3 {
+    font-size: clamp(1.26rem, 5vw, 1.65rem);
+    line-height: 1.08;
+  }
+
+  body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] .cs-tag {
+    color: var(--building-accent);
+    border-color: #21645166;
+    background: #eee9d7af;
+  }
+}
+
+@media (min-width: 365px) and (max-width: 760px) {
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-board,
+  body[data-world-buildings] .landscape-home [data-world-building]:is(.gh-project, .gh-index > a, .official-showcase-card),
+  body[data-world-buildings][data-flagship][data-route] main [data-world-building]:is(.server-grid > .server-card, .cs-list > a.cs) {
+    display: grid;
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    align-content: center;
+    column-gap: .55rem;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-board > .world-building-site,
+  body[data-world-buildings] [data-world-building]:is(.gh-project, .gh-index > a, .official-showcase-card, .server-grid > .server-card, .cs-list > a.cs) > .world-building-site {
+    --world-building-fill: .91;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-plate { grid-area: 1 / 2; }
+
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-copy { grid-area: 2 / 2; }
+
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-board::before,
+  body[data-world-buildings][data-flagship][data-route] main [data-world-building]:is(
+    .gh-index > a, .official-showcase-card, .server-grid > .server-card, .cs-list > a.cs
+  )::before {
+    inset-block-start: -8px;
+    inset-inline-start: calc(42% - var(--building-halo-inset));
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-building].gh-project > .gh-project-info,
+  body[data-world-buildings] .landscape-home .gh-index > a[data-world-building] > div {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-building].gh-project .gh-project-info { padding: .3rem .36rem; }
+
+  body[data-world-buildings] .landscape-home [data-world-building].official-showcase-card > .world-building-site,
+  body[data-world-buildings] [data-world-building]:is(.server-grid > .server-card, .cs-list > a.cs) > .world-building-site { grid-row: 1 / span 5; }
+
+  body[data-world-buildings] .landscape-home [data-world-building].official-showcase-card > .gh-kicker { grid-area: 1 / 2; }
+  body[data-world-buildings] .landscape-home [data-world-building].official-showcase-card > strong { grid-area: 2 / 2; }
+  body[data-world-buildings] .landscape-home [data-world-building].official-showcase-card > span:not(.world-building-site, .gh-kicker, .official-world-status) { grid-area: 3 / 2; }
+
+  body[data-world-buildings] .landscape-home [data-world-building].official-showcase-card > .official-world-status {
+    grid-area: 4 / 2;
+    justify-self: start;
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main .server-grid > .server-card[data-world-building] {
+    grid-template-rows: auto;
+    gap: .17rem .55rem;
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main .server-grid > .server-card[data-world-building] > .gpl-game-label { grid-area: 1 / 2; }
+  body[data-world-buildings][data-flagship][data-route] main .server-grid > .server-card[data-world-building] > h3 { grid-area: 2 / 2; }
+  body[data-world-buildings][data-flagship][data-route] main .server-grid > .server-card[data-world-building] > .gpl-access-label { grid-area: 3 / 2; }
+  body[data-world-buildings][data-flagship][data-route] main .server-grid > .server-card[data-world-building] > p:last-child { grid-area: 4 / 2; }
+
+  body[data-world-buildings][data-flagship][data-route] main .server-grid > .server-card[data-world-building] h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  body[data-world-buildings][data-flagship][data-route] main .cs-list > a.cs[data-world-building] > :not(.world-building-site) { grid-column: 2; }
 }

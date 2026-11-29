@@ -450,3 +450,47 @@ body[data-flagship="agency"] [data-cs-mount] .modal-hero { background: var(--ter
   body[data-flagship] .site-header .menu-toggle > span:first-child { display: none; }
   body[data-flagship] .site-header .menu-toggle { justify-content: center; }
 }
+
+/* On phones, the index takes over from the row of desktop links when scripts are available. */
+@media (max-width: 540px) and (scripting: enabled) {
+  body[data-flagship] .site-header:has(.desktop-nav) {
+    min-height: 62px;
+    padding-block: 8px;
+  }
+  body[data-flagship] .site-header:has(.desktop-nav) .desktop-nav { display: none; }
+  body[data-flagship] .site-header:has(.desktop-nav) :is(.header-contact, .menu-toggle) {
+    padding-inline: 9px;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+  body[data-flagship] .site-header .menu-toggle > span:first-child { display: inline; }
+  body[data-flagship] .site-header .header-actions .menu-toggle:not(:hover) { border-color: var(--terrain-edge); }
+}
+
+@media (max-width: 540px) {
+  body[data-flagship] .site-menu .menu-top { height: 70px; }
+  body[data-flagship] .site-menu .menu-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 23px 0 28px;
+  }
+  body[data-flagship] .site-menu .menu-layout nav a {
+    min-height: 44px;
+    padding: 5px 0;
+    font-size: clamp(1.2rem, 5.6vw, 1.65rem);
+    line-height: 1.15;
+  }
+  body[data-flagship] .site-menu .menu-secondary { gap: 0; padding: 0; }
+  body[data-flagship] .site-menu .menu-secondary > .mono { margin-bottom: 6px; }
+  body[data-flagship] .site-menu .menu-secondary > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) and (scripting: enabled) {
+  body[data-flagship] .site-header .menu-toggle .menu-glyph { display: none; }
+}

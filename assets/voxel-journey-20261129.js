@@ -1,5 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=smooth1";
 
 const ink = "#152327";
 const mint = "#8cdec3";
@@ -179,30 +179,44 @@ function tileFor(cache, index, tile, height) {
   return value;
 }
 
-function cloudsInView(ctx, time, camera, view, width, height, compact) {
-  const spacing = 224;
-  const shift = time * 13.8 + camera * .17 + view;
-  const first = Math.floor((shift - 150) / spacing);
-  const last = Math.ceil((shift + width + 150) / spacing);
+function cloudTile(cache, index) {
+  if (cache.has(index)) return cache.get(index);
+  const seed = hash(index, 7, 48);
+  const half = Math.round(42 + seed * 105);
+  const rise = 20 + Math.round(hash(index, 50, 52) * 26);
+  const texture = document.createElement("canvas");
+  texture.width = half * 2 + step * 2;
+  texture.height = rise + 34;
+  const ctx = texture.getContext("2d");
+  ctx.font = "600 12px ui-monospace, monospace";
+  ctx.textBaseline = "top";
   const marks = ".·-~:='";
+  for (let col = -half; col <= half; col += step) {
+    for (let row = -rise; row <= 18; row += step) {
+      const shade = hash(col, row, 28 + index);
+      const span = (col / half) ** 2 + (row / (row < 0 ? rise : 22)) ** 2;
+      if (span + shade * .85 > 1.05 || shade < .14) continue;
+      glyph(ctx, marks[Math.floor(shade * 100) % marks.length], col + half, row + rise, row > -2 ? "#667b70" : "#849486");
+    }
+  }
+  const tile = {texture, half, rise, x: index * 224 + seed * 180, y: .105 + hash(index, 31, 52) * .31};
+  cache.set(index, tile);
+  if (cache.size > 24) cache.delete(cache.keys().next().value);
+  return tile;
+}
+
+function cloudsInView(ctx, cache, time, camera, view, width, height, compact) {
+  const shift = time * 13.8 + camera * .17 + view;
+  const first = Math.floor((shift - 150) / 224);
+  const last = Math.ceil((shift + width + 150) / 224);
   const opening = 1 - clamp(camera / (mapWidth * .7), 0, 1);
   for (let index = first; index < last; index++) {
-    const seed = hash(index, 7, 48);
-    const x = Math.round(index * spacing + seed * 180 - shift);
-    const y = Math.round(height * (.105 + hash(index, 31, 52) * .31));
-    const half = Math.round(42 + seed * 105);
-    const rise = 20 + Math.round(hash(index, 50, 52) * 26);
+    const tile = cloudTile(cache, index);
+    const x = tile.x - shift;
     const right = clamp(x / width, 0, 1);
     const clearance = compact ? .57 : .6 * (1 - clamp((right - .36) / .26, 0, 1));
     ctx.globalAlpha = (.39 + .24 * right) * (1 - opening * clearance);
-    for (let col = -half; col <= half; col += step) {
-      for (let row = -rise; row <= 18; row += step) {
-        const texture = hash(col, row, 28 + index);
-        const span = (col / half) ** 2 + (row / (row < 0 ? rise : 22)) ** 2;
-        if (span + texture * .85 > 1.05 || texture < .14) continue;
-        glyph(ctx, marks[Math.floor(texture * 100) % marks.length], x + col, y + row, row > -2 ? "#667b70" : "#849486");
-      }
-    }
+    ctx.drawImage(tile.texture, x - tile.half, tile.y * height - tile.rise);
   }
   ctx.globalAlpha = 1;
 }
@@ -239,18 +253,31 @@ function platform(ctx, x, y, size) {
   for (let i = -6; i <= 6; i++) glyph(ctx, i % 2 ? "·" : "=", x + i * size / 4, y + Math.abs(i) * 2 - 7, "#537365");
 }
 
-function site(ctx, index, screenX, ground, size, time) {
-  ctx.save();
-  ctx.translate(Math.round(screenX), Math.round(ground));
-  ctx.scale(size, size);
+let workshopTexture;
+const districtTextures = new Map();
+
+function workshopTile() {
+  if (workshopTexture) return workshopTexture;
+  workshopTexture = document.createElement("canvas");
+  workshopTexture.width = 425;
+  workshopTexture.height = 285;
+  const ctx = workshopTexture.getContext("2d");
+  ctx.translate(-320, -205);
   ctx.font = "600 12px ui-monospace, monospace";
-  if (index === 0) {
-    ctx.translate(-535, -459);
-    workshop(ctx);
-    drawWorkshopActivity(ctx, time);
-    ctx.restore();
-    return;
-  }
+  ctx.textBaseline = "top";
+  workshop(ctx);
+  return workshopTexture;
+}
+
+function districtTile(index) {
+  if (districtTextures.has(index)) return districtTextures.get(index);
+  const texture = document.createElement("canvas");
+  texture.width = 360;
+  texture.height = 245;
+  const ctx = texture.getContext("2d");
+  ctx.translate(180, 215);
+  ctx.font = "600 12px ui-monospace, monospace";
+  ctx.textBaseline = "top";
 
   platform(ctx, 0, -20, 65);
   if (index === 1) {
@@ -277,18 +304,36 @@ function site(ctx, index, screenX, ground, size, time) {
   } else if (index === 5) {
     for (const [x, y] of [[-75, -34], [-34, -54], [49, -54], [89, -31]]) sculpt(ctx, x, y, 19, 30, mint, 2);
     sculpt(ctx, 5, -41, 31, 89, mint, 3);
-    for (let i = 0; i < 26; i++) {
-      const angle = i * Math.PI / 13 + time * .15;
-      const xx = 5 + Math.cos(angle) * 64;
-      const yy = -148 + Math.sin(angle) * 18;
-      glyph(ctx, i % 4 ? "·" : "+", Math.round(xx), Math.round(yy), i % 4 ? "#477865" : "#ad704e");
-    }
   } else {
     pine(ctx, -83, -24, 56, ink, "#658d7b");
     sculpt(ctx, -41, -21, 34, 49, amber, 0);
     sculpt(ctx, 35, -31, 51, 61, amber, 3);
     block(ctx, 31, -149, 4, 42, ink);
     shape(ctx, [[35, -149], [63, -146], [35, -132]], amber);
+  }
+  districtTextures.set(index, texture);
+  return texture;
+}
+
+function site(ctx, index, x, y, size, time, opacity) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size, size);
+  ctx.globalAlpha = opacity;
+  if (index === 0) {
+    ctx.translate(-535, -459);
+    ctx.drawImage(workshopTile(), 320, 205);
+    if (opacity > .98) drawWorkshopActivity(ctx, time);
+  } else {
+    ctx.drawImage(districtTile(index), -180, -215);
+  }
+  if (index === 5) {
+    for (let i = 0; i < 26; i++) {
+      const angle = i * Math.PI / 13 + time * .15;
+      const xx = 5 + Math.cos(angle) * 64;
+      const yy = -148 + Math.sin(angle) * 18;
+      glyph(ctx, i % 4 ? "·" : "+", Math.round(xx), Math.round(yy), i % 4 ? "#477865" : "#ad704e");
+    }
   }
   ctx.restore();
 }
@@ -347,10 +392,11 @@ function makeScene(ctx, pixelWidth, pixelHeight, compact, sites) {
   const width = height * pixelWidth / pixelHeight;
   const scale = pixelHeight / height;
   const cut = new Map();
+  const sky = new Map();
   const view = landmarkOrigin - width * (compact ? .58 : .72);
   const size = compact ? clamp(width / 620, .56, .77) : clamp(width / 1190, .89, 1.44);
 
-  return (progress, time, moving) => {
+  return (progress, time, moving, scroll = scrollY) => {
     const world = progress * chapterStride;
     const chapter = Math.floor(progress);
     const transition = progress - chapter;
@@ -359,12 +405,12 @@ function makeScene(ctx, pixelWidth, pixelHeight, compact, sites) {
     ctx.font = "600 12px ui-monospace, monospace";
     ctx.textBaseline = "top";
     block(ctx, 0, 0, width, height, colorBetween(skies[chapter], skies[Math.min(chapter + 1, skies.length - 1)], transition));
-    cloudsInView(ctx, time, world, view, width, height, compact);
+    cloudsInView(ctx, sky, time, world, view, width, height, compact);
     crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view), Math.round(height * (compact ? .54 : .25)));
     dispatch(ctx, time, world, view, width, height);
     const buildings = sites?.project({
       camera: world, stride: chapterStride, view, width, height, speed: terrain[2].speed,
-      relief: x => relief(x, terrain[2], 2, height), moving
+      relief: x => relief(x, terrain[2], 2, height), moving, scroll
     }) || [];
 
     terrain.forEach((layer, index) => {
@@ -381,9 +427,13 @@ function makeScene(ctx, pixelWidth, pixelHeight, compact, sites) {
         if (x < -220 || x > width + 220) continue;
         const alters = current ? Math.sin(current * 1.28) * height * .028 : 0;
         const ground = height * (compact ? .75 : .798) + alters;
-        if (buildings.some(building => Math.abs(building.x - x) < 130 * (size + building.scale) &&
-          Math.abs(building.y - ground) < 100 * (size + building.scale))) continue;
-        site(ctx, current, x, ground, size, time);
+        let opacity = 1;
+        for (const building of buildings) {
+          const combined = size + building.scale;
+          const distance = Math.max(Math.abs(building.x - x) / (130 * combined), Math.abs(building.y - ground) / (100 * combined));
+          opacity = Math.min(opacity, clamp((distance - .72) / .46, 0, 1));
+        }
+        if (opacity > 0) site(ctx, current, x, ground, size, time, opacity);
       }
     });
     sites?.paint(ctx, buildings, time, world * terrain[2].speed + view);
@@ -423,8 +473,9 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   let lastTime = 0;
   let moving = false;
   let stillFrame = 0;
-  const sites = mountBuildingSites(canvas, pageProgress, refreshSites);
+  let scrollUntil = 0;
   let scrollRange = 1;
+  const sites = mountBuildingSites(canvas, pageProgress, refreshSites);
 
   function phaseOf(pose) {
     const travel = pose?.animated && motionAllowed() ? Math.min(pose.age / 1000, .7) : 0;
@@ -500,25 +551,33 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     const {width, height} = canvas.getBoundingClientRect();
     if (!(width && height)) return;
     measure();
-    const scale = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2000000 / (width * height)));
+    const compact = width <= 650;
+    const pixelLimit = compact ? 520000 : 2000000;
+    const scale = Math.min(devicePixelRatio || 1, compact ? 1.25 : 1.5, Math.sqrt(pixelLimit / (width * height)));
     const w = Math.max(1, Math.round(width * scale));
     const h = Math.max(1, Math.round(height * scale));
+    sites?.refreshLayout();
     if (paint && canvas.width === w && canvas.height === h) {
-      refreshSites();
       return;
     }
     if (!paint) arrive(source, initialTarget());
     canvas.width = w;
     canvas.height = h;
-    paint = makeScene(ctx, w, h, width <= 650, sites);
+    paint = makeScene(ctx, w, h, compact, sites);
     paint(progress, time, motionAllowed());
-    if (sites) measure();
+    if (sites) {
+      measure();
+      sites.refreshLayout();
+    }
     rememberOpening();
     canvas.setAttribute("data-voxel-ready", "");
   }
 
   function request() {
-    if (!frame && moving) frame = requestAnimationFrame(render);
+    if (frame || !moving) return;
+    window.clearTimeout(timer);
+    timer = 0;
+    frame = requestAnimationFrame(render);
   }
 
   function refreshSites() {
@@ -538,10 +597,16 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   function render(now) {
     frame = 0;
     if (!moving || document.hidden || !paint) return;
-    const dt = Math.min((now - lastTime) / 1000, .13);
+    const interval = now - lastTime;
+    if (interval < 10) {
+      request();
+      return;
+    }
+    const dt = Math.min(interval / 1000, .10);
     lastTime = now;
     time += dt;
-    const target = pageProgress();
+    const scroll = scrollY;
+    const target = pageProgress(scroll);
     const distance = target - progress;
     if (entrance) {
       entrance.elapsed += dt;
@@ -550,7 +615,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
       if (entrance.snapshot) {
         const drawing = clamp(target - entrance.drift * .3 * (1 - ease), 0, lastChapter);
         progress = ease < .5 ? entrance.from : drawing;
-        paint(drawing, time, true);
+        paint(drawing, time, true, scroll);
         ctx.resetTransform();
         ctx.globalAlpha = 1 - ease;
         const width = canvas.width;
@@ -560,15 +625,15 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
         ctx.globalAlpha = 1;
       } else {
         progress = entrance.from + (target - entrance.from) * ease;
-        paint(progress, time, true);
+        paint(progress, time, true, scroll);
       }
       if (fraction === 1) entrance = undefined;
     } else {
-      progress = Math.abs(distance) < .002 ? target : progress + distance * (1 - Math.exp(-dt * 12));
-      paint(progress, time, true);
+      progress = Math.abs(distance) < .00035 ? target : progress + distance * (1 - Math.exp(-dt * 17));
+      paint(progress, time, true, scroll);
     }
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => { timer = 0; request(); }, entrance || Math.abs(distance) > .002 ? 24 : 65);
+    if (entrance || now < scrollUntil || Math.abs(target - progress) > .00035) request();
+    else timer = window.setTimeout(request, 38);
   }
 
   function stop() {
@@ -613,7 +678,12 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     sync();
   }
   addEventListener("resize", fit, {passive: true});
-  if (sites) addEventListener("scroll", refreshSites, {passive: true});
+  addEventListener("scroll", () => {
+    if (moving) {
+      scrollUntil = performance.now() + 120;
+      request();
+    } else refreshSites();
+  }, {passive: true});
   addEventListener("voxelbox-motion-change", sync);
   addEventListener("storage", sync);
   addEventListener("pagehide", () => { savePose(); stop(); });
@@ -622,6 +692,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
       const record = readPose();
       time = Math.max(time, phaseOf(record));
       measure();
+      sites?.refreshLayout();
       arrive(record, initialTarget());
       paint(progress, time, motionAllowed());
       rememberOpening();

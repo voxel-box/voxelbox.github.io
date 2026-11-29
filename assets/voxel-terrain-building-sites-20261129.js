@@ -1,4 +1,4 @@
-import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js";
+import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js?v=smooth1";
 
 const destinations = [
   [".landmark-sign", ".landmark-destination", "route", ".landmark-board"],
@@ -104,57 +104,89 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     Array.from(main.querySelectorAll(query), item => makeDestination(overlay, item, selector, kind, interior)).filter(Boolean));
   if (!sites.length) return null;
   document.body.append(overlay);
+  let layout;
   for (const event of ["pointerover", "pointerout"]) overlay.addEventListener(event, invalidate);
   overlay.addEventListener("mousedown", event => { if (event.button === 0) event.preventDefault(); });
   for (const event of ["focusin", "focusout"]) main.addEventListener(event, invalidate);
-  new MutationObserver(invalidate).observe(main, {subtree: true, attributes: true, attributeFilter: ["hidden"]});
+  function refreshLayout() {
+    layout = undefined;
+    invalidate();
+  }
+  new MutationObserver(refreshLayout).observe(main, {subtree: true, attributes: true, attributeFilter: ["hidden"]});
+  if ("ResizeObserver" in window) {
+    const sizes = new ResizeObserver(refreshLayout);
+    sizes.observe(main);
+    if (navigation) sizes.observe(navigation);
+    for (const {slot} of sites) sizes.observe(slot);
+  }
+  document.fonts?.ready.then(refreshLayout);
 
-  function project({camera, stride, view, width, height, speed, relief, moving}) {
-    const mode = moving ? "moving" : "static";
-    if (document.body.dataset.worldBuildings !== mode) document.body.dataset.worldBuildings = mode;
+  function measure({stride, view, width, height, speed, relief, scroll}) {
     const viewport = canvas.getBoundingClientRect();
-    const nav = navigation?.getBoundingClientRect();
-    const covered = nav && nav.top <= viewport.top + 1 && nav.bottom > viewport.top ? nav.bottom : 0;
     const projection = viewport.width / width;
-    if (projection <= 0) return [];
-    const scroll = scrollY;
-    const visible = [];
+    if (!projection) return null;
+    const nav = navigation?.getBoundingClientRect();
+    const navStart = nav ? navigation.previousElementSibling.getBoundingClientRect().bottom + scroll : Infinity;
+    const navEnd = nav ? navigation.parentElement.getBoundingClientRect().bottom + scroll : 0;
+    const plots = [];
     for (const site of sites) {
       const rect = site.slot.getBoundingClientRect();
-      if (rect.width < 1 || rect.height < 1 || rect.top > viewport.bottom) continue;
+      if (!rect.width || !rect.height) continue;
       const bounds = BUILDING_HIT_BOUNDS[site.kind];
-      const size = Math.min(rect.width * .83 / bounds.width, rect.height * .98 / bounds.height);
-      if (rect.bottom + 105 * size < viewport.top) continue;
+      const ratio = Number.parseFloat(getComputedStyle(site.slot).getPropertyValue("--world-building-fill"));
+      const size = Math.min(rect.width * (ratio || .83) / bounds.width, rect.height * .98 / bounds.height);
       const midpoint = (rect.left + rect.right) / 2;
-      const centerScroll = Math.max(0, scroll + (rect.top + rect.bottom) / 2 - viewport.height * .51);
+      const top = rect.top + scroll;
+      const centerScroll = Math.max(0, top + rect.height / 2 - viewport.height * .51);
       const reference = progressAt(centerScroll) * stride;
       const worldX = (midpoint - viewport.left) / projection + view + reference * speed;
       const corridor = Math.min(site.feature ? 76 : 46, rect.width * .065);
-      const cameraShift = moving ? corridor * Math.tanh((reference - camera) * speed * projection / corridor) : 0;
-      const center = midpoint + cameraShift;
       const grounded = relief(worldX);
       const grade = Math.max(-10, Math.min(10, (grounded - height * .745) * projection * .17));
-      const foot = rect.top + (rect.height - bounds.height * size) / 2 - bounds.y * size + grade;
-      const x = (center - viewport.left) / projection;
-      const y = (foot - viewport.top) / projection;
+      const foot = top + (rect.height - bounds.height * size) / 2 - bounds.y * size + grade;
+      plots.push({site, top, bottom: top + rect.height, foot, size, midpoint, reference, corridor, bounds});
+    }
+    for (const {site, foot, size, midpoint, bounds} of plots) {
+      site.hit.style.left = `${midpoint + bounds.x * size}px`;
+      site.hit.style.top = `${foot + bounds.y * size}px`;
+      site.hit.style.width = `${bounds.width * size}px`;
+      site.hit.style.height = `${bounds.height * size}px`;
+    }
+    return {projection, viewport, navStart, navHeight: nav?.height ?? 0, navEnd, plots};
+  }
+
+  function project({camera, stride, view, width, height, speed, relief, moving, scroll}) {
+    const mode = moving ? "moving" : "static";
+    if (document.body.dataset.worldBuildings !== mode) {
+      document.body.dataset.worldBuildings = mode;
+      layout = undefined;
+    }
+    layout ??= measure({stride, view, width, height, speed, relief, scroll});
+    if (!layout) return [];
+    const {projection, viewport, navStart, navHeight, navEnd, plots} = layout;
+    const covered = scroll >= navStart ? Math.min(navHeight, navEnd - scroll) : 0;
+    const visible = [];
+    const displayed = new Set();
+    for (const {site, top, bottom, foot, size, midpoint, reference, corridor, bounds} of plots) {
+      if (top - scroll > viewport.bottom || bottom + 105 * size - scroll < viewport.top) continue;
+      const cameraShift = moving ? corridor * Math.tanh((reference - camera) * speed * projection / corridor) : 0;
+      const x = (midpoint + cameraShift - viewport.left) / projection;
+      const y = (foot - scroll - viewport.top) / projection;
+      const hitTop = foot + bounds.y * size - scroll;
+      const hitBottom = hitTop + bounds.height * size;
+      if (hitBottom > Math.max(viewport.top, covered) && hitTop < viewport.bottom) {
+        const {hit} = site;
+        const shift = `translateX(${cameraShift.toFixed(2)}px)`;
+        const clip = covered > 0 && covered > hitTop ? `inset(${(covered - hitTop).toFixed(2)}px 0 0)` : "";
+        if (hit.style.transform !== shift) hit.style.transform = shift;
+        if (hit.style.clipPath !== clip) hit.style.clipPath = clip;
+        if (hit.hidden) hit.hidden = false;
+        displayed.add(site);
+      }
       const active = site.hit.matches(":hover") || site.link.matches(":focus-visible, :hover");
-      visible.push({site, x, y, top: rect.top, scale: size / projection, active, kind: site.kind, seed: site.seed, hit: {
-        left: center + bounds.x * size,
-        top: foot + bounds.y * size,
-        width: bounds.width * size,
-        height: bounds.height * size,
-      }});
+      visible.push({x, y, top, scale: size / projection, active, kind: site.kind, seed: site.seed});
     }
-    const inView = visible.filter(({hit}) => hit.top + hit.height > viewport.top);
-    const displayed = new Set(inView.map(({site}) => site));
-    overlay.style.clipPath = covered ? `inset(${covered}px 0 0)` : "";
-    for (const site of sites) if (!displayed.has(site)) site.hit.hidden = true;
-    for (const {site, hit} of inView) {
-      site.hit.style.transform = `translate(${hit.left.toFixed(2)}px, ${hit.top.toFixed(2)}px)`;
-      site.hit.style.width = `${hit.width.toFixed(2)}px`;
-      site.hit.style.height = `${hit.height.toFixed(2)}px`;
-      site.hit.hidden = false;
-    }
+    for (const site of sites) if (!site.hit.hidden && !displayed.has(site)) site.hit.hidden = true;
     return visible;
   }
 
@@ -164,5 +196,5 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     for (const building of buildings) drawBuilding(ctx, building, time);
   }
 
-  return {project, paint};
+  return {project, paint, refreshLayout};
 }

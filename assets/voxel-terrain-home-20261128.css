@@ -559,8 +559,33 @@ body[data-route="home"] .site-footer::before {
   .landscape-home .official-showcase-card > span:nth-of-type(2) { grid-area: 3 / 1 / auto / -1; }
 }
 
+@media (max-width: 540px) {
+  .landscape-backdrop { bottom: auto; height: 100%; height: 100lvh; }
+  .landscape-home { --chapter-space: clamp(44px, 8svh, 74px); }
+  .gh-intro {
+    min-height: max(465px, calc(100svh - 160px));
+    padding-top: clamp(24px, 4.5svh, 44px);
+  }
+  .gh-intro-copy > p:not(.gh-kicker) { margin-top: .9rem; }
+  .gh-intro-copy .gh-actions { margin-top: 14px; }
+  .gh-intro-copy .gh-actions :is(.gh-button, .gh-text) {
+    padding-inline: clamp(8px, 2.9vw, 14px);
+    font-size: clamp(.8125rem, 3.6vw, .9375rem);
+  }
+}
+
+@media (max-width: 540px) and (scripting: none) {
+  .gh-intro { min-height: max(465px, calc(100svh - 190px)); }
+}
+
 @media (max-width: 350px) {
   .gh-intro h1 { font-size: 2.86rem; }
+  .gh-section-nav { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .gh-section-nav a { padding-inline: 6px; font-size: .78125rem; }
+  .gh-section-nav a:nth-child(1) { grid-column: span 3; }
+  .gh-section-nav a:nth-child(2) { grid-column: span 5; }
+  .gh-section-nav a:nth-child(3) { grid-column: span 4; }
+  .gh-section-nav a:nth-child(n+4) { grid-column: span 6; }
   .gh-project { grid-template-columns: minmax(0, 1fr); }
 }
 
