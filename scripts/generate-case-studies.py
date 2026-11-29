@@ -398,8 +398,8 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=world1">
   <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
   <script type="module" src="/assets/voxelbox-site-motion.js?v=world1"></script>
-  <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css">
-  <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css">
+  <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css?v=surfaces1">
+  <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css?v=surfaces1">
   <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=world1"></script>
 </head>
 """

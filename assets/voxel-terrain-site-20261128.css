@@ -53,7 +53,9 @@ body[data-flagship] :is(.site-header, .site-header:has(.desktop-nav), .ql-top) {
   --muted: var(--terrain-ink-soft);
   --line: var(--terrain-edge);
   color-scheme: light;
-  background: var(--terrain-paper);
+  background:
+    repeating-linear-gradient(90deg, #43655922 0 2px, transparent 2px 8px) left bottom / 100% 2px no-repeat,
+    var(--terrain-paper);
   color: var(--terrain-ink);
   border-color: var(--terrain-edge);
   box-shadow: none;
@@ -94,6 +96,7 @@ body[data-flagship] .site-header :is(.header-contact, .menu-toggle, .nav-links .
   color: var(--terrain-ink);
 }
 body[data-flagship] .site-header .header-contact > svg { display: none; }
+body[data-flagship] .site-header .header-actions .menu-toggle:not(:hover) { border-color: transparent; border-bottom-color: var(--terrain-edge); }
 body[data-flagship] .site-header .menu-toggle .menu-glyph { color: inherit; font: 500 1.35rem/1 var(--terrain-mono); }
 body[data-flagship] .site-header .menu-toggle > span:first-child { display: inline; }
 body[data-flagship] .site-menu {
@@ -132,7 +135,13 @@ body[data-flagship] .site-footer .brand svg { color: var(--terrain-amber); }
 body[data-flagship] .site-footer .footer-word { border-color: var(--terrain-line); font-size: clamp(3.15rem, 11vw, 10rem); }
 body[data-flagship] .site-footer .footer-word:hover { color: var(--terrain-mint); }
 body[data-flagship] .site-footer .footer-word > span { display: none; }
-body[data-flagship] .site-footer .footer-bottom .grants { border: 1px solid var(--terrain-line); border-radius: 0; background: var(--terrain-surface); color: var(--terrain-muted); }
+body[data-flagship] .site-footer .footer-bottom .grants {
+  border: 0;
+  border-bottom: 1px solid var(--terrain-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--terrain-muted);
+}
 body[data-site-motion][data-flagship] .site-footer[data-motion-arrived] .footer-word::before { background: var(--terrain-mint); }
 
 /* The inner pages keep their layout and real imagery beneath a shared terrain texture. */
@@ -324,8 +333,15 @@ body[data-flagship] main :is(input, textarea)::placeholder { color: var(--terrai
 body[data-flagship] main .field label { font-size: .875rem; }
 body[data-flagship] main :is(.form-status.success, .form-status.ok, .up) { color: var(--terrain-mint); }
 body[data-flagship] main :is(.form-status.error, .form-status.err, .down) { color: #ffbfa9; }
-body[data-flagship] main .glass-has-scene > .glass-motion-button { background: var(--terrain-night); color: var(--terrain-text); border-color: var(--terrain-line); }
-body[data-flagship] main .glass-has-scene > .glass-motion-button:hover { color: var(--terrain-ink); background: var(--terrain-mint); }
+body[data-flagship] main .glass-has-scene > .glass-motion-button {
+  --terrain-current: var(--terrain-green);
+  background: var(--terrain-paper);
+  color: var(--terrain-ink);
+  border-color: transparent;
+  border-bottom-color: var(--terrain-green);
+  font-family: var(--terrain-mono);
+}
+body[data-flagship] main .glass-has-scene > .glass-motion-button:hover { background: var(--terrain-mint); }
 body[data-flagship] main .glass-motion-button[hidden] { display: none; }
 body[data-flagship] main :is(.panel, .mod, .fact, .srv, .retained .card, .notice, .callout, .faq, pre, .cta) {
   border-radius: 0;

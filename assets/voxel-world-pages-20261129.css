@@ -6,6 +6,8 @@ body[data-flagship]:has(> .route-landscape) {
   --route-gutter: max(5%, calc((100% - 1440px) / 2));
   --route-gap: clamp(24px, 6svh, 78px);
   --route-open: clamp(28px, 8svh, 96px);
+  --route-wash: radial-gradient(ellipse at 41% 48%, #ebe9ddf7 28%, #ebe9ddd9 54%, #ebe9dd81 71%, #ebe9dd26 84%, transparent 94%);
+  --route-art-edge: polygon(0 14px, 8px 14px, 8px 7px, 17px 7px, 17px 0, calc(100% - 27px) 0, calc(100% - 27px) 7px, calc(100% - 14px) 7px, calc(100% - 14px) 15px, 100% 15px, 100% calc(100% - 18px), calc(100% - 10px) calc(100% - 18px), calc(100% - 10px) calc(100% - 9px), calc(100% - 22px) calc(100% - 9px), calc(100% - 22px) 100%, 25px 100%, 25px calc(100% - 7px), 11px calc(100% - 7px), 11px calc(100% - 14px), 0 calc(100% - 14px));
   isolation: isolate;
   background: var(--terrain-paper);
 }
@@ -74,11 +76,13 @@ body[data-flagship]:has(> .route-landscape) main > .inner-hero:not(.gp-intro, .l
   --line: var(--terrain-edge);
   --accent: var(--terrain-green);
   --cs-rim: var(--terrain-edge);
+  position: relative;
+  isolation: isolate;
   color: var(--terrain-ink);
-  background: var(--route-paper);
-  border: 1px solid var(--terrain-edge);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 0;
-  box-shadow: var(--route-shadow);
+  box-shadow: none;
 }
 body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="about"]) .gp-lead,
 body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap {
@@ -170,15 +174,16 @@ body[data-flagship]:has(> .route-landscape) main.ld-work :is(.ld-work-story, .ne
 }
 body[data-flagship]:has(> .route-landscape) main.ld-work .ld-work-story { box-shadow: var(--route-shadow); }
 body[data-flagship]:has(> .route-landscape) main.ld-server .ld-join { box-shadow: var(--route-shadow); }
-body[data-flagship^="case-"]:has(> .route-landscape) main > .page-hero .cs-hero-content { --terrain-surface: var(--route-paper); }
+body[data-flagship^="case-"]:has(> .route-landscape) main > .page-hero .cs-hero-content { --terrain-surface: transparent; --terrain-line: transparent; }
 body[data-flagship^="case-"]:has(> .route-landscape) main .cs-hero-details {
-  --terrain-surface: var(--route-paper);
+  --terrain-surface: transparent;
+  --terrain-line: transparent;
   --glass-ink: var(--terrain-ink);
   --glass-muted: var(--terrain-ink-soft);
   --ink: var(--terrain-ink);
   --muted: var(--terrain-ink-soft);
   color: var(--terrain-ink);
-  background: var(--route-paper);
+  background: transparent;
 }
 body[data-flagship^="case-"]:has(> .route-landscape) main .cs-hero-details .cs-tag { color: var(--terrain-green); }
 body.ql-page[data-flagship="article"]:has(> .route-landscape) .ql-article {
@@ -210,14 +215,16 @@ body[data-flagship]:has(> .route-landscape) main .process-section {
 }
 body[data-flagship]:has(> .route-landscape) main .gpl-services .service-block {
   padding-inline: clamp(15px, 2.2vw, 35px);
-  margin-block-end: 12px;
-  background: var(--route-dark);
-  border: 1px solid var(--terrain-line);
+  margin-block-end: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #8cdec34d;
 }
 body[data-flagship]:has(> .route-landscape) main :is(.quote-note, .arcade-note, .server-arcade) {
   background: var(--route-dark);
   border: 1px solid var(--terrain-line);
-  box-shadow: var(--route-shadow);
+  border-inline: 0;
+  box-shadow: none;
 }
 body[data-flagship]:has(> .route-landscape) main :is(.contact-band, .final) {
   width: min(88%, 77rem);
@@ -308,4 +315,132 @@ body[data-flagship="product"]:has(> .route-landscape) main > .muted {
   body[data-flagship]:has(> .route-landscape) main[data-glass-primary="servers"] .server-roster { padding: 0; }
   body.ql-page[data-flagship="article"]:has(> .route-landscape) .ql-article { width: 92%; margin-inline: auto; }
   body[data-flagship="product"]:has(> .route-landscape) main:has(> .glass-motion-button:not([hidden])) { padding-top: 61px; }
+}
+
+/* Give scenic content a soft local backdrop and keep its artwork edges part of the terrain. */
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="about"]) .gp-lead::before,
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap::before,
+body[data-flagship]:has(> .route-landscape) main > .inner-hero:not(.gp-intro, .ld-server-hero, .ld-work-hero)::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 0;
+  background: var(--route-wash);
+  mask-image: linear-gradient(to right, transparent, #000 6% 91%, transparent), linear-gradient(to bottom, transparent, #000 11% 86%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap .btn--ghost {
+  background: var(--route-paper);
+  border-color: var(--terrain-green);
+}
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap .btn--ghost:hover { background: var(--terrain-mint); }
+
+/* Keep all corners of the link focusable: only the image layer gets the pixel cut. */
+body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .project,
+body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-cinema .gp-game-feature,
+body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .arcade-grid .arcade-card:has(.ed-game-shot) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-route="work"][data-flagship]:has(> .route-landscape) main .gpl-portfolio .project-picture,
+body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-cinema .gp-game-feature .ed-game-shot,
+body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .arcade-grid .ed-game-shot {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-route="work"][data-flagship]:has(> .route-landscape) main .project-picture > picture,
+body[data-route="games"][data-flagship]:has(> .route-landscape) main .ed-game-shot > img {
+  overflow: clip;
+  clip-path: var(--route-art-edge);
+  mask-image: linear-gradient(to bottom, #000 0 86%, #000a 97%, #0005);
+}
+body[data-route="games"][data-flagship]:has(> .route-landscape) main .gpl-cinema .gp-game-feature .ed-game-shot > img {
+  mask-image: linear-gradient(to right, transparent, #000 12% 94%, #0009), linear-gradient(to bottom, #000 0 82%, #0009 96%, transparent);
+  mask-composite: intersect;
+}
+body[data-route="work"][data-flagship]:has(> .route-landscape) main .gpl-portfolio .project-picture::before,
+body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-cinema .gp-game-feature .ed-game-shot::after { content: none; }
+body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .project .project-caption {
+  --gallery-rule: #8cdec355;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(100deg, #101b20fa 0%, #101b20eb 76%, #101b209c 96%, transparent);
+}
+body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .project:first-child .project-caption {
+  align-self: end;
+}
+body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .project .project-caption h3::before {
+  display: block;
+  content: "";
+  width: 30px;
+  height: 3px;
+  margin-block-end: 9px;
+  background: repeating-linear-gradient(to right, var(--terrain-mint) 0 4px, transparent 4px 7px);
+}
+body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .work-filters,
+body[data-route="work"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-portfolio .work-more {
+  border-inline: 0;
+  border-block: 1px solid #8cdec35c;
+  background: linear-gradient(90deg, #101b20f5, #101b20e3 86%, #101b209c);
+}
+body[data-route="games"][data-flagship]:has(> .route-landscape) main[data-glass-primary] .gpl-cinema .gp-game-feature .arcade-body {
+  z-index: 1;
+  isolation: isolate;
+  background: none;
+}
+body[data-route="games"][data-flagship]:has(> .route-landscape) main .gpl-cinema .gp-game-feature .arcade-body::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: -18% -9% -14%;
+  background: radial-gradient(ellipse at 37% 54%, #101b20 36%, #101b20fa 52%, #101b20c7 66%, #101b205c 77%, transparent 90%);
+  mask-image: linear-gradient(to right, transparent, #000 11% 84%, transparent), linear-gradient(to bottom, transparent, #000 17% 83%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* Shared ledgers use rules between entries instead of nested panels. */
+body[data-flagship]:has(> .route-landscape) main :is(.server-roster, .arcade-list, .gpl-chapters) {
+  background: #18282bf2;
+  border: 0;
+  border-block: 1px solid #8cdec355;
+  box-shadow: none;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="servers"] .server-roster :is(.server-grid, .server-card[data-theme]) {
+  border-inline: 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="servers"] .server-roster .server-card:is(:hover, :focus-within) { background: var(--terrain-raised); }
+body[data-flagship]:has(> .route-landscape):not([data-flagship="reference"]) main .sec:not(#signup, #apply) > .wrap .mods > .mod {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #8cdec34d;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  body[data-flagship]:has(> .route-landscape) {
+    --route-wash: radial-gradient(ellipse at 46% 48%, #ebe9ddfa 27%, #ebe9dded 55%, #ebe9ddbb 69%, #ebe9dd4d 84%, transparent 97%);
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="about"]) .gp-lead::before,
+  body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap::before {
+    mask-image: linear-gradient(to right, transparent, #000 4% 96%, transparent), linear-gradient(to bottom, transparent, #000 8% 93%, transparent);
+  }
+}
+
+@media (max-width: 610px) {
+  body[data-route="games"][data-flagship]:has(> .route-landscape) main .gpl-cinema .gp-game-feature .ed-game-shot > img {
+    mask-image: linear-gradient(to bottom, #000 0 72%, #000b 85%, #0005 94%, transparent);
+  }
+  body[data-route="games"][data-flagship]:has(> .route-landscape) main .gpl-cinema .gp-game-feature .arcade-body::before {
+    inset: -13% -14px -9%;
+    background: radial-gradient(ellipse at 45% 47%, #101b20 39%, #101b20f7 65%, #101b20c4 78%, #101b2047 91%, transparent 100%);
+  }
 }
