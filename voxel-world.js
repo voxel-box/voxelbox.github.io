@@ -280,5 +280,6 @@ function boot(mount){
     requestAnimationFrame(loop);
   }
   update();               // first paint (works even hidden)
-  if(!reduced) loop();
-}
+  if(!reduced) {
+    loop();
+  }
