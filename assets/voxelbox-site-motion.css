@@ -66,8 +66,7 @@ html:has(body[data-glass-paused]), body[data-glass-paused] { scroll-behavior: au
   body[data-site-motion] .site-header .brand:is(:hover, :focus-visible) svg { translate: -2px -2px; }
   body[data-site-motion] .site-header .menu-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) .menu-glyph { translate: 2px -2px; }
   body[data-site-motion] .desktop-nav a:is(:hover, :focus-visible) { translate: 0 -2px; }
-  body[data-site-motion] .site-header :is(.header-contact, .menu-toggle, .menu-close):active { translate: 2px 2px; }
-
+  body[data-site-motion] .site-header :is(.header-contact, .menu-toggle, .menu-close):active { translate: 2px -2px; }
   body[data-site-motion] .site-menu[open] :is(.menu-layout nav > a, .menu-secondary) {
     animation: voxel-menu-row .24s steps(4, jump-end) both;
     animation-delay: calc(16ms * var(--voxel-menu-step, 0));
