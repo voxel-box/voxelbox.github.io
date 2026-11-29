@@ -10,7 +10,7 @@
     if (code === 429) return "Too many attempts right now. Try again in a little while.";
     if (code === 422) return "Check your email address and tick the box to continue.";
     if (code === 503) return "Signups are busy at the moment. Please try again later.";
-    return "Couldn't sign you up just now. Email admin@voxelbox.org and we'll add you.";
+    return "Couldn't sign you up just now. Email admin@voxelbox.org for assistance.";
   }
 
   form.addEventListener("submit", function (event) {
