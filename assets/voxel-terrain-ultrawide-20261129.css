@@ -1,0 +1,120 @@
+@media (min-width: 1700px) and (min-aspect-ratio: 2/1) {
+  /* Align the foreground to one rail while the landscape fills the monitor. */
+  body[data-flagship] {
+    --wide-rail: min(88vw, clamp(96rem, 74vw, 130rem));
+    --wide-gutter: calc((100vw - var(--wide-rail)) / 2);
+    --wide-header-height: clamp(74px, 6.8svh, 92px);
+    --wide-title: clamp(4.6rem, 10svh, 8rem);
+    --glass-gutter: var(--wide-gutter);
+  }
+  body[data-flagship]:has(> .route-landscape) { --route-gutter: var(--wide-gutter); }
+
+  body[data-flagship] :is(.site-header, .site-header:has(.desktop-nav), .site-menu, .site-footer, .site-footer:has(.footer-upper)) {
+    padding-inline: var(--wide-gutter);
+  }
+  body[data-flagship] .site-header:has(.desktop-nav) { height: var(--wide-header-height); }
+  body[data-flagship] .desktop-nav { gap: clamp(30px, 3.4svh, 46px); }
+  body[data-flagship] .desktop-nav a { font-size: 1rem; }
+  body[data-flagship] .site-menu .menu-layout { gap: clamp(42px, 6vw, 150px); }
+  body[data-flagship] .site-menu .menu-layout nav a { font-size: clamp(2.85rem, 6svh, 4.8rem); }
+  body[data-flagship] .site-footer .footer-upper > p { max-width: 26ch; font-size: .9375rem; }
+  body[data-flagship] .site-footer .footer-links { font-size: .875rem; }
+  body[data-flagship] .site-footer .footer-bottom { font-size: .6875rem; }
+  body[data-flagship] .site-footer .footer-word { font-size: clamp(8.5rem, 14svh, 13rem); }
+
+  .landscape-home { --home-gutter: var(--wide-gutter); }
+  .landscape-home .gh-intro {
+    min-height: max(29rem, calc(100svh - var(--wide-header-height) - 64px));
+    padding-block-start: clamp(54px, 8.4svh, 132px);
+  }
+  .landscape-home .gh-opening { width: var(--wide-rail); }
+  .landscape-home .gh-intro-copy {
+    position: relative;
+    isolation: isolate;
+    width: min(47vw, 57rem);
+    max-width: none;
+  }
+  .landscape-home .gh-intro-copy::before {
+    position: absolute;
+    z-index: -1;
+    inset: -2rem -2.6rem -2.75rem;
+    content: "";
+    pointer-events: none;
+    background: radial-gradient(ellipse at 38% 49%, #ebe9ddf7 30%, #ebe9ddca 54%, #ebe9dd57 67%, transparent 84%);
+  }
+  .landscape-home .gh-intro h1 { font-size: clamp(6.15rem, 14svh, 10rem); }
+  .landscape-home .gh-intro-copy > p:not(.gh-kicker) { max-width: 42ch; font-size: clamp(1.125rem, 1.95svh, 1.5rem); }
+  .landscape-home .gh-intro .gh-actions :is(a, button) { min-height: 49px; font-size: clamp(.9375rem, 1.45svh, 1.125rem); }
+  .landscape-home .journey-tools :is(a, button) { min-height: 52px; font-size: .9375rem; }
+  .landscape-home .gh-feature { width: min(70vw, clamp(70rem, 54vw, 88rem)); }
+  .landscape-home :is(.gh-servers, .gh-worlds) { width: min(67vw, clamp(64rem, 46vw, 82rem)); }
+  .landscape-home :is(.gh-band, .gh-lab) .gh-split { width: min(62vw, clamp(57rem, 37vw, 76rem)); }
+
+  .landmark-route { --primary-landmark-width: var(--wide-rail); }
+  .landmark-route .landmark-opening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    gap: clamp(52px, 5vw, 140px);
+    min-height: clamp(34rem, 74svh, 65rem);
+    padding-block: clamp(45px, 7svh, 100px) clamp(37px, 6svh, 90px);
+  }
+  body:is([data-route="work"], [data-route="games"]) main.landmark-route .landmark-intro h1 {
+    max-width: 13ch;
+    font-size: clamp(5rem, 11.3svh, 9.15rem);
+  }
+  .landmark-route .landmark-opening .landmark-sign--feature {
+    width: min(100%, clamp(34rem, 54svh, 49rem));
+    justify-self: center;
+  }
+  body[data-world-buildings] .landmark-opening [data-world-building].landmark-sign--feature {
+    --building-slot: clamp(16.25rem, 30svh, 27.5rem);
+    margin-block-end: clamp(0rem, 3svh, 2.5rem);
+  }
+
+  body[data-flagship] main:is([data-glass-primary="services"], [data-glass-primary="servers"]) {
+    --gpl-width: min(var(--wide-rail), 112rem);
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary] .gp-intro:not(.gpl-photo-essay) .gp-lead h1 {
+    font-size: var(--wide-title);
+  }
+  body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap {
+    width: min(100%, 57rem);
+    padding-inline: clamp(30px, 4.3svh, 62px);
+  }
+  body[data-flagship="case-study"]:has(> .route-landscape) main > .page-hero {
+    min-height: clamp(37rem, 67svh, 59rem);
+    padding-block: clamp(42px, 7svh, 110px);
+  }
+  body[data-flagship="case-study"]:has(> .route-landscape) main > .page-hero h1 { font-size: var(--wide-title); }
+
+  /* With room for two columns, keep the enquiry form alongside its introduction. */
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(56px, 5vw, 118px);
+    padding: clamp(52px, 8.4svh, 121px) var(--wide-gutter) clamp(90px, 12svh, 165px);
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro {
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro .gp-lead {
+    width: 100%;
+    padding: clamp(30px, 6svh, 92px) clamp(25px, 2vw, 46px) clamp(35px, 4.6svh, 72px);
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro .gp-lead h1 {
+    max-width: 13ch;
+    margin-inline: 0;
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro > .glass-motion-button:not([hidden]) {
+    inset: 0 auto auto clamp(25px, 2vw, 46px);
+  }
+  body[data-flagship] main[data-glass-primary="contact"] .gpl-enquiry-lane {
+    width: min(100%, 55rem);
+    margin-inline: 0;
+    padding-bottom: 0;
+  }
+
+  body.ql-page[data-flagship="article"] .ql-top { padding-inline: var(--wide-gutter); }
+}

@@ -599,11 +599,29 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
   body[data-world-buildings] {
     --building-slot: clamp(105px, 30vw, 151px);
     --building-feature-slot: clamp(190px, 56vw, 250px);
-    --building-halo-inset: min(3.6vw, 16px);
-    --mobile-caption-halo:
-      radial-gradient(ellipse 85% 92% at 43% 46%, #000 45%, #000000e8 63%, #000000a5 78%, transparent 100%),
-      linear-gradient(to right, transparent, #000 min(6vw, 22px) calc(100% - min(6vw, 22px)), transparent),
-      linear-gradient(to bottom, transparent, #000 14px calc(100% - 14px), transparent);
+    --building-ink: #13221d;
+    --building-muted: #30463c;
+    --building-accent: #174f3f;
+  }
+
+  /* Captions use the same ground as their neighbors, with no separate painted faces. */
+  body[data-world-buildings][data-flagship][data-route] main :is(
+    [data-world-building],
+    [data-world-building] :is(.landmark-board, .landmark-copy, .landmark-plate, .gh-prism-caption, .gh-project-info),
+    [data-world-building].gh-worlds > :is(.gh-section-lead, .gh-world-links),
+    [data-world-building].gh-next > :is(.gh-section-lead, .gh-actions, .gh-next-links),
+    .gh-lab .gh-split:has([data-world-building]) > .gh-lab-chart,
+    .gh-project-prism:has([data-world-building]) :is(.gh-section-line, .gh-prism-tabs),
+    .gh-servers:has([data-world-building]) .gh-section-line,
+    .landmark-index:has([data-world-building]) .landmark-index-heading,
+    .server-roster:has([data-world-building]) .server-roster-heading
+  )::before {
+    content: none;
+    animation: none;
+  }
+
+  body[data-world-buildings] .landmark-route [data-world-building] .landmark-plate {
+    color: var(--building-accent);
   }
 
   body[data-world-buildings] .landmark-opening {
@@ -633,6 +651,10 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
     column-gap: .74rem;
   }
 
+  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--feature .landmark-plate {
+    margin-block-start: .72rem;
+  }
+
   body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--feature .landmark-copy h2 {
     font-size: clamp(1.7rem, 6.6vw, 2.3rem);
   }
@@ -648,19 +670,6 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
     min-height: 44px;
     margin-block: 0;
     font-size: .875rem;
-  }
-
-  body[data-world-buildings] .landmark-route [data-world-building] :is(.landmark-copy, .landmark-plate)::before { content: none; }
-
-  body[data-world-buildings] .landmark-route [data-world-building] .landmark-board::before {
-    inset: calc(var(--building-slot) - 8px) calc(-1 * var(--building-halo-inset)) -9px;
-    content: "";
-    background: var(--building-paper);
-    clip-path: none;
-    box-shadow: none;
-    mask-image: var(--mobile-caption-halo);
-    mask-composite: intersect;
-    pointer-events: none;
   }
 
   body[data-world-buildings] .landmark-index:has([data-world-building]) .landmark-index-heading { margin-block-end: clamp(10px, 3vw, 23px); }
@@ -701,27 +710,6 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
   body[data-world-buildings] .landscape-home [data-world-building].gh-worlds .gh-world-links { gap: .16rem .82rem; }
   body[data-world-buildings] .landscape-home .gh-project-prism:has([data-world-building]) .gh-prism-tabs { margin-block-end: .4rem; }
 
-  body[data-world-buildings] :is(
-    [data-world-building] .gh-prism-caption,
-    [data-world-building] .gh-project-info,
-    [data-world-building].gh-worlds > .gh-section-lead,
-    [data-world-building].gh-worlds > .gh-world-links,
-    [data-world-building].gh-next > :is(.gh-section-lead, .gh-actions, .gh-next-links),
-    .landmark-index:has([data-world-building]) .landmark-index-heading
-  )::before {
-    inset-block: -9px;
-    mask-image: var(--mobile-caption-halo);
-    mask-composite: intersect;
-  }
-
-  body[data-world-buildings][data-flagship][data-route] main [data-world-building]:is(
-    .gh-index > a, .official-showcase-card, .server-grid > .server-card, .cs-list > a.cs
-  )::before {
-    inset-block-end: -8px;
-    mask-image: var(--mobile-caption-halo);
-    mask-composite: intersect;
-  }
-
   body[data-world-buildings][data-route="servers"][data-flagship] main .server-roster:has([data-world-building]) .server-roster-heading {
     position: relative;
     isolation: isolate;
@@ -730,21 +718,14 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
     background: transparent;
   }
 
-  body[data-world-buildings][data-route="servers"] main .server-roster:has([data-world-building]) .server-roster-heading::before {
-    position: absolute;
-    z-index: -1;
-    inset: -8px calc(-1 * var(--building-halo-inset));
-    content: "";
-    background: var(--building-paper);
-    mask-image: var(--mobile-caption-halo);
-    mask-composite: intersect;
-  }
-
   body[data-world-buildings][data-route="servers"][data-flagship] main .server-grid .server-card[data-world-building] > p {
     color: var(--building-muted);
   }
 
-  body[data-world-buildings][data-route="servers"][data-flagship] main .server-grid .server-card[data-world-building] .gpl-game-label span { color: var(--building-accent); }
+  body[data-world-buildings][data-route="servers"][data-flagship] main .server-grid .server-card[data-world-building] :is(.gpl-game-label, .gpl-access-label) span {
+    color: var(--building-accent);
+    background: transparent;
+  }
 
   body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] {
     overflow: visible;
@@ -795,14 +776,6 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
   body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-plate { grid-area: 1 / 2; }
 
   body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-copy { grid-area: 2 / 2; }
-
-  body[data-world-buildings] .landmark-route [data-world-building].landmark-sign--stop .landmark-board::before,
-  body[data-world-buildings][data-flagship][data-route] main [data-world-building]:is(
-    .gh-index > a, .official-showcase-card, .server-grid > .server-card, .cs-list > a.cs
-  )::before {
-    inset-block-start: -8px;
-    inset-inline-start: calc(42% - var(--building-halo-inset));
-  }
 
   body[data-world-buildings] .landscape-home [data-world-building].gh-project > .gh-project-info,
   body[data-world-buildings] .landscape-home .gh-index > a[data-world-building] > div {

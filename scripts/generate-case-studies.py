@@ -399,10 +399,11 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
   <script type="module" src="/assets/voxelbox-site-motion.js?v=world1"></script>
   <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css?v=smooth1">
-  <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css?v=smooth1">
+  <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css?v=panorama1">
   <link rel="stylesheet" href="/assets/voxel-landmarks-20261129.css">
-  <link rel="stylesheet" href="/assets/voxel-terrain-building-links-20261129.css?v=smooth1">
-  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=smooth1"></script>
+  <link rel="stylesheet" href="/assets/voxel-terrain-building-links-20261129.css?v=panorama1">
+  <link rel="stylesheet" href="/assets/voxel-terrain-ultrawide-20261129.css">
+  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=panorama1"></script>
 </head>
 """
 

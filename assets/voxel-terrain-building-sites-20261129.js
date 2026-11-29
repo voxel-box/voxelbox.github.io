@@ -190,11 +190,14 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     return visible;
   }
 
-  function paint(ctx, buildings, time, offset) {
+  function paintGround(ctx, buildings, offset) {
     drawTrails(ctx, buildings, offset);
     for (const building of buildings) drawBuildingGround(ctx, building);
+  }
+
+  function paintBuildings(ctx, buildings, time) {
     for (const building of buildings) drawBuilding(ctx, building, time);
   }
 
-  return {project, paint, refreshLayout};
+  return {project, paintGround, paintBuildings, refreshLayout};
 }
