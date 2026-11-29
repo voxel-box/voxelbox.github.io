@@ -33,8 +33,19 @@ if(inquiry){
   if(!['voxelbox.org','www.voxelbox.org'].includes(location.hostname)){
    status.className='form-status';status.textContent='This is a local preview, so your enquiry has not been sent. You can email admin@voxelbox.org to start the conversation.';return;
   }
-  const message=`Project: ${fields.get('project')}\nBudget: ${fields.get('budget')||'To discuss'}\nTiming: ${fields.get('timing')||'To discuss'}\n\n${fields.get('message')}`;
-  const payload={name:String(fields.get('name')).trim(),email:String(fields.get('email')).trim(),message,company:''};
+  const projectType=String(fields.get('project')||'');
+  const budget=String(fields.get('budget')||'');
+  const timeline=String(fields.get('timing')||'');
+  const message=`Project: ${projectType}\nBudget: ${budget||'To discuss'}\nTiming: ${timeline||'To discuss'}\n\n${fields.get('message')}`;
+  const payload={
+   name:String(fields.get('name')).trim(),
+   email:String(fields.get('email')).trim(),
+   message,
+   company:'',
+   ptype:projectType,
+   budget,
+   timeline
+  };
   button.disabled=true;status.className='form-status';status.textContent='Sending your idea…';
   try{
    const response=await fetch('https://demos.voxelbox.org/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
