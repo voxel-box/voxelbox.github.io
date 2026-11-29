@@ -178,7 +178,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     sizes.observe(main);
     for (const {slot} of sites) sizes.observe(slot);
   }
-  document.fonts?.ready.then(refreshLayout);
+  document.fonts?.ready.then(refreshLayout).catch(() => {});
 
   function measure({stride, view, width, height, speed, relief, scroll, story, storyFrame}) {
     const viewport = canvas.getBoundingClientRect();
