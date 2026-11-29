@@ -34,7 +34,7 @@ function initRift(THREE){
  const starsGeo=new THREE.BufferGeometry(),stars=[];
  for(let i=0;i<150;i++)stars.push((random()-.5)*26,(random()-.5)*18,-5-random()*8);
  starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(stars,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xb9abcf,size:.018,transparent:true,opacity:.65})));
- let chaos=false,progress=0,paused=reduce,visible=true,time=0,previous=0,frame=0,scrollTurn=0;
+ let chaos=false,progress=0,paused=false,visible=true,time=0,previous=0,frame=0,scrollTurn=0;
  const pointer={x:0,y:0},smooth={x:0,y:0};
  const hero=document.querySelector('.rift'),button=document.querySelector('.chaos-button'),motion=document.querySelector('.motion-button'),status=document.querySelector('.rift-state');
  button.hidden=false;motion.hidden=false;motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'▶':'Ⅱ';motion.setAttribute('aria-label',paused?'Play sculpture animation':'Pause sculpture animation');
