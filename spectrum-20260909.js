@@ -24,6 +24,9 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
+  if (!open) {
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
   menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && header.classList.contains('nav-open')) {
