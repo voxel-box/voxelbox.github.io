@@ -1,0 +1,115 @@
+/* Keep the directories in the page flow, with a native lateral lane for each collection. */
+body[data-world-buildings][data-flagship][data-route] main [data-world-track]:has(> [data-world-building]) {
+  --world-track-gap: clamp(14px, 1.75vw, 26px);
+  --world-track-inset: clamp(12px, 1.5vw, 22px);
+  --world-track-card: clamp(15rem, 30%, 22rem);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--world-track-gap);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 10px var(--world-track-inset) 17px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--world-track-inset);
+  scrollbar-width: thin;
+  scrollbar-color: #769385 transparent;
+}
+
+body[data-world-buildings] main [data-world-track].gh-index { --world-track-card: clamp(14rem, 46%, 24rem); }
+body[data-world-buildings] main [data-world-track].gh-small-spread { --world-track-card: clamp(15rem, 30%, 23rem); }
+
+body[data-world-buildings][data-flagship][data-route] main [data-world-track] > [data-world-building]:not([hidden]) {
+  flex: 0 0 var(--world-track-card);
+  min-inline-size: 0;
+  max-inline-size: none;
+  margin-inline: 0;
+  scroll-snap-align: start;
+}
+
+body[data-world-buildings] main [data-world-track] > [data-world-building][hidden] { display: none; }
+
+body[data-world-buildings] .world-track-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  margin-block: 5px;
+}
+
+body[data-world-buildings] .world-track-controls[hidden] { display: none; }
+
+body[data-world-buildings] .world-track-controls button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 6px 11px;
+  border: 1px solid #648576;
+  color: var(--terrain-ink, #152327);
+  background: var(--terrain-paper, #ebe9dd);
+  font: 700 .8125rem/1.2 var(--terrain-mono, monospace);
+  cursor: pointer;
+}
+
+body[data-world-buildings] .world-track-controls button:is(:disabled, [aria-disabled="true"]) {
+  border-color: #a0ae9d;
+  color: #52645b;
+  cursor: default;
+}
+
+body[data-world-buildings] .world-track-controls button:not(:disabled, [aria-disabled="true"]):hover {
+  border-color: #216451;
+  background: #b2dac7;
+}
+
+body[data-world-buildings] .world-track-controls button:focus-visible {
+  outline: 2px solid #1f6957;
+  outline-offset: 3px;
+}
+
+/* A trail card keeps its building above the caption when it sits inside the lateral lane. */
+@media (max-width: 760px) {
+  body[data-world-buildings][data-flagship][data-route] main [data-world-track]:has(> [data-world-building]),
+  body[data-world-buildings] main [data-world-track]:is(.gh-index, .gh-small-spread) {
+    --world-track-gap: clamp(10px, 3.1vw, 17px);
+    --world-track-inset: clamp(8px, 2.8vw, 14px);
+    --world-track-card: min(82%, 23rem);
+    padding-block: 8px 14px;
+  }
+
+  body[data-world-buildings] main [data-world-track] > [data-world-building] {
+    --building-slot: clamp(142px, 40vw, 190px);
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main [data-world-track] > [data-world-building].landmark-sign--stop > .landmark-board,
+  body[data-world-buildings][data-flagship][data-route] main [data-world-track] > [data-world-building]:is(.gh-project, .gh-index > a):not([hidden]) {
+    display: block;
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main [data-world-track] > [data-world-building]:is(
+    .official-showcase-card, .server-card, .cs
+  ):not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    align-items: start;
+    justify-content: normal;
+    gap: 4px;
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main [data-world-track] > [data-world-building]:is(
+    .official-showcase-card, .server-card, .cs
+  ) > * {
+    grid-area: auto / 1;
+    min-inline-size: 0;
+  }
+
+  body[data-world-buildings] main [data-world-track] > [data-world-building].official-showcase-card > .official-world-status {
+    justify-self: start;
+  }
+
+  body[data-world-buildings] main [data-world-track] > [data-world-building] :is(.landmark-plate, .landmark-copy) { width: 100%; }
+
+  body[data-world-buildings] .world-track-controls { margin-block: 4px; }
+}

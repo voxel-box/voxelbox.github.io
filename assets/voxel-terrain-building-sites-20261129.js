@@ -1,4 +1,5 @@
 import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js?v=smooth1";
+import {mountWorldTracks} from "./voxel-terrain-tracks-20261129.js";
 
 const destinations = [
   [".landmark-sign", ".landmark-destination", "route", ".landmark-board"],
@@ -16,6 +17,26 @@ const destinations = [
   [".ld-server .ld-join", "a[href]", "community"],
   [".contact-band, .final", ".button[href], .btn[href], a[href]", "contact"],
 ];
+
+const captions = [
+  ".landmark-intro, .landmark-copy, .landmark-plate, .landmark-index-heading",
+  ".gh-intro-copy, .gh-prism-caption, .gh-project-info, .gh-world-links, .gh-next-links",
+  ".gh-section-lead > :not(.world-building-site)",
+  ":is(.official-showcase-card, .server-card, .cs) > :not(.world-building-site)",
+  "#studies .sec-head, .server-roster-heading",
+].join(", ");
+
+function smooth(value) {
+  const fraction = Math.min(1, Math.max(0, value));
+  return fraction * fraction * (3 - 2 * fraction);
+}
+
+function overlap(a, b, scroll, trackOffsets) {
+  const offset = trackOffsets.get(b.track) ?? 0;
+  const width = Math.min(a.right, b.right - offset) - Math.max(a.left, b.left - offset);
+  const height = Math.min(a.bottom, b.bottom - scroll) - Math.max(a.top, b.top - scroll);
+  return Math.min(width, height);
+}
 
 function identity(value) {
   let hash = 0;
@@ -48,6 +69,9 @@ function drawTrails(ctx, buildings, offset) {
       const right = row[i];
       const distance = right.x - left.x;
       if (distance < 60) continue;
+      ctx.save();
+      clipToTrack(ctx, left.clip);
+      ctx.globalAlpha = Math.min(left.opacity, right.opacity);
       for (let x = left.x + 85 * left.scale; x < right.x - 85 * right.scale; x += 8) {
         const fraction = (x - left.x) / distance;
         const world = offset + x;
@@ -63,9 +87,17 @@ function drawTrails(ctx, buildings, offset) {
         ctx.fillStyle = "#61837556";
         ctx.fillRect(Math.round(x), y + depth + 2, 8, 5);
       }
+      ctx.restore();
     }
   }
   ctx.restore();
+}
+
+function clipToTrack(ctx, clip) {
+  if (!clip) return;
+  ctx.beginPath();
+  ctx.rect(clip[0], -500, clip[1], 2000);
+  ctx.clip();
 }
 
 function makeDestination(root, item, selector, kind, interior) {
@@ -90,7 +122,7 @@ function makeDestination(root, item, selector, kind, interior) {
   root.append(hit);
   const name = buildingKind(kind, item, link);
   item.dataset.worldBuilding = name;
-  return {slot, link, hit, kind: name, seed: identity(link.href), feature: item.matches(".landmark-sign--feature, .gh-worlds, .gh-prism-panel")};
+  return {slot, link, hit, kind: name, seed: identity(link.href), opening: !!item.closest(".landmark-opening")};
 }
 
 export function mountBuildingSites(canvas, progressAt, invalidate) {
@@ -105,8 +137,30 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
   if (!sites.length) return null;
   document.body.append(overlay);
   let layout;
-  for (const event of ["pointerover", "pointerout"]) overlay.addEventListener(event, invalidate);
-  overlay.addEventListener("mousedown", event => { if (event.button === 0) event.preventDefault(); });
+  let activeTrack;
+  const tracks = mountWorldTracks(main, track => {
+    if (track) {
+      activeTrack = track;
+      invalidate();
+    } else refreshLayout();
+  });
+  const trackLayers = new Map();
+  for (const site of sites) {
+    const track = site.slot.closest("[data-world-track]");
+    site.track = track;
+    if (track) {
+      if (!trackLayers.has(track)) {
+        const layer = document.createElement("div");
+        layer.className = "world-track-hits";
+        layer.setAttribute("aria-hidden", "true");
+        track.append(layer);
+        trackLayers.set(track, layer);
+      }
+      trackLayers.get(track).append(site.hit);
+    }
+    for (const event of ["pointerover", "pointerout"]) site.hit.addEventListener(event, invalidate);
+    site.hit.addEventListener("mousedown", event => { if (event.button === 0) event.preventDefault(); });
+  }
   for (const event of ["focusin", "focusout"]) main.addEventListener(event, invalidate);
   function refreshLayout() {
     layout = undefined;
@@ -128,6 +182,21 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     const nav = navigation?.getBoundingClientRect();
     const navStart = nav ? navigation.previousElementSibling.getBoundingClientRect().bottom + scroll : Infinity;
     const navEnd = nav ? navigation.parentElement.getBoundingClientRect().bottom + scroll : 0;
+    const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const trackBounds = new Map(tracks.map(track => {
+      const {left, right, top, bottom} = track.getBoundingClientRect();
+      return [track, {left, right, top: top + scroll, bottom: bottom + scroll}];
+    }));
+    function contentBounds(element) {
+      const {left, right, top, bottom, width, height} = element.getBoundingClientRect();
+      if (!width || !height) return null;
+      const track = element.closest("[data-world-track]");
+      const offset = track?.scrollLeft ?? 0;
+      return {element, track, left: left + offset, right: right + offset, top: top + scroll, bottom: bottom + scroll};
+    }
+    const reading = Array.from(main.querySelectorAll(captions), contentBounds).filter(Boolean);
+    const controls = Array.from(main.querySelectorAll("a[href], button, input, select, textarea, video[controls]"), contentBounds)
+      .filter(bounds => bounds && !bounds.element.matches(".world-building-hit"));
     const plots = [];
     for (const site of sites) {
       const rect = site.slot.getBoundingClientRect();
@@ -135,27 +204,31 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const bounds = BUILDING_HIT_BOUNDS[site.kind];
       const ratio = Number.parseFloat(getComputedStyle(site.slot).getPropertyValue("--world-building-fill"));
       const size = Math.min(rect.width * (ratio || .83) / bounds.width, rect.height * .98 / bounds.height);
-      const midpoint = (rect.left + rect.right) / 2;
-      const top = rect.top + scroll;
-      const centerScroll = Math.max(0, top + rect.height / 2 - viewport.height * .51);
-      const reference = progressAt(centerScroll) * stride;
-      const worldX = (midpoint - viewport.left) / projection + view + reference * speed;
-      const corridor = Math.min(site.feature ? 76 : 46, rect.width * .065);
+      const midpoint = (rect.left + rect.right) / 2 + (site.track?.scrollLeft ?? 0);
+      const documentTop = rect.top + scroll;
+      const anchorScroll = site.opening ? 0 : Math.max(0, Math.min(end, documentTop + rect.height / 2 - viewport.height * .51));
+      const cameraAtAnchor = Math.round(progressAt(anchorScroll) * stride * speed + view);
+      const worldX = (midpoint - viewport.left) / projection + cameraAtAnchor;
       const grounded = relief(worldX);
       const grade = Math.max(-10, Math.min(10, (grounded - height * .745) * projection * .17));
-      const foot = top + (rect.height - bounds.height * size) / 2 - bounds.y * size + grade;
-      plots.push({site, top, bottom: top + rect.height, foot, size, midpoint, reference, corridor, bounds});
+      const foot = documentTop - anchorScroll + (rect.height - bounds.height * size) / 2 - bounds.y * size + grade;
+      plots.push({site, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds});
     }
-    for (const {site, foot, size, midpoint, bounds} of plots) {
-      site.hit.style.left = `${midpoint + bounds.x * size}px`;
-      site.hit.style.top = `${foot + bounds.y * size}px`;
+    for (const {site, size, bounds} of plots) {
       site.hit.style.width = `${bounds.width * size}px`;
       site.hit.style.height = `${bounds.height * size}px`;
     }
-    return {projection, viewport, navStart, navHeight: nav?.height ?? 0, navEnd, plots};
+    return {projection, viewport, navStart, navHeight: nav?.height ?? 0, navEnd, reading, controls, trackBounds, plots};
   }
 
-  function project({camera, stride, view, width, height, speed, relief, moving, scroll}) {
+  function trackTravel(scroll, height) {
+    const bounds = layout?.trackBounds.get(activeTrack);
+    if (!bounds) return 0;
+    const visibleHeight = Math.min(height, bounds.bottom - scroll) - Math.max(0, bounds.top - scroll);
+    return activeTrack.scrollLeft * smooth(visibleHeight / 74);
+  }
+
+  function project({cameraOffset, stride, view, width, height, speed, relief, moving, scroll}) {
     const mode = moving ? "moving" : "static";
     if (document.body.dataset.worldBuildings !== mode) {
       document.body.dataset.worldBuildings = mode;
@@ -163,20 +236,40 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     }
     layout ??= measure({stride, view, width, height, speed, relief, scroll});
     if (!layout) return [];
-    const {projection, viewport, navStart, navHeight, navEnd, plots} = layout;
+    const {projection, viewport, navStart, navHeight, navEnd, reading, controls, trackBounds, plots} = layout;
+    const trackOffsets = new Map(tracks.map(track => [track, track.scrollLeft]));
     const covered = scroll >= navStart ? Math.min(navHeight, navEnd - scroll) : 0;
     const visible = [];
     const displayed = new Set();
-    for (const {site, top, bottom, foot, size, midpoint, reference, corridor, bounds} of plots) {
-      if (top - scroll > viewport.bottom || bottom + 105 * size - scroll < viewport.top) continue;
-      const cameraShift = moving ? corridor * Math.tanh((reference - camera) * speed * projection / corridor) : 0;
-      const x = (midpoint + cameraShift - viewport.left) / projection;
-      const y = (foot - scroll - viewport.top) / projection;
-      const hitTop = foot + bounds.y * size - scroll;
+    for (const {site, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds} of plots) {
+      const track = trackBounds.get(site.track);
+      const distance = Math.abs(scroll - anchorScroll);
+      const worldAnchored = moving && !track;
+      const near = viewport.height * (site.opening ? .29 : .20);
+      const far = viewport.height * (site.opening ? .57 : .41);
+      if (worldAnchored && distance >= far) continue;
+      const trackOffset = trackOffsets.get(site.track) ?? 0;
+      const x = worldAnchored ? worldX - cameraOffset : (midpoint - viewport.left - trackOffset) / projection;
+      const screenFoot = worldAnchored ? foot : foot + anchorScroll - scroll;
+      const y = (screenFoot - viewport.top) / projection;
+      const hitTop = screenFoot + bounds.y * size;
       const hitBottom = hitTop + bounds.height * size;
-      if (hitBottom > Math.max(viewport.top, covered) && hitTop < viewport.bottom) {
+      if (hitBottom + 105 * size < viewport.top || hitTop > viewport.bottom + 14) continue;
+      const left = viewport.left + x * projection + bounds.x * size;
+      const right = left + bounds.width * size;
+      const visibleLeft = track?.left ?? viewport.left;
+      const visibleRight = track?.right ?? viewport.right;
+      if (right < visibleLeft - 60 || left > visibleRight + 60) continue;
+      const shape = {left, right, top: hitTop, bottom: hitBottom};
+      const text = worldAnchored ? reading.reduce((covered, region) => Math.max(covered, overlap(shape, region, scroll, trackOffsets)), 0) : 0;
+      const opacity = worldAnchored ? smooth((far - distance) / (far - near)) * (1 - .65 * smooth(text / 30)) : 1;
+      const blocked = controls.some(region => region.element !== site.link && overlap(shape, region, scroll, trackOffsets) > 4);
+      if (!blocked && opacity > .36 && right > visibleLeft && left < visibleRight &&
+          hitBottom > Math.max(viewport.top, covered) && hitTop < viewport.bottom) {
         const {hit} = site;
-        const shift = `translateX(${cameraShift.toFixed(2)}px)`;
+        const linkX = track ? left - track.left + trackOffset : left;
+        const linkY = track ? hitTop - track.top + scroll : hitTop;
+        const shift = `translate(${linkX.toFixed(2)}px, ${linkY.toFixed(2)}px)`;
         const clip = covered > 0 && covered > hitTop ? `inset(${(covered - hitTop).toFixed(2)}px 0 0)` : "";
         if (hit.style.transform !== shift) hit.style.transform = shift;
         if (hit.style.clipPath !== clip) hit.style.clipPath = clip;
@@ -184,20 +277,31 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
         displayed.add(site);
       }
       const active = site.hit.matches(":hover") || site.link.matches(":focus-visible, :hover");
-      visible.push({x, y, top, scale: size / projection, active, kind: site.kind, seed: site.seed});
+      visible.push({x, y, top: documentTop, scale: size / projection, opacity, active, kind: site.kind, seed: site.seed,
+        clip: track && [visibleLeft / projection, (visibleRight - visibleLeft) / projection]});
     }
     for (const site of sites) if (!site.hit.hidden && !displayed.has(site)) site.hit.hidden = true;
     return visible;
   }
 
+  function paintLayer(ctx, buildings, draw, time) {
+    for (const building of buildings) {
+      ctx.save();
+      clipToTrack(ctx, building.clip);
+      ctx.globalAlpha = building.opacity;
+      draw(ctx, building, time);
+      ctx.restore();
+    }
+  }
+
   function paintGround(ctx, buildings, offset) {
     drawTrails(ctx, buildings, offset);
-    for (const building of buildings) drawBuildingGround(ctx, building);
+    paintLayer(ctx, buildings, drawBuildingGround);
   }
 
   function paintBuildings(ctx, buildings, time) {
-    for (const building of buildings) drawBuilding(ctx, building, time);
+    paintLayer(ctx, buildings, drawBuilding, time);
   }
 
-  return {project, paintGround, paintBuildings, refreshLayout};
+  return {project, paintGround, paintBuildings, refreshLayout, trackTravel};
 }

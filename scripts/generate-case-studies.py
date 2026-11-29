@@ -401,9 +401,10 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css?v=smooth1">
   <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css?v=panorama1">
   <link rel="stylesheet" href="/assets/voxel-landmarks-20261129.css">
-  <link rel="stylesheet" href="/assets/voxel-terrain-building-links-20261129.css?v=panorama1">
+  <link rel="stylesheet" href="/assets/voxel-terrain-building-links-20261129.css?v=sideways1">
   <link rel="stylesheet" href="/assets/voxel-terrain-ultrawide-20261129.css">
-  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=panorama1"></script>
+  <link rel="stylesheet" href="/assets/voxel-terrain-tracks-20261129.css">
+  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=sideways1"></script>
 </head>
 """
 

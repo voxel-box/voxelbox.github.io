@@ -1,5 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=panorama1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=sideways1";
 
 const ink = "#152327";
 const mint = "#8cdec3";
@@ -415,7 +415,8 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
   }
 
   return (progress, time, moving, scroll = scrollY) => {
-    const world = progress * chapterStride;
+    const trackTravel = sites?.trackTravel(scroll, viewportHeight) ?? 0;
+    const world = progress * chapterStride + trackTravel * width / (viewportWidth * terrain[2].speed);
     const chapter = Math.floor(progress);
     const transition = progress - chapter;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -426,8 +427,9 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     cloudsInView(ctx, sky, time, world, view, width, height, compact);
     crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view), Math.round(height * (compact ? .54 : .25)));
     dispatch(ctx, time, world, view, width, height);
+    const groundOffset = Math.round(world * terrain[2].speed + view);
     const buildings = sites?.project({
-      camera: world, stride: chapterStride, view, width, height, speed: terrain[2].speed,
+      cameraOffset: groundOffset, stride: chapterStride, view, width, height, speed: terrain[2].speed,
       relief: x => relief(x, terrain[2], 2, height, elevations[2]), moving, scroll
     }) || [];
 
@@ -452,12 +454,13 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         for (const building of buildings) {
           const combined = size + building.scale;
           const distance = Math.max(Math.abs(building.x - x) / (130 * combined), Math.abs(building.y - ground) / (100 * combined));
-          opacity = Math.min(opacity, clamp((distance - .72) / .46, 0, 1));
+          const clearance = clamp((distance - .72) / .46, 0, 1);
+          opacity = Math.min(opacity, 1 - (1 - clearance) * building.opacity);
         }
         if (opacity > 0) site(ctx, current, x, ground, size, time, opacity);
       }
     });
-    sites?.paintGround(ctx, buildings, world * terrain[2].speed + view);
+    sites?.paintGround(ctx, buildings, groundOffset);
     if (mist) {
       travelers(ctx, time, world, view, width, height);
       const reveal = home ? clamp((scroll - viewportHeight * .06) / (viewportHeight * .40), 0, 1) : 1;

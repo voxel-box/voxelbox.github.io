@@ -17,12 +17,20 @@ body[data-world-buildings] {
 .world-building-hits { display: none; }
 
 body[data-world-buildings] .world-building-hits {
-  position: absolute;
+  position: fixed;
   z-index: 5;
-  inset: 0 0 auto;
+  inset: 0;
   display: block;
-  height: 0;
-  overflow: visible;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+[data-world-track] { position: relative; }
+
+.world-track-hits {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -37,7 +45,7 @@ body[data-world-buildings] .world-building-hit {
 }
 
 body[data-world-buildings] .world-building-hit[hidden],
-body[data-world-buildings]:is(.menu-open, :has(.site-menu[open])) .world-building-hits { display: none; }
+body[data-world-buildings]:is(.menu-open, :has(.site-menu[open])) :is(.world-building-hits, .world-track-hits) { display: none; }
 
 body[data-world-buildings] [data-world-building] > .world-building-site,
 body[data-world-buildings] [data-world-building] :is(.landmark-board, .gh-prism-shot) > .world-building-site {
