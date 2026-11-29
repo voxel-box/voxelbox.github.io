@@ -60,8 +60,7 @@ body:not([data-page="home"]) .theme-swatch--prismarine { background:#006e65; }
 body:not([data-page="home"]) .theme-swatch--amethyst { background:#6741ad; }
 
 /* Sharp controls with enough room for real labels. */
-body:not([data-page="home"]) .btn { border-radius:0!important; padding:15px 23px; font:600 14px/1.35 var(--f-body); letter-spacing:-.02em; box-shadow:none!important; min-height:48px; gap:20px; }
-body:not([data-page="home"]) :is(.btn--primary,.site-header .nav-cta) { background:var(--s-accent)!important; color:#fff!important; border:1px solid var(--s-accent)!important; box-shadow:none!important; }
+body:not([data-page="home"]) .btn { border-radius:0!important; padding:15px 23px; font:600 14px/1.35 var(--f-body); letter-spacing:-.02em; box-shadow:none!important; min-height:48px; }body:not([data-page="home"]) :is(.btn--primary,.site-header .nav-cta) { background:var(--s-accent)!important; color:#fff!important; border:1px solid var(--s-accent)!important; box-shadow:none!important; }
 body:not([data-page="home"]) :is(.btn--primary,.site-header .nav-cta):hover { background:var(--s-ink)!important; border-color:var(--s-ink)!important; transform:translateY(-2px); }
 body:not([data-page="home"]) .btn--primary::after { display:none; }
 body:not([data-page="home"]) .btn--ghost { color:var(--ink); background:transparent; border:1px solid currentColor; }
