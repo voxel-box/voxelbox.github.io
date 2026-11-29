@@ -1,4 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js";
 
 const ink = "#152327";
 const mint = "#8cdec3";
@@ -341,7 +342,7 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
-function makeScene(ctx, pixelWidth, pixelHeight, compact) {
+function makeScene(ctx, pixelWidth, pixelHeight, compact, sites) {
   const height = compact ? 880 : 760;
   const width = height * pixelWidth / pixelHeight;
   const scale = pixelHeight / height;
@@ -349,7 +350,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, compact) {
   const view = landmarkOrigin - width * (compact ? .58 : .72);
   const size = compact ? clamp(width / 620, .56, .77) : clamp(width / 1190, .89, 1.44);
 
-  return (progress, time) => {
+  return (progress, time, moving) => {
     const world = progress * chapterStride;
     const chapter = Math.floor(progress);
     const transition = progress - chapter;
@@ -361,6 +362,10 @@ function makeScene(ctx, pixelWidth, pixelHeight, compact) {
     cloudsInView(ctx, time, world, view, width, height, compact);
     crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view), Math.round(height * (compact ? .54 : .25)));
     dispatch(ctx, time, world, view, width, height);
+    const buildings = sites?.project({
+      camera: world, stride: chapterStride, view, width, height, speed: terrain[2].speed,
+      relief: x => relief(x, terrain[2], 2, height), moving
+    }) || [];
 
     terrain.forEach((layer, index) => {
       const offset = Math.round(world * layer.speed + view);
@@ -376,9 +381,12 @@ function makeScene(ctx, pixelWidth, pixelHeight, compact) {
         if (x < -220 || x > width + 220) continue;
         const alters = current ? Math.sin(current * 1.28) * height * .028 : 0;
         const ground = height * (compact ? .75 : .798) + alters;
+        if (buildings.some(building => Math.abs(building.x - x) < 130 * (size + building.scale) &&
+          Math.abs(building.y - ground) < 100 * (size + building.scale))) continue;
         site(ctx, current, x, ground, size, time);
       }
     });
+    sites?.paint(ctx, buildings, time, world * terrain[2].speed + view);
     travelers(ctx, time, world, view, width, height);
   };
 }
@@ -414,23 +422,26 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   let frame = 0;
   let lastTime = 0;
   let moving = false;
+  let stillFrame = 0;
+  const sites = mountBuildingSites(canvas, pageProgress, refreshSites);
+  let scrollRange = 1;
 
   function phaseOf(pose) {
     const travel = pose?.animated && motionAllowed() ? Math.min(pose.age / 1000, .7) : 0;
     return (pose?.clock ?? 0) + travel;
   }
 
-  function pageProgress() {
+  function pageProgress(scroll = scrollY) {
     if (!marks.length) {
-      const distance = clamp(scrollY / Math.max(innerHeight * 2.75, 1), 0, 1) * .23;
+      const distance = clamp(scroll / scrollRange, 0, 1) * (sites ? .51 : .23);
       return clamp(routeAnchor + (routeAnchor > lastChapter - .22 ? -distance : distance), 0, lastChapter);
     }
     let index = 0;
-    while (index + 1 < marks.length && scrollY >= marks[index + 1].top) index++;
+    while (index + 1 < marks.length && scroll >= marks[index + 1].top) index++;
     const start = marks[index];
     const end = marks[index + 1];
     if (!end) return start.index;
-    const fraction = clamp((scrollY - start.top) / Math.max(1, end.top - start.top), 0, 1);
+    const fraction = clamp((scroll - start.top) / Math.max(1, end.top - start.top), 0, 1);
     return start.index + (end.index - start.index) * fraction;
   }
 
@@ -448,6 +459,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
 
   function measure() {
     const top = scrollY;
+    scrollRange = Math.max(innerHeight * 2.75, sites ? document.documentElement.scrollHeight - innerHeight : 0, 1);
     marks = chapters.map(({element, index}) => ({
       index,
       top: element.getBoundingClientRect().top + top + innerHeight * (index === 0 ? .6 : .06)
@@ -491,18 +503,36 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     const scale = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2000000 / (width * height)));
     const w = Math.max(1, Math.round(width * scale));
     const h = Math.max(1, Math.round(height * scale));
-    if (paint && canvas.width === w && canvas.height === h) return;
+    if (paint && canvas.width === w && canvas.height === h) {
+      refreshSites();
+      return;
+    }
     if (!paint) arrive(source, initialTarget());
     canvas.width = w;
     canvas.height = h;
-    paint = makeScene(ctx, w, h, width <= 650);
-    paint(progress, time);
+    paint = makeScene(ctx, w, h, width <= 650, sites);
+    paint(progress, time, motionAllowed());
+    if (sites) measure();
     rememberOpening();
     canvas.setAttribute("data-voxel-ready", "");
   }
 
   function request() {
     if (!frame && moving) frame = requestAnimationFrame(render);
+  }
+
+  function refreshSites() {
+    if (!sites || !paint || document.hidden) return;
+    if (moving) {
+      request();
+      return;
+    }
+    if (stillFrame) return;
+    stillFrame = requestAnimationFrame(() => {
+      stillFrame = 0;
+      if (moving || document.hidden) return;
+      paint(progress, time, motionAllowed());
+    });
   }
 
   function render(now) {
@@ -520,7 +550,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
       if (entrance.snapshot) {
         const drawing = clamp(target - entrance.drift * .3 * (1 - ease), 0, lastChapter);
         progress = ease < .5 ? entrance.from : drawing;
-        paint(drawing, time);
+        paint(drawing, time, true);
         ctx.resetTransform();
         ctx.globalAlpha = 1 - ease;
         const width = canvas.width;
@@ -530,12 +560,12 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
         ctx.globalAlpha = 1;
       } else {
         progress = entrance.from + (target - entrance.from) * ease;
-        paint(progress, time);
+        paint(progress, time, true);
       }
       if (fraction === 1) entrance = undefined;
     } else {
       progress = Math.abs(distance) < .002 ? target : progress + distance * (1 - Math.exp(-dt * 12));
-      paint(progress, time);
+      paint(progress, time, true);
     }
     window.clearTimeout(timer);
     timer = window.setTimeout(() => { timer = 0; request(); }, entrance || Math.abs(distance) > .002 ? 24 : 65);
@@ -545,7 +575,9 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     moving = false;
     window.clearTimeout(timer);
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(stillFrame);
     frame = 0;
+    stillFrame = 0;
     timer = 0;
   }
 
@@ -553,6 +585,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     const next = visible && !document.hidden && motionAllowed();
     if (!next) {
       stop();
+      refreshSites();
       return;
     }
     if (moving) return;
@@ -566,6 +599,8 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     const changes = new ResizeObserver(fit);
     changes.observe(canvas);
     chapters.forEach(({element}) => changes.observe(element));
+    const main = document.querySelector("main");
+    if (sites && main) changes.observe(main);
   }
   if ("IntersectionObserver" in window) {
     const region = canvas.closest("main") || document.querySelector("main") || canvas;
@@ -578,6 +613,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     sync();
   }
   addEventListener("resize", fit, {passive: true});
+  if (sites) addEventListener("scroll", refreshSites, {passive: true});
   addEventListener("voxelbox-motion-change", sync);
   addEventListener("storage", sync);
   addEventListener("pagehide", () => { savePose(); stop(); });
@@ -587,7 +623,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
       time = Math.max(time, phaseOf(record));
       measure();
       arrive(record, initialTarget());
-      paint(progress, time);
+      paint(progress, time, motionAllowed());
       rememberOpening();
     }
     sync();
