@@ -17,7 +17,7 @@
   })[character]);
   const section = (title, body) => '<section class="cs-block"><h2>' + title + "</h2>" + body + "</section>";
   const results = study.results.map(result => "<li>" + escape(result) + "</li>").join("");
-  const tools = study.tools.map(tool => '<span class="tag">' + escape(tool) + "</span>").join("");
+  const tools = study.tools.map(tool => '<span class="tag">' + escape(tool) + "</span>").join("\n");
   const accent = /^#[\da-f]{6}$/i.test(project.accent) ? project.accent : "#4b4272";
 
   content.dataset.caseProject = project.id;
