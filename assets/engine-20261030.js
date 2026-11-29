@@ -44,6 +44,8 @@ if(inquiry){
   }catch{status.className='form-status error';status.textContent='We couldn’t confirm your enquiry was sent. Your message is still here. Please try again or email admin@voxelbox.org.';}
   finally{button.disabled=false;}
  });
+ // Enable the controls only after the submit handler can prevent native navigation.
+ inquiry.querySelectorAll('[data-inquiry-locked]').forEach(control=>{control.disabled=false;});
 }
 
 // Guard retained forms as well: previews never send enquiries or signups.
