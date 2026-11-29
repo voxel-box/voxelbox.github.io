@@ -23,7 +23,7 @@ function boot(mount){
   mount.insertBefore(renderer.domElement, mount.firstChild);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x07080c, 26, 100);
+  scene.fog = new THREE.Fog(0x07080c, 0, 100);
 
   const cam = new THREE.PerspectiveCamera(42, W()/H(), 0.1, 300);
 
