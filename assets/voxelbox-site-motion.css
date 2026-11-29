@@ -46,7 +46,7 @@ html:has(body[data-glass-paused]), body[data-glass-paused] { scroll-behavior: au
   :root:not(:has(body[data-site-motion]))::view-transition-new(root) { animation: none; }
 
   body[data-site-motion][data-voxel-enter] main h1 {
-    animation: voxel-route-label .28s steps(4, jump-end) both;
+    animation: voxel-route-label .28s steps(4, end) both;
   }
   body[data-site-motion][data-voxel-enter] .site-header::after {
     content: "";
