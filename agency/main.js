@@ -66,7 +66,7 @@
           '<span class="badge-demo">Demo</span>' +
           '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
           '<span class="mock-window" aria-hidden="true"></span>' +
-          '<span class="mock-label">' + esc(p.mock) + "<small>Demo preview</small></span>" +
+          '<span class="mock-label">' + esc(p.mock) + "<small>Preview</small></span>" +
         "</div>" +
         '<div class="body">' +
           "<h3>" + esc(p.title) + "</h3>" +
