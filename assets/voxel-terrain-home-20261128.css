@@ -563,3 +563,251 @@ body[data-route="home"] .site-footer::before {
   .gh-intro h1 { font-size: 2.86rem; }
   .gh-project { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Timber, stone, and stair-step edges give each destination a place in the landscape. */
+.landscape-home {
+  --home-plinth: #8e9d83;
+  --home-rock: #496759;
+  --home-sign-board: var(--landmark-face, #1d3734);
+  --home-sign-rim: var(--landmark-edge, #5e8474);
+  --home-sign-side: var(--landmark-shadow, #132827);
+  --home-sign-wood: var(--landmark-wood, #675a40);
+  --home-sign-sheet: var(--landmark-paper, #eee9d7);
+  --home-sign-shape: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+}
+.landscape-home :where(.gh-feature, .gh-band .gh-split, .gh-servers)::before { content: none; }
+
+.landscape-home :is(.gh-project-prism, .gh-worlds, .gh-servers, .gh-lab .gh-split, .gh-next) {
+  --sign-foot: clamp(38px, 5.3vw, 66px);
+  position: relative;
+  isolation: isolate;
+  margin-block-end: var(--sign-foot);
+}
+.landscape-home :is(.gh-project-prism, .gh-worlds, .gh-servers, .gh-lab .gh-split, .gh-next)::after {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 calc(-1 * var(--sign-foot)) 0;
+  height: calc(var(--sign-foot) + 5px);
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(108deg, var(--home-plinth) 0 70%, #71836f 70%) 50% calc(100% - 12px) / 92% 9px no-repeat,
+    repeating-linear-gradient(to right, var(--home-rock) 0 20px, #58776a 20px 28px) 50% calc(100% - 6px) / 96% 8px no-repeat,
+    linear-gradient(to right, transparent 0 8%, #5d7c6b 8% 14%, var(--home-sign-side) 14% 76%, #618476 76% 89%, transparent 89%) bottom / 100% 8px no-repeat,
+    linear-gradient(to right, #b2ad85 0 18%, var(--home-sign-wood) 18% 68%, #342e25 68%) 16% 0 / clamp(17px, 2vw, 29px) 88% no-repeat,
+    linear-gradient(to right, #b2ad85 0 18%, var(--home-sign-wood) 18% 68%, #342e25 68%) 84% 0 / clamp(17px, 2vw, 29px) 88% no-repeat,
+    linear-gradient(to right, transparent 0 9%, #3a4e38 9% 27%, transparent 27% 71%, #3a4e38 71% 89%, transparent 89%) 0 calc(100% - 15px) / 100% 5px no-repeat;
+}
+
+.gh-project-prism, .gh-servers {
+  padding: clamp(16px, 2.2vw, 33px);
+  color: var(--home-paper);
+}
+.gh-project-prism::before, .landscape-home .gh-servers::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  clip-path: var(--home-sign-shape);
+  mask: none;
+  background:
+    linear-gradient(to right, #acc1a5 0 5px, transparent 5px) 10px 11px / 6px 6px no-repeat,
+    linear-gradient(to right, #acc1a5 0 5px, transparent 5px) calc(100% - 10px) 11px / 6px 6px no-repeat,
+    linear-gradient(180deg, var(--home-sign-rim) 0 9px, #132827 9px 13px, transparent 13px calc(100% - 9px), #0f2423 calc(100% - 9px)),
+    repeating-linear-gradient(0deg, #b7c7ab08 0 1px, transparent 1px 9px),
+    var(--home-sign-board);
+}
+.gh-project-prism .gh-section-line, .gh-servers .gh-section-line {
+  padding-block-end: clamp(8px, 1.2vw, 15px);
+  border-color: #90a89594;
+}
+.gh-project-prism .gh-section-line .gh-text, .gh-servers .gh-section-line .gh-text { color: var(--home-paper); }
+.gh-project-prism .gh-section-line .gh-text:hover, .gh-servers .gh-section-line .gh-text:hover { color: var(--home-mint); }
+.landscape-home :is(.gh-project-prism, .gh-servers) :is(a, button, [tabindex="0"]):focus-visible { outline-color: var(--home-amber); }
+
+.gh-project-prism .gh-prism-tabs {
+  align-items: stretch;
+  column-gap: 3px;
+  margin-block: 8px 13px;
+}
+.gh-project-prism .gh-prism-tabs a {
+  padding-inline: clamp(8px, 1.6vw, 18px);
+  min-height: 44px;
+  background: #132827;
+  color: var(--home-faded);
+}
+.gh-project-prism .gh-prism-tabs a:hover { background: #294b42; color: var(--home-paper); }
+.gh-project-prism .gh-prism-tabs a[aria-selected="true"],
+.gh-project-prism:not([data-prism-ready]):not(:has(.gh-prism-panel:target)) .gh-prism-tabs a:first-child,
+.gh-project-prism:not([data-prism-ready]):has(#prism-nadir:target) [href="#prism-nadir"],
+.gh-project-prism:not([data-prism-ready]):has(#prism-lanternmarch:target) [href="#prism-lanternmarch"],
+.gh-project-prism:not([data-prism-ready]):has(#prism-studio:target) [href="#prism-studio"] {
+  color: var(--home-mint);
+  background: repeating-linear-gradient(to right, var(--home-mint) 0 5px, transparent 5px 8px) bottom / 100% 3px no-repeat, #294b42;
+}
+
+.gh-prism-panel { position: relative; isolation: isolate; }
+.gh-prism-panel::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  box-shadow: inset 0 0 0 1px #87a79973, inset 0 4px #0b22227a;
+  pointer-events: none;
+}
+.gh-prism-shot img { clip-path: none; }
+.gh-prism-caption {
+  position: static;
+  isolation: auto;
+  background: repeating-linear-gradient(0deg, #c2d6bb13 0 1px, transparent 1px 14px), var(--project-base);
+}
+.gh-prism-caption::before { content: none; }
+
+/* The existing primary anchor includes the painted sign face. Media controls and other links sit above it. */
+.landscape-home .gh-sign-link { position: static; }
+.landscape-home .gh-sign-link::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+}
+.landscape-home .gh-sign-link:focus-visible::after { outline: 2px solid var(--home-amber); outline-offset: -3px; }
+.gh-prism-panel:has(.gh-prism-gameplay:not([hidden])) .gh-sign-link::after { content: none; }
+.gh-prism-gameplay, .gh-prism-watch, .gh-prism-links a:not(.gh-sign-link), .gh-world-links a:not(.gh-sign-link) {
+  z-index: 3;
+}
+.gh-prism-links a:not(.gh-sign-link), .gh-world-links a:not(.gh-sign-link) { position: relative; }
+
+.gh-small-spread {
+  margin-block-start: calc(clamp(38px, 5.3vw, 66px) + 21px);
+  padding-block-end: 21px;
+}
+.gh-project {
+  position: relative;
+  isolation: isolate;
+  padding: 8px 8px 15px;
+  color: var(--home-paper);
+}
+.gh-project::before, .gh-index a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  clip-path: var(--home-sign-shape);
+  background:
+    linear-gradient(var(--home-sign-rim) 0 5px, transparent 5px calc(100% - 5px), var(--home-sign-side) calc(100% - 5px)),
+    var(--home-sign-board);
+}
+.gh-project::after, .gh-index a::after {
+  position: absolute;
+  z-index: -2;
+  inset: 100% 0 auto;
+  height: 20px;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(105deg, var(--home-plinth) 0 72%, #6b826d 72%) center calc(100% - 4px) / 58px 5px no-repeat,
+    linear-gradient(var(--home-rock), var(--home-sign-side)) center bottom / 65px 5px no-repeat,
+    linear-gradient(to right, #a8a082 20%, var(--home-sign-wood) 20% 72%, #382e25 72%) center top / 13px 100% no-repeat;
+}
+.gh-project-info { padding-inline: 7px; }
+.gh-project-info p { color: var(--home-faded); }
+.gh-project:hover h3, .landscape-home .official-showcase-card:hover strong { color: var(--home-mint); }
+.landscape-home .gh-project:focus-visible { outline-color: var(--home-amber); }
+
+.gh-band .gh-section-lead,
+.gh-lab .gh-split,
+.gh-next {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(18px, 2.7vw, 38px);
+}
+.landscape-home :is(.gh-band .gh-section-lead, .gh-lab .gh-split, .gh-next)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  clip-path: var(--home-sign-shape);
+  mask: none;
+  background:
+    linear-gradient(to right, #b5c7ad 0 7px, transparent 7px),
+    linear-gradient(var(--home-plinth) 0 6px, transparent 6px calc(100% - 5px), var(--home-rock) calc(100% - 5px)),
+    repeating-linear-gradient(0deg, #a6b29819 0 1px, transparent 1px 14px),
+    var(--home-sign-sheet);
+}
+.gh-band .gh-section-lead::after {
+  position: absolute;
+  z-index: -2;
+  inset: 100% 0 auto;
+  height: 16px;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(var(--home-plinth), var(--home-rock)) 17% bottom / 48px 5px no-repeat,
+    linear-gradient(var(--home-plinth), var(--home-rock)) 83% bottom / 48px 5px no-repeat,
+    linear-gradient(to right, #a8a082 20%, var(--home-sign-wood) 20% 72%, #382e25 72%) 18% top / 14px 100% no-repeat,
+    linear-gradient(to right, #a8a082 20%, var(--home-sign-wood) 20% 72%, #382e25 72%) 82% top / 14px 100% no-repeat;
+}
+.landscape-home :is(.gh-lab, .gh-next) a:not(.gh-sign-link) { position: relative; z-index: 3; }
+.gh-lab .gh-lab-track { background: #ccd6c5; }
+.gh-next { padding-block: clamp(24px, 3.4vw, 48px); }
+
+.gh-index { gap: clamp(14px, 2vw, 22px); border: 0; margin-block-end: 20px; }
+.gh-index a, .gh-index a + a {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(16px, 2vw, 26px);
+  border: 0;
+  color: var(--home-ink);
+}
+.gh-index a::before {
+  background:
+    linear-gradient(to right, #a5b899 0 6px, transparent 6px),
+    linear-gradient(var(--home-plinth) 0 4px, transparent 4px calc(100% - 5px), var(--home-rock) calc(100% - 5px)),
+    var(--home-sign-sheet);
+}
+
+.landscape-home .gh-worlds {
+  padding: clamp(28px, 5vw, 74px);
+}
+.landscape-home .gh-worlds::before {
+  inset: 0;
+  mask: none;
+  clip-path: var(--home-sign-shape);
+  box-shadow: inset 0 0 0 9px var(--home-sign-board), inset 0 0 0 10px #acc1a570, inset 0 0 0 14px #13282770;
+  background:
+    linear-gradient(90deg, #111c20 10%, #111c20ef 35%, #111c209c 61%, #111c2040 100%),
+    url("/assets/lanternmarch-courtyard-20261108.webp") 78% 46% / cover;
+}
+.landscape-home .gh-servers .official-showcase-card { color: var(--home-faded); }
+.landscape-home .gh-servers :is(.gh-server-grid, .official-showcase-card + .official-showcase-card) { border-color: #92a8958a; }
+.landscape-home .gh-servers .official-showcase-card strong { color: var(--home-paper); }
+.landscape-home .gh-servers .official-showcase-card:hover strong { color: var(--home-mint); }
+.landscape-home .gh-servers .official-showcase-card .gh-kicker,
+.landscape-home .gh-servers .official-world-status[data-state="online"] { color: var(--home-mint); }
+.landscape-home .gh-servers .official-world-status { color: #f5cf9f; }
+.landscape-home .gh-servers .official-world-status[data-state="offline"] { color: #f3b3a5; }
+
+@media (max-width: 650px) {
+  .gh-project-prism, .gh-servers { padding-inline: clamp(10px, 3vw, 19px); }
+  .gh-lab .gh-split, .gh-next { padding-inline: clamp(16px, 4vw, 24px); }
+  .gh-project-prism .gh-section-line, .gh-servers .gh-section-line { padding-inline: 3px; }
+  .gh-project-prism .gh-prism-tabs { column-gap: 2px; }
+  .gh-project-prism .gh-prism-tabs a { padding-inline: 7px; }
+  .gh-project { border-top: 0; padding: 9px 9px 14px; }
+  .gh-project-info { padding: 0; }
+  .gh-small-spread { row-gap: 31px; }
+  .landscape-home .gh-worlds::before {
+    background:
+      linear-gradient(125deg, #111c20 8%, #111c20f2 39%, #111c20ce 67%, #111c205e),
+      url("/assets/lanternmarch-courtyard-20261108.webp") 64% center / cover;
+  }
+}
+@media (max-width: 450px) {
+  .gh-index a, .gh-index a + a { padding-inline: 18px; }
+  .gh-index a + a { border: 0; }
+  .gh-index { row-gap: 31px; }
+}

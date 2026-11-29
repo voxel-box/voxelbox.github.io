@@ -400,6 +400,7 @@ def head(title, description, route):
   <script type="module" src="/assets/voxelbox-site-motion.js?v=world1"></script>
   <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css?v=surfaces1">
   <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css?v=surfaces1">
+  <link rel="stylesheet" href="/assets/voxel-landmarks-20261129.css">
   <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=world1"></script>
 </head>
 """

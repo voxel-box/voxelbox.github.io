@@ -1,0 +1,311 @@
+body[data-flagship] {
+  --landmark-face: #1d3734;
+  --landmark-edge: #5e8474;
+  --landmark-shadow: #132827;
+  --landmark-wood: #675a40;
+  --landmark-paper: #eee9d7;
+  --landmark-trim: #f5aa72;
+  --landmark-light: #8cdec3;
+  --landmark-muted: #cdd8c9;
+  --landmark-corners: polygon(
+    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px),
+    0 calc(100% - 4px), 0 4px, 8px 4px
+  );
+}
+
+/* Stakes and a beveled stone base sit below the face of each sign. */
+body[data-flagship][data-route] main :is(
+  .server-grid > .server-card,
+  .cs-list > a.cs,
+  .holos > a.holo,
+  .mods > a.mod,
+  .grid > a.card,
+  .gpl-contents > a,
+  .gp-rail > a,
+  .ld-server .ld-join,
+  .contact-band,
+  .final
+) {
+  --site-sign-plinth: 46px;
+  --site-sign-padding: clamp(18px, 3vw, 38px);
+  --glass-ink: var(--landmark-paper);
+  --glass-muted: var(--landmark-muted);
+  --glass-color: var(--landmark-light);
+  --gpl-ink: var(--landmark-paper);
+  --gpl-muted: var(--landmark-muted);
+  --ink: var(--landmark-paper);
+  --muted: var(--landmark-muted);
+  --terrain-current: var(--landmark-light);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: var(--site-sign-padding);
+  padding-block-end: calc(var(--site-sign-padding) + var(--site-sign-plinth));
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--landmark-paper);
+  box-shadow: none;
+}
+
+body[data-flagship][data-route] main :is(
+  .server-grid > .server-card,
+  .cs-list > a.cs,
+  .holos > a.holo,
+  .mods > a.mod,
+  .grid > a.card,
+  .gpl-contents > a,
+  .gp-rail > a,
+  .ld-server .ld-join,
+  .contact-band,
+  .final
+)::before {
+  content: "";
+  position: absolute;
+  display: block;
+  z-index: -1;
+  inset: 0 0 var(--site-sign-plinth);
+  pointer-events: none;
+  clip-path: var(--landmark-corners);
+  background:
+    linear-gradient(var(--landmark-trim), var(--landmark-trim)) 16px 10px / 6px 4px no-repeat,
+    linear-gradient(var(--landmark-trim), var(--landmark-trim)) right 16px top 10px / 6px 4px no-repeat,
+    repeating-linear-gradient(0deg, #08141329 0 1px, transparent 1px 29px),
+    linear-gradient(147deg, #304b43, var(--landmark-face) 55%, var(--landmark-shadow));
+  box-shadow: inset 0 3px var(--landmark-edge), inset 0 -5px #0d2221, inset -4px 0 #152a28;
+  transform: none;
+}
+
+body[data-flagship][data-route] main :is(
+  .server-grid > .server-card,
+  .cs-list > a.cs,
+  .holos > a.holo,
+  .mods > a.mod,
+  .grid > a.card,
+  .gpl-contents > a,
+  .gp-rail > a,
+  .ld-server .ld-join,
+  .contact-band,
+  .final
+)::after {
+  content: "";
+  position: absolute;
+  display: block;
+  z-index: -1;
+  inset: auto 6px 0;
+  height: var(--site-sign-plinth);
+  pointer-events: none;
+  clip-path: polygon(
+    15% 0, calc(15% + 11px) 0, calc(15% + 11px) 58%,
+    calc(85% - 11px) 58%, calc(85% - 11px) 0, 85% 0, 85% 58%,
+    96% 58%, 96% 70%, 100% 70%, 100% 89%, 96% 89%, 96% 100%,
+    4% 100%, 4% 89%, 0 89%, 0 70%, 4% 70%, 4% 58%, 15% 58%
+  );
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, #c0cfac38 7px 9px, transparent 9px 15px) center bottom 9px / 100% 5px no-repeat,
+    linear-gradient(180deg, var(--landmark-wood) 0 57%, #6f8f79 57% 72%, #3e6156 72% 89%, #1f3f39 89%);
+  transform: none;
+  opacity: 1;
+  animation: none;
+}
+
+body[data-flagship][data-route] main :is(
+  .server-grid > .server-card,
+  .cs-list > a.cs,
+  .holos > a.holo,
+  .mods > a.mod,
+  .grid > a.card,
+  .gpl-contents > a,
+  .gp-rail > a
+):is(:hover, :focus-within) {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+body[data-flagship][data-route] main :is(
+  .server-grid > .server-card,
+  .cs-list > a.cs,
+  .holos > a.holo,
+  .mods > a.mod,
+  .grid > a.card,
+  .gpl-contents > a,
+  .gp-rail > a
+):is(:hover, :focus-within)::before {
+  box-shadow: inset 0 3px var(--landmark-light), inset 0 -5px #0d2221, inset -4px 0 #152a28;
+}
+
+body[data-flagship][data-route] main :is(
+  .cs-list > a.cs,
+  .holos > a.holo,
+  .mods > a.mod,
+  .grid > a.card,
+  .gpl-contents > a,
+  .gp-rail > a
+):focus-visible,
+body[data-route="servers"] main .server-grid > .server-card:has(h3 a:focus-visible) {
+  outline: 2px solid var(--landmark-trim);
+  outline-offset: 4px;
+}
+
+body[data-flagship][data-route] main :is(.gpl-contents, .gp-rail) > a {
+  --site-sign-padding: 14px;
+  --site-sign-plinth: 26px;
+  gap: .55rem;
+  min-height: 66px;
+  align-items: start;
+  font-weight: 700;
+  line-height: 1.3;
+}
+body[data-flagship][data-route] main :is(.gpl-contents, .gp-rail) > a > span[aria-hidden="true"] {
+  color: var(--landmark-light);
+}
+
+body[data-flagship][data-route] main :is(a.holo, a.mod, a.card) > :is(h3, .holo-tags) {
+  color: var(--landmark-paper);
+}
+body[data-flagship][data-route] main :is(a.holo, a.mod, a.card) > :is(p, .tag) {
+  color: var(--landmark-muted);
+}
+body[data-flagship][data-route] main a.holo > .btn {
+  padding-inline: 0;
+  border: 0;
+  color: var(--landmark-light);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+/* The wall of case studies opens up into individual markers. */
+body[data-route="case-studies"][data-flagship] main #studies > .wrap,
+body[data-route="portfolio"][data-flagship] main .sec > .wrap:has(.holos) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body[data-flagship][data-route] main .cs-list {
+  gap: clamp(18px, 4vw, 48px);
+}
+body[data-flagship][data-route] main .cs-list > a.cs:first-child {
+  min-height: 0;
+  padding-block: var(--site-sign-padding) calc(var(--site-sign-padding) + var(--site-sign-plinth));
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+body[data-flagship][data-route] main .cs-list > a.cs:first-child h3 {
+  font-size: clamp(1.7rem, 3vw, 3rem);
+}
+
+/* There is one destination per server sign, including its description area. */
+body[data-route="servers"][data-flagship] main[data-glass-primary] .server-roster {
+  padding-inline: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body[data-route="servers"][data-flagship] main .server-roster-heading {
+  width: fit-content;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 12px 18px;
+  background: var(--landmark-shadow);
+  color: var(--landmark-paper);
+}
+body[data-route="servers"][data-flagship] main .gpl-directory-labels { display: none; }
+body[data-route="servers"][data-flagship] main[data-glass-primary] .server-roster .server-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 52px);
+  overflow: visible;
+  border: 0;
+  padding: 5px;
+}
+body[data-route="servers"][data-flagship] main[data-glass-primary] .server-grid > .server-card[data-theme] {
+  --site-sign-padding: clamp(18px, 2.8vw, 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  gap: 8px 14px;
+  align-items: start;
+  padding: var(--site-sign-padding);
+  padding-block-end: calc(var(--site-sign-padding) + var(--site-sign-plinth));
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--landmark-paper);
+  cursor: pointer;
+}
+body[data-route="servers"][data-flagship] main .server-grid :is(h3, .server-card > p:last-child) {
+  grid-column: 1 / -1;
+}
+body[data-route="servers"][data-flagship] main .server-grid h3 {
+  font-size: clamp(1.3rem, 3vw, 2.4rem);
+}
+body[data-route="servers"][data-flagship] main .server-grid h3 a { position: static; }
+body[data-route="servers"][data-flagship] main .server-grid h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--site-sign-plinth);
+  z-index: 1;
+}
+body[data-route="servers"][data-flagship] main .server-grid h3 a:hover {
+  color: var(--landmark-light);
+}
+body[data-route="servers"][data-flagship] main .server-grid .gpl-access-label span {
+  border-color: #8cdec34d;
+  border-radius: 0;
+  background: #132827;
+  color: var(--landmark-light);
+}
+
+/* The destination at the end of a page uses a wider platform. */
+body[data-flagship][data-route] main :is(.contact-band, .final) {
+  --site-sign-padding: clamp(23px, 5vw, 72px);
+  --site-sign-plinth: 54px;
+}
+body[data-flagship][data-route] main .final .final-bg { display: none; }
+body[data-flagship][data-route] main :is(.contact-band, .final) :is(.button, .btn--primary) {
+  background: var(--landmark-light);
+  border-color: var(--landmark-light);
+  color: var(--landmark-shadow);
+}
+body[data-flagship][data-route] main :is(.contact-band, .final) :is(.button, .btn--primary):hover {
+  background: var(--landmark-trim);
+  border-color: var(--landmark-trim);
+}
+
+/* Smaller directions use the same wood edge, while reading and form surfaces stay clear. */
+body[data-flagship][data-route]:not([data-route="home"], [data-route="work"], [data-route="games"]) main
+  :is(.gp-lead, .banner > .wrap, .page-hero > .wrap, .ld-join-end, .server-arcade, .ql-actions) > .text-link,
+body[data-flagship][data-route]:not([data-route="home"], [data-route="work"], [data-route="games"]) main
+  :is(.gp-lead, .banner > .wrap, .page-hero > .wrap) :is(.inner-hero-bottom, .btn-row) > :is(.text-link, .btn) {
+  flex-shrink: 0;
+  max-inline-size: 100%;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 0;
+  border-block: 1px solid var(--landmark-edge);
+  border-radius: 0;
+  background: linear-gradient(145deg, #304942, var(--landmark-shadow));
+  color: var(--landmark-paper);
+  box-shadow: inset 3px 0 var(--landmark-wood);
+}
+body[data-flagship][data-route]:not([data-route="home"], [data-route="work"], [data-route="games"]) main
+  :is(.gp-lead, .banner > .wrap, .page-hero > .wrap, .ld-join-end, .server-arcade, .ql-actions) .text-link:is(:hover,:focus-visible),
+body[data-flagship][data-route]:not([data-route="home"], [data-route="work"], [data-route="games"]) main
+  :is(.gp-lead, .banner > .wrap, .page-hero > .wrap) .btn-row > .btn:is(:hover,:focus-visible) {
+  color: var(--landmark-light);
+}
+
+@media (max-width: 650px) {
+  body[data-route="servers"][data-flagship] main[data-glass-primary] .server-roster .server-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 5px;
+  }
+  body[data-flagship][data-route] main :is(.gpl-contents, .gp-rail) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
