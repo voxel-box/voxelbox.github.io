@@ -11,7 +11,8 @@
   const toggle = document.querySelector('.nav-toggle');
   document.addEventListener('keydown', event => {
     if(event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
-      toggle.click(); toggle.focus();
+      toggle.click();
+      toggle.focus();
     }
   });
 })();
