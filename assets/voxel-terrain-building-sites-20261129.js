@@ -1,4 +1,4 @@
-import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js?v=smooth1";
+import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js?v=settlement1";
 import {mountWorldTracks} from "./voxel-terrain-tracks-20261129.js";
 
 const destinations = [
@@ -297,12 +297,12 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     return visible;
   }
 
-  function paintLayer(ctx, buildings, draw, time) {
+  function paintLayer(ctx, buildings, draw, time, onTerrain) {
     for (const building of buildings) {
       ctx.save();
       clipToTrack(ctx, building.clip);
       ctx.globalAlpha = building.opacity;
-      draw(ctx, building, time);
+      draw(ctx, building, time, onTerrain);
       ctx.restore();
     }
   }
@@ -312,8 +312,8 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     if (withHillsides) paintLayer(ctx, buildings, drawBuildingGround);
   }
 
-  function paintBuildings(ctx, buildings, time) {
-    paintLayer(ctx, buildings, drawBuilding, time);
+  function paintBuildings(ctx, buildings, time, onTerrain) {
+    paintLayer(ctx, buildings, drawBuilding, time, onTerrain);
   }
 
   return {project, paintGround, paintBuildings, refreshLayout, trackTravel};

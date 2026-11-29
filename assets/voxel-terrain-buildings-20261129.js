@@ -141,7 +141,7 @@ function block(ctx, [u0, v0, u1, v1, z], bottom, colors, seed) {
   face(ctx, plane(u0, v0, u1, v1, z), top, "#7ca494", seed + 41, .73);
 }
 
-function grounds(ctx, spec, seed) {
+function grounds(ctx, spec, seed, onTerrain) {
   const [u0, v0, u1, v1] = spec.main;
   const [door0, door1] = spec.entry;
   const baseU0 = Math.min(-87, u0 - 9);
@@ -149,10 +149,16 @@ function grounds(ctx, spec, seed) {
   const baseU1 = Math.max(89, u1 + 21);
   const baseV1 = Math.max(64, v1 + 5);
   const floor = plane(baseU0, baseV0, baseU1, baseV1, 0);
-  polygon(ctx, floor.map(([x, y]) => [x + 9, y + 12]), "#15232764");
-  wall(ctx, "left", baseV1, baseU0, baseU1, -10, 0, "#577d69", "#86a38e", seed);
-  wall(ctx, "right", baseU1, baseV0, baseV1, -10, 0, "#365a50", "#709583", seed + 5);
-  face(ctx, floor, "#a4b59d", "#5b796a", seed + 7);
+  if (onTerrain) {
+    const shadow = plane(u0 - 4, v0 - 4, u1 + 13, v1 + 10, 0);
+    polygon(ctx, shadow.map(([x, y]) => [x + 5, y + 6]), "#25463843");
+    face(ctx, floor, "#a5b59b38", "#68837286", seed + 7, .34);
+  } else {
+    polygon(ctx, floor.map(([x, y]) => [x + 9, y + 12]), "#15232764");
+    wall(ctx, "left", baseV1, baseU0, baseU1, -10, 0, "#577d69", "#86a38e", seed);
+    wall(ctx, "right", baseU1, baseV0, baseV1, -10, 0, "#365a50", "#709583", seed + 5);
+    face(ctx, floor, "#a4b59d", "#5b796a", seed + 7);
+  }
   for (let u = u1; u < baseU1 + 6; u += 6) {
     const pavers = plane(u, door0 - 4, Math.min(u + 5, baseU1 + 5), door1 + 4, 1);
     polygon(ctx, pavers, u % 12 < 6 ? "#d0c8a4" : "#b1b597");
@@ -292,8 +298,8 @@ function frontage(ctx, spec, seed) {
 
 const sprites = new Map();
 
-function spriteFor(kind, seed) {
-  const key = `${kind}:${seed}`;
+function spriteFor(kind, seed, onTerrain) {
+  const key = `${kind}:${seed}:${onTerrain}`;
   if (sprites.has(key)) return sprites.get(key);
   const {x, y, width, height} = spriteBounds;
   const sprite = document.createElement("canvas");
@@ -304,7 +310,7 @@ function spriteFor(kind, seed) {
   ctx.font = "600 10px ui-monospace, monospace";
   ctx.textBaseline = "top";
   const spec = buildings[kind];
-  grounds(ctx, spec, seed);
+  grounds(ctx, spec, seed, onTerrain);
   behind(ctx, spec, seed);
   block(ctx, spec.main, 0, spec.colors, seed);
   roof(ctx, spec, seed);
@@ -314,10 +320,10 @@ function spriteFor(kind, seed) {
   return sprite;
 }
 
-export function drawBuilding(ctx, {x, y, scale = 1, kind = "work", seed = 0, active = false}, time = 0) {
+export function drawBuilding(ctx, {x, y, scale = 1, kind = "work", seed = 0, active = false}, time = 0, onTerrain = false) {
   const name = Object.hasOwn(buildings, kind) ? kind : aliases[kind] || "work";
   const salt = typeof seed === "string" ? [...seed].reduce((value, char) => Math.imul(value, 31) + char.codePointAt(0), 17) : seed;
-  const sprite = spriteFor(name, salt);
+  const sprite = spriteFor(name, salt, onTerrain);
   const {main, entry} = buildings[name];
   const [u0, v0, u1, v1, z] = main;
   const [from, to] = entry;

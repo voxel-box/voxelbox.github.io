@@ -1,5 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=lowland1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=settlement1";
 import {mountWorldStory} from "./voxel-terrain-story-20261129.js?v=baked1";
 
 const ink = "#152327";
@@ -388,106 +388,61 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
-function drawLowland(ctx, plots, offset, width, height, lift) {
-  const layer = terrain[2];
-  const bank = [];
-  const visible = plots.filter(({x, y, scale, clip, opacity}) => {
-    const margin = 110 * scale;
-    return opacity > .25 && y >= height * .12 && y < height && x >= -margin && x <= width + margin &&
-      (!clip || (x >= clip[0] - margin && x <= clip[0] + clip[1] + margin && y >= clip[2] && y <= clip[2] + clip[3]));
-  }).sort((left, right) => left.x - right.x);
-
-  for (const {x, y, scale} of visible) {
-    const bankSite = {x, y: y + 18 * scale, edge: 68 * scale};
-    const previous = bank.at(-1);
-    const distance = previous ? x - previous.x : Infinity;
-    // At narrow widths a second row can be directly in front of the first row.
-    // Both sit on the land below the higher bank instead of cutting a cliff between them.
-    if (previous && (distance < step * 2 || (distance < width * .27 && Math.abs(bankSite.y - previous.y) > distance * .55))) {
-      previous.y = Math.min(previous.y, bankSite.y);
-      previous.edge = Math.max(previous.edge, bankSite.edge);
-    } else bank.push(bankSite);
-  }
-  if (!bank.length) return;
-
-  const edge = width * .2;
-  const arrival = clamp((width - bank[0].x) / edge, 0, 1);
-  const departure = clamp(bank.at(-1).x / edge, 0, 1);
-  ctx.save();
-  ctx.globalAlpha *= Math.min(arrival, departure);
-  let index = 0;
-  for (let worldX = floorTo(offset, step); worldX < offset + width; worldX += step) {
-    const x = worldX - offset;
-    const ground = relief(worldX, layer, 2, height, lift);
-    while (bank[index + 1] && x >= bank[index + 1].x) index++;
-    const left = bank[index];
-    const right = bank[index + 1];
-    let surface = left.y;
-    if (right) {
-      const run = right.x - left.x;
-      const start = left.x + Math.min(left.edge, run * .24);
-      const end = right.x - Math.min(right.edge, run * .24);
-      const mix = clamp((x - start) / (end - start), 0, 1);
-      surface += (right.y - left.y) * mix * mix * (3 - 2 * mix);
-    }
-    const y = floorTo(surface + Math.sin(worldX / 92) * 5, step);
-    const depth = ground - y;
-    if (depth < step) continue;
-    // The thin, light turf edge continues past the buildings, above the deeper terrain.
-    block(ctx, x, y + step, step, depth, "#8ca695");
-    block(ctx, x, y + step, step, Math.min(2 * step, depth), "#a8b9a3");
-    const band = Math.min(7 * step, depth);
-    for (let row = y; row < y + band; row += step) {
-      const sample = hash(worldX / step, row / step, 126);
-      if (sample > .46) glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, row, sample > .86 ? "#c0cfb7" : "#6e9280");
-    }
-  }
-  ctx.restore();
-}
-
-function drawMeadows(ctx, plots, offset, width, shoulder) {
+function settlementRows(plots, width) {
   const rows = [];
   for (const plot of plots) {
-    if (!plot.step) continue;
     let row = rows.find(([first]) => first.step === plot.step && Math.abs(first.top - plot.top) < 16);
     if (!row) rows.push(row = []);
     row.push(plot);
   }
-  rows.sort(([a], [b]) => a.y - b.y);
-
-  for (const row of rows) {
-    row.sort((a, b) => a.x - b.x);
+  return rows.map(plots => {
+    const row = plots.sort((a, b) => a.x - b.x);
     const first = row[0];
     const last = row.at(-1);
-    const start = Math.max(0, first.x - shoulder);
-    const end = Math.min(width, last.x + shoulder);
-    let index = 0;
-    for (let worldX = floorTo(offset + start, step); worldX < offset + end; worldX += step) {
-      const x = worldX - offset;
-      while (index + 1 < row.length && x >= row[index + 1].x) index++;
-      const from = row[index];
-      const to = row[index + 1] ?? from;
+    return {
+      row, first, last, index: 0,
+      visibility: clamp((first.clip?.[1] ?? width) / (width * .24), 0, 1),
+    };
+  });
+}
+
+function drawSettlementGround(ctx, plots, offset, width, height, lift, shoulder) {
+  if (!plots.length) return;
+  const rows = settlementRows(plots, width);
+  for (let worldX = floorTo(offset, step); worldX < offset + width; worldX += step) {
+    const x = worldX - offset;
+    const native = relief(worldX, terrain[2], 2, height, lift) + step;
+    const roll = Math.sin(worldX / 157) * 11 + Math.sin(worldX / 58) * 4;
+    let crest = native;
+    for (const field of rows) {
+      const {row, first, last, visibility} = field;
+      const left = first.x - first.scale * 128;
+      const right = last.x + last.scale * 128;
+      const outside = Math.max(left - x, x - right, 0);
+      if (outside >= shoulder || visibility === 0) continue;
+      while (field.index + 1 < row.length && x >= row[field.index + 1].x) field.index++;
+      const from = row[field.index];
+      const to = row[field.index + 1] ?? from;
       const fraction = to === from ? 0 : clamp((x - from.x) / (to.x - from.x), 0, 1);
-      const scale = from.scale + (to.scale - from.scale) * fraction;
-      const foot = from.y + (to.y - from.y) * fraction;
-      const edge = clamp(Math.min(x - first.x + shoulder, last.x + shoulder - x) / shoulder, 0, 1);
-      const weight = edge * edge * (3 - 2 * edge);
-      const texture = (hash(Math.floor(worldX / 27), 0, 141) - .5) * step;
-      const roll = Math.sin(worldX / 104) * 9 + Math.sin(worldX / 235) * 12 + texture;
-      const crest = floorTo(foot + 9 * scale + roll + (1 - weight) * 20, step);
-      const depth = Math.round(clamp(72 * scale, 45, 92) / step) * step;
-      for (let distance = 0; distance <= depth; distance += step) {
-        const y = crest + distance;
-        const sample = hash(worldX / step, y / step, 126);
-        const fade = 1 - distance / (depth + step);
-        if (sample < (1.1 - fade * weight) * .44) continue;
-        ctx.globalAlpha = .74 * weight * fade ** 1.55;
-        block(ctx, x, y, step, step, distance <= step ? "#a4b69e" : "#779884");
-        if (sample > .61) glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, y, "#345e50");
+      const grade = from.y + (to.y - from.y) * fraction - 10 * from.scale - step;
+      const weight = (1 - outside / shoulder) * visibility;
+      const blend = weight * weight * (3 - 2 * weight);
+      crest = Math.min(crest, native + (Math.max(height * .28, grade + roll) - native) * blend);
+    }
+    if (native - crest < step) continue;
+    const y = floorTo(crest, step);
+    const tint = colorBetween("#a5b5a4", "#b8c3ae", .48 + Math.sin(worldX / 224) * .18);
+    // The soil continues below the native ridge, which covers its lower edge.
+    block(ctx, x, y + step, step, native - y + step, tint);
+    for (let row = y; row < native; row += step) {
+      const sample = hash(worldX / step, row / step, 126);
+      const density = row < y + 3 * step ? .48 : .73;
+      if (sample > density) {
+        glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, row,
+          sample > .90 ? "#617f6e" : "#8fa493");
       }
     }
   }
-  ctx.globalAlpha = 1;
 }
 
 function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, path, home, routeAnchor, sites, story) {
@@ -507,7 +462,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
   const rise = panoramic ? height * clamp((viewportHeight - 920) * .00023, 0, .12) : 0;
   const elevations = [.32, .61, .96, 1.04].map(depth => depth * rise);
   const connectedRoute = home || path === "work" || path === "games";
-  const meadowReach = clamp(width * .28, 170, 440);
+  const settlementReach = Math.min(610, Math.max(width * .31, height * .46));
   let mist;
   if (viewportWidth <= 760) {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -556,7 +511,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     const buildings = sites?.project({
       cameraOffset: groundOffset, stride: chapterStride, view, width, height, speed: terrain[2].speed,
       relief: x => relief(x, terrain[2], 2, height, elevations[2]), moving, scroll, story, storyFrame,
-      groundReach: connectedFrame ? meadowReach : 0,
+      groundReach: connectedFrame ? settlementReach : 0,
     }) || [];
 
     terrain.forEach((layer, index) => {
@@ -564,13 +519,14 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
       const first = Math.floor(offset / tileWidth);
       const end = Math.ceil((offset + width) / tileWidth);
       const lift = elevations[index] + (connectedFrame && index === 2 ? height * .048 : 0);
+      if (index === 2 && connectedRoute) {
+        drawSettlementGround(ctx, buildings, offset, width, height, lift, settlementReach);
+      }
       for (let tile = first; tile < end; tile++) {
         const {ground, top} = tileFor(cut, index, tile, height, lift, tileLimit);
         ctx.drawImage(ground, tile * tileWidth - offset, top);
       }
       if (index !== 2) return;
-      if (home) drawLowland(ctx, buildings, groundOffset, width, height, lift);
-      else if (connectedFrame) drawMeadows(ctx, buildings, groundOffset, width, meadowReach);
       if (storyPan) return;
       for (let current = 0; current <= lastChapter; current++) {
         const x = current * chapterStride + landmarkOrigin - world - view;
@@ -590,7 +546,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         if (opacity > 0) site(ctx, current, x, ground, size, time, opacity);
       }
     });
-    if (home || !connectedFrame) sites?.paintGround(ctx, buildings, groundOffset, !home);
+    if (home || !connectedRoute) sites?.paintGround(ctx, buildings, groundOffset, !home);
     const atmosphere = mist || (storyPan && valleyMist);
     if (atmosphere) {
       travelers(ctx, time, world, view, width, height);
@@ -610,7 +566,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         site(ctx, 0, x, y, size, time, 1);
       }
     }
-    sites?.paintBuildings(ctx, buildings, time);
+    sites?.paintBuildings(ctx, buildings, time, connectedRoute);
     if (!atmosphere) travelers(ctx, time, world, view, width, height);
   };
 }

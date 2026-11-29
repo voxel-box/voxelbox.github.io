@@ -139,6 +139,22 @@ body[data-world-buildings] main.landscape-home [data-world-story] [data-world-st
   }
 }
 
+@media (min-width: 1120px) and (min-height: 940px) {
+  /* The two project groups meet the same ridge, with the title in the sky above. */
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] > .gh-feature {
+    grid-template-rows: minmax(calc(56svh - 19rem), max-content) auto;
+    align-items: start;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story-step] .gh-feature .gh-project-prism {
+    margin-block-start: clamp(50px, calc(57svh - 32rem), 320px);
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story-step] .gh-feature .world-track-controls {
+    align-self: end;
+  }
+}
+
 @media (max-width: 760px) {
   body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] > .gh-feature {
     padding-block-start: .25rem;
@@ -383,7 +399,9 @@ body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark
 }
 
 body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-index {
-  padding-block-start: clamp(32px, 10.2svh, 124px);
+  --directory-inset: clamp(32px, 10.2svh, 124px);
+  --directory-plot-height: clamp(162px, 23svh, 246px);
+  padding-block-start: var(--directory-inset);
 }
 
 body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-index .landmark-index-heading {
@@ -397,7 +415,7 @@ body[data-world-buildings] main.landmark-route [data-world-story-step] .work-fil
 }
 
 body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-grid > [data-world-building] {
-  --building-slot: clamp(162px, 23svh, 246px);
+  --building-slot: var(--directory-plot-height);
 }
 
 body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-grid .world-building-site {
@@ -426,6 +444,27 @@ body[data-world-buildings] main.landmark-route [data-world-story-step] > .landma
 @media (min-width: 1840px) {
   body[data-world-buildings][data-flagship][data-route] main.landmark-route [data-world-story-step] .landmark-games[data-world-track] {
     --world-track-card: calc((100% - 4 * var(--world-track-gap)) / 5);
+  }
+}
+
+@media (min-width: 1120px) and (min-height: 940px) {
+  body[data-world-buildings] main.landmark-route [data-world-story-step] > .landmark-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(calc(58svh - var(--directory-inset) - var(--directory-plot-height)), max-content) auto;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-index :is(.landmark-index-heading, .world-track-controls) {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-index .world-track-controls {
+    align-self: end;
+  }
+
+  body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-index .landmark-grid {
+    grid-area: 2 / 1;
   }
 }
 
@@ -466,6 +505,12 @@ body[data-world-buildings] main.landmark-route [data-world-story-step] > .landma
 
   body[data-world-buildings] main.landmark-route [data-world-story-step] .landmark-grid > [data-world-building] {
     --building-slot: clamp(136px, 39vw, 184px);
+  }
+}
+
+@media (max-width: 760px) and (min-height: 820px) {
+  body[data-world-buildings] main.landmark-play [data-world-story-step] > .landmark-index {
+    padding-block-start: clamp(150px, 20.5svh, 175px);
   }
 }
 
