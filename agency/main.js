@@ -199,7 +199,7 @@
       e.preventDefault();
       if (!validate(form)) { return; }
 
-      var data = {
+      var data = new FormData(form);
         name: form.name.value.trim(),
         email: form.email.value.trim(),
         business: form.business.value.trim(),
