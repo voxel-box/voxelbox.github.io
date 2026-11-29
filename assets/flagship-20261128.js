@@ -128,7 +128,7 @@ function mountScene(hero, [shape, effect, color, description]) {
   const afterIntro = hero.querySelector(":scope > h2, :scope > .grid, :scope > [data-cs-mount]");
   if (afterIntro) afterIntro.before(canvas);
   else hero.append(canvas);
-
+  canvas.focus();
   const grid = patterns[shape];
   const columns = grid[0].length;
   const rows = grid.length;
