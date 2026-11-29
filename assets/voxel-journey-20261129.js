@@ -1,0 +1,436 @@
+import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
+
+const ink = "#152327";
+const mint = "#8cdec3";
+const amber = "#f5aa72";
+const step = 9;
+const tileWidth = step * 42;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const chapterNames = ["intro", "work", "systems", "worlds", "community", "lab", "contact"];
+const skies = ["#ebe9dd", "#e6e7da", "#d7e5da", "#e4e6cf", "#e8e3d2", "#d9e5e4", "#efdfca"];
+const terrain = [
+  {height: .59, speed: .26, amplitude: .073, base: "#c8cdc0", marks: "..·-~:=", color: "#77887e", band: 67},
+  {height: .66, speed: .46, amplitude: .062, base: "#a5b5a4", marks: ".:/+×=", color: "#4d6b60", band: 112},
+  {height: .745, speed: .72, amplitude: .094, base: "#5c7e72", marks: "/+×#·|", color: "#2b5047", band: 108},
+  {height: .875, speed: 1, amplitude: .053, base: ink, marks: "#/×:–=", color: "#4f7269", band: 120}
+];
+
+const clamp = (value, lower, upper) => Math.min(upper, Math.max(lower, value));
+const floorTo = (number, size) => Math.floor(number / size) * size;
+
+function hash(x, y, salt = 0) {
+  const mixed = Math.imul(x + salt, 374761393) + Math.imul(y - salt, 668265263);
+  return (Math.imul(mixed ^ (mixed >>> 13), 1274126177) >>> 0) / 4294967296;
+}
+
+function colorBetween(from, to, amount) {
+  const first = parseInt(from.slice(1), 16);
+  const second = parseInt(to.slice(1), 16);
+  const mix = shift => Math.round(((first >> shift) & 255) * (1 - amount) + ((second >> shift) & 255) * amount);
+  return `rgb(${mix(16)}, ${mix(8)}, ${mix(0)})`;
+}
+
+function block(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function shape(ctx, coordinates, color) {
+  ctx.beginPath();
+  ctx.moveTo(...coordinates[0]);
+  for (const point of coordinates.slice(1)) ctx.lineTo(...point);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function glyph(ctx, mark, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillText(mark, x, y);
+}
+
+function pine(ctx, x, y, size, color, lights) {
+  const unit = 4;
+  const rows = Math.round(size / unit);
+  for (let row = 0; row < rows; row++) {
+    const width = Math.max(0, Math.floor(row / 3) - (row % 5 === 0 ? 1 : 0));
+    for (let col = -width; col <= width; col++) {
+      const detail = hash(row, col, Math.floor(size));
+      if (detail < .16) continue;
+      block(ctx, x + col * unit, y - size + row * unit, unit, unit, col > 0 && detail > .77 ? lights : color);
+    }
+  }
+  block(ctx, x, y, unit, unit * 3, color);
+}
+
+function relief(worldX, layer, index, height, width, compact) {
+  const broad = Math.sin(worldX / (265 + index * 91) - .6 + index * 1.4);
+  const smaller = Math.sin(worldX / (99 - index * 11) + index * 1.74) * .49;
+  const texture = (hash(Math.floor(worldX / (step * 3)), 0, 38 + index) - .5) * step * 2.2;
+  const bump = height * layer.amplitude * (broad + smaller);
+  let y = height * layer.height + bump + texture;
+  if (index < 2 && worldX < width * .56) {
+    const fade = clamp((width * .56 - worldX) / (width * .35), 0, 1);
+    y = Math.max(y, height * ((compact ? .53 : .565) + fade * .026));
+  }
+  return floorTo(y, step);
+}
+
+function tileFor(cache, index, tile, height, width, compact) {
+  const key = `${index}:${tile}`;
+  if (cache.has(key)) {
+    const value = cache.get(key);
+    cache.delete(key);
+    cache.set(key, value);
+    return value;
+  }
+  const layer = terrain[index];
+  const ground = document.createElement("canvas");
+  const top = floorTo(height * (.37 + index * .085), step);
+  ground.width = tileWidth;
+  ground.height = Math.ceil(height - top);
+  const ctx = ground.getContext("2d");
+  ctx.font = "600 12px ui-monospace, monospace";
+  ctx.textBaseline = "top";
+  ctx.translate(0, -top);
+  const start = tile * tileWidth;
+  for (let col = 0; col < tileWidth; col += step) {
+    const worldX = start + col;
+    const y = relief(worldX, layer, index, height, width, compact);
+    const region = (worldX / (Math.max(width, 440) * 1.35)) + index * .38;
+    const shade = Math.max(0, Math.sin(region * 1.33 + index)) * (index < 2 ? .22 : .2);
+    const tint = colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
+    const treeBand = index === 0 ? 20 : step;
+    block(ctx, col, y + treeBand, step, height - y + step, tint);
+    for (let row = y - step; row < Math.min(height + step, y + layer.band); row += step) {
+      const value = hash(worldX / step, row / step, 33 + index * 24);
+      const threshold = row < y + step && index === 0 ? .64 : .31;
+      if (value < threshold) continue;
+      const mark = layer.marks[Math.floor(value * 31) % layer.marks.length];
+      glyph(ctx, mark, col, row, value > .85 && index > 1 ? "#95ab94" : layer.color);
+    }
+  }
+  if (index > 1) {
+    const spacing = index === 2 ? 62 : 73;
+    for (let slot = Math.floor((start - 48) / spacing); slot <= Math.ceil((start + tileWidth + 48) / spacing); slot++) {
+      const seed = hash(slot, index, 85);
+      if (seed < (index === 2 ? .32 : .44)) continue;
+      const worldX = Math.round((slot + (seed - .5) * .68) * spacing);
+      const y = relief(worldX, layer, index, height, width, compact) + (index === 2 ? 25 : 27);
+      const size = (19 + Math.round(hash(slot, 19, 85) * 38)) * (index === 2 ? .85 : 1.16);
+      pine(ctx, worldX - start, y, Math.round(size), index === 2 ? "#335a50" : ink, "#52786a");
+    }
+  }
+  const value = {ground, top};
+  cache.set(key, value);
+  if (cache.size > 30) cache.delete(cache.keys().next().value);
+  return value;
+}
+
+function cloudsInView(ctx, time, camera, width, height, compact) {
+  const spacing = 224;
+  const shift = time * 13.8 + camera * .17;
+  const first = Math.floor((shift - 150) / spacing);
+  const last = Math.ceil((shift + width + 150) / spacing);
+  const marks = ".·-~:='";
+  const opening = 1 - clamp(camera / (width * .7), 0, 1);
+  for (let index = first; index < last; index++) {
+    const seed = hash(index, 7, 48);
+    const x = Math.round(index * spacing + seed * 180 - shift);
+    const y = Math.round(height * (.105 + hash(index, 31, 52) * .31));
+    const half = Math.round(42 + seed * 105);
+    const rise = 20 + Math.round(hash(index, 50, 52) * 26);
+    const right = clamp(x / width, 0, 1);
+    const clearance = compact ? .57 : .6 * (1 - clamp((right - .36) / .26, 0, 1));
+    ctx.globalAlpha = (.39 + .24 * right) * (1 - opening * clearance);
+    for (let col = -half; col <= half; col += step) {
+      for (let row = -rise; row <= 18; row += step) {
+        const texture = hash(col, row, 28 + index);
+        const span = (col / half) ** 2 + (row / (row < 0 ? rise : 22)) ** 2;
+        if (span + texture * .85 > 1.05 || texture < .14) continue;
+        glyph(ctx, marks[Math.floor(texture * 100) % marks.length], x + col, y + row, row > -2 ? "#667b70" : "#849486");
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function crescent(ctx, x, y) {
+  const size = 5;
+  for (let row = -6; row <= 6; row++) {
+    for (let col = -6; col <= 6; col++) {
+      if (row * row + col * col > 39 || (row + 2) ** 2 + (col - 3) ** 2 < 33) continue;
+      block(ctx, x + col * size, y + row * size, size, size, row > 1 ? "#ce8a5e" : "#a86242");
+    }
+  }
+}
+
+function sculpt(ctx, x, y, size, rise, accent, pattern = 0) {
+  const depth = Math.round(size * .36);
+  const top = y - rise;
+  shape(ctx, [[x - size, top], [x, top - depth], [x + size, top], [x, top + depth]], "#619686");
+  shape(ctx, [[x - size, top], [x, top + depth], [x, y + depth], [x - size, y]], "#345c50");
+  shape(ctx, [[x, top + depth], [x + size, top], [x + size, y], [x, y + depth]], ink);
+  for (let col = 0; col < size - 7; col += 7) {
+    const yy = top + depth - col * depth / size;
+    if ((col / 7 + pattern) % 4 === 0) continue;
+    block(ctx, x + col + 2, yy + Math.min(8, rise * .28), 4, Math.min(10, rise * .39), accent);
+  }
+}
+
+function platform(ctx, x, y, size) {
+  const wide = size * 2.4;
+  const front = size * .46;
+  shape(ctx, [[x - wide, y], [x, y - front], [x + wide, y], [x, y + front]], "#a5b5a2");
+  shape(ctx, [[x - wide, y], [x, y + front], [x, y + front + 10], [x - wide, y + 10]], "#587b6e");
+  shape(ctx, [[x, y + front], [x + wide, y], [x + wide, y + 10], [x, y + front + 10]], "#34554c");
+  for (let i = -6; i <= 6; i++) glyph(ctx, i % 2 ? "·" : "=", x + i * size / 4, y + Math.abs(i) * 2 - 7, "#537365");
+}
+
+function site(ctx, index, screenX, ground, size, time) {
+  ctx.save();
+  ctx.translate(Math.round(screenX), Math.round(ground));
+  ctx.scale(size, size);
+  ctx.font = "600 12px ui-monospace, monospace";
+  if (index === 0) {
+    ctx.translate(-535, -459);
+    workshop(ctx);
+    drawWorkshopActivity(ctx, time);
+    ctx.restore();
+    return;
+  }
+
+  platform(ctx, 0, -20, 65);
+  if (index === 1) {
+    sculpt(ctx, -58, -25, 38, 53, amber, 1);
+    sculpt(ctx, 19, -37, 64, 92, mint, 3);
+    sculpt(ctx, 42, -132, 22, 19, amber, 1);
+  } else if (index === 2) {
+    for (const [x, y, height] of [[-78, -20, 44], [-35, -31, 103], [10, -41, 139], [52, -22, 65], [91, -43, 34]]) {
+      sculpt(ctx, x, y, 23, height, mint, height % 4);
+      block(ctx, x, y - height - 24, 3, 17, ink);
+      block(ctx, x - 1, y - height - 27, 5, 5, amber);
+    }
+  } else if (index === 3) {
+    pine(ctx, -83, -24, 57, ink, "#7c9f84");
+    pine(ctx, 83, -30, 73, ink, "#7c9f84");
+    pine(ctx, 119, -22, 48, ink, "#7c9f84");
+    sculpt(ctx, -13, -34, 43, 37, amber, 3);
+    sculpt(ctx, 40, -16, 28, 29, amber, 1);
+  } else if (index === 4) {
+    for (const [x, y, w] of [[-78, -33, 24], [-37, -57, 35], [27, -34, 43], [80, -31, 24]]) {
+      sculpt(ctx, x, y, w, w + 4, amber, w % 4);
+    }
+    for (let i = -3; i <= 3; i++) block(ctx, i * 24, -2 - Math.abs(i) * 3, 4, 5, amber);
+  } else if (index === 5) {
+    for (const [x, y] of [[-75, -34], [-34, -54], [49, -54], [89, -31]]) sculpt(ctx, x, y, 19, 30, mint, 2);
+    sculpt(ctx, 5, -41, 31, 89, mint, 3);
+    for (let i = 0; i < 26; i++) {
+      const angle = i * Math.PI / 13 + time * .15;
+      const xx = 5 + Math.cos(angle) * 64;
+      const yy = -148 + Math.sin(angle) * 18;
+      glyph(ctx, i % 4 ? "·" : "+", Math.round(xx), Math.round(yy), i % 4 ? "#477865" : "#ad704e");
+    }
+  } else {
+    pine(ctx, -83, -24, 56, ink, "#658d7b");
+    sculpt(ctx, -41, -21, 34, 49, amber, 0);
+    sculpt(ctx, 35, -31, 51, 61, amber, 3);
+    block(ctx, 31, -149, 4, 42, ink);
+    shape(ctx, [[35, -149], [63, -146], [35, -132]], amber);
+  }
+  ctx.restore();
+}
+
+function travelers(ctx, time, camera, width, height) {
+  const interval = 211;
+  for (let lane = 0; lane < 2; lane++) {
+    const travel = time * (lane ? -20 : 25) + camera * (.73 + lane * .13);
+    const start = Math.floor((travel - 52) / interval);
+    const end = Math.ceil((travel + width + 52) / interval);
+    for (let index = start; index < end; index++) {
+      const seed = hash(index, lane, 102);
+      if (seed < .24) continue;
+      const position = index * interval + seed * 120;
+      const x = Math.round(position - travel);
+      const arc = Math.sin(position / 273 + lane * .9 + time * (lane ? .27 : -.30)) * height * .028;
+      const y = Math.round(height * (lane ? .905 : .82) + arc + Math.sin(time * 2.4 + seed * 18) * 3);
+      if (seed < .55) {
+        block(ctx, x - 7, y, 12, 4, "#628777");
+        block(ctx, x - 2, y - 8, 5, 8, amber);
+        block(ctx, x - 1, y - 12, 4, 4, ink);
+        block(ctx, x - 3 + Math.round(time * 7) % 3, y, 3, 4, "#c38a64");
+      } else {
+        sculpt(ctx, x, y - 7, 9, 9, seed < .78 ? mint : amber);
+      }
+      for (let i = 1; i <= 3; i++) {
+        ctx.globalAlpha = .57 / i;
+        glyph(ctx, "·", x + (lane ? -1 : 1) * (9 + i * 12), y - 5 + i % 2, mint);
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+function dispatch(ctx, time, width, height) {
+  const epoch = Math.floor(time / 11);
+  const age = (time % 11) / 11;
+  const origin = (.48 + hash(epoch, 9, 87) * .41) * width;
+  const y = (.29 + hash(epoch, 2, 81) * .18) * height;
+  const color = hash(epoch, 3, 92) > .6 ? "#a46c4b" : "#698b7a";
+  ctx.globalAlpha = Math.sin(age * Math.PI) * .68;
+  for (let i = 0; i < 8; i++) {
+    const x = origin - 100 * age + i * 9;
+    glyph(ctx, i === 0 ? "+" : i === 2 ? ":" : "·", Math.round(x), Math.round(y + 22 * age - i * 2), color);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function makeScene(ctx, pixelWidth, pixelHeight, compact) {
+  const height = compact ? 880 : 760;
+  const width = height * pixelWidth / pixelHeight;
+  const scale = pixelHeight / height;
+  const stride = width * .93;
+  const cut = new Map();
+  const anchor = width * (compact ? .58 : .72);
+  const size = compact ? clamp(width / 620, .56, .77) : clamp(width / 1190, .89, 1.44);
+
+  return (progress, time) => {
+    const world = progress * stride;
+    const chapter = Math.floor(progress);
+    const transition = progress - chapter;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.textBaseline = "top";
+    block(ctx, 0, 0, width, height, colorBetween(skies[chapter], skies[Math.min(chapter + 1, skies.length - 1)], transition));
+    cloudsInView(ctx, time, world, width, height, compact);
+    crescent(ctx, Math.round(width * .84 - world * .07), Math.round(height * (compact ? .455 : .25)));
+    dispatch(ctx, time, width, height);
+
+    terrain.forEach((layer, index) => {
+      const offset = Math.round(world * layer.speed);
+      const first = Math.floor(offset / tileWidth);
+      const end = Math.ceil((offset + width) / tileWidth);
+      for (let tile = first; tile < end; tile++) {
+        const {ground, top} = tileFor(cut, index, tile, height, width, compact);
+        ctx.drawImage(ground, tile * tileWidth - offset, top);
+      }
+      if (index !== 2) return;
+      for (let current = Math.max(0, chapter - 1); current <= Math.min(chapter + 2, chapterNames.length - 1); current++) {
+        const x = current * stride + anchor - world;
+        if (x < -220 || x > width + 220) continue;
+        const alters = current ? Math.sin(current * 1.28) * height * .028 : 0;
+        const ground = height * (compact ? .75 : .798) + alters;
+        site(ctx, current, x, ground, size, time);
+      }
+    });
+    travelers(ctx, time, world, width, height);
+  };
+}
+
+function mountJourney(canvas) {
+  const ctx = canvas.getContext("2d", {alpha: false});
+  if (!ctx) return;
+  const chapters = chapterNames.map(name => document.querySelector(`[data-landscape-chapter="${name}"]`)).filter(Boolean);
+  let marks = [];
+  let paint;
+  let progress = 0;
+  let time = 0;
+  let visible = false;
+  let timer = 0;
+  let frame = 0;
+  let lastTime = 0;
+  let moving = false;
+
+  function pageProgress() {
+    let index = 0;
+    while (index + 1 < marks.length && scrollY >= marks[index + 1]) index++;
+    if (index + 1 >= marks.length) return index;
+    const fraction = (scrollY - marks[index]) / Math.max(1, marks[index + 1] - marks[index]);
+    return index + clamp(fraction, 0, 1);
+  }
+
+  function measure() {
+    const top = scrollY;
+    marks = chapters.map((chapter, index) => chapter.getBoundingClientRect().top + top + innerHeight * (index === 0 ? .6 : .06));
+  }
+
+  function fit() {
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!(width && height)) return;
+    measure();
+    const scale = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2000000 / (width * height)));
+    const w = Math.max(1, Math.round(width * scale));
+    const h = Math.max(1, Math.round(height * scale));
+    if (paint && canvas.width === w && canvas.height === h) return;
+    if (!paint) progress = pageProgress();
+    canvas.width = w;
+    canvas.height = h;
+    paint = makeScene(ctx, w, h, width <= 650);
+    paint(progress, time);
+    canvas.setAttribute("data-voxel-ready", "");
+  }
+
+  function request() {
+    if (!frame && moving) frame = requestAnimationFrame(render);
+  }
+
+  function render(now) {
+    frame = 0;
+    if (!moving || document.hidden || !paint) return;
+    const dt = Math.min((now - lastTime) / 1000, .13);
+    lastTime = now;
+    time += dt;
+    const target = pageProgress();
+    const distance = target - progress;
+    progress = Math.abs(distance) < .002 ? target : progress + distance * (1 - Math.exp(-dt * 12));
+    paint(progress, time);
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { timer = 0; request(); }, Math.abs(distance) > .002 ? 24 : 65);
+  }
+
+  function allowed() {
+    if (reduced.matches || document.body.hasAttribute("data-glass-paused") || document.hidden) return false;
+    try { return localStorage.getItem("voxelbox-glass-motion") !== "paused"; }
+    catch { return true; }
+  }
+
+  function sync() {
+    const next = visible && allowed();
+    if (moving === next) return;
+    moving = next;
+    if (moving) {
+      lastTime = performance.now();
+      request();
+    } else {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      timer = 0;
+    }
+  }
+
+  fit();
+  if ("ResizeObserver" in window) {
+    const changes = new ResizeObserver(fit);
+    changes.observe(canvas);
+    chapters.forEach(chapter => changes.observe(chapter));
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(canvas);
+  } else {
+    visible = true;
+    sync();
+  }
+  addEventListener("resize", fit, {passive: true});
+  addEventListener("voxelbox-motion-change", sync);
+  addEventListener("storage", sync);
+  addEventListener("pageshow", sync);
+  document.addEventListener("visibilitychange", sync);
+  reduced.addEventListener("change", sync);
+}
+
+document.querySelectorAll("canvas[data-voxel-journey]").forEach(mountJourney);

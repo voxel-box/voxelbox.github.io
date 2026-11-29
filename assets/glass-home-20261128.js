@@ -111,22 +111,24 @@ function setupPrism() {
 function trackChapters() {
   const nav = home.querySelector(".gh-jump-wrap");
   if (!nav) return;
+  const toolbar = nav.closest(".journey-tools") ?? nav;
 
-  const chapters = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
-    link,
-    section: document.getElementById(link.hash.slice(1))
-  })).filter(({section}) => section);
+  const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(link => [link.hash.slice(1), link]));
+  const chapters = [...home.querySelectorAll("[data-landscape-chapter]")].map(section => ({
+    link: links.get(section.id),
+    section
+  }));
 
   let current;
   let frame;
   function update() {
     frame = 0;
-    const guide = Math.max(nav.offsetHeight + 12, innerHeight * .24);
+    const guide = Math.max(toolbar.offsetHeight + 12, innerHeight * .24);
     const chapter = chapters.findLast(({section}) => section.getBoundingClientRect().top <= guide);
     if (chapter === current) return;
-    current?.link.removeAttribute("aria-current");
+    current?.link?.removeAttribute("aria-current");
     current?.section.removeAttribute("data-home-active");
-    chapter?.link.setAttribute("aria-current", "location");
+    chapter?.link?.setAttribute("aria-current", "location");
     chapter?.section.setAttribute("data-home-active", "");
     current = chapter;
   }
@@ -136,6 +138,7 @@ function trackChapters() {
   addEventListener("scroll", schedule, {passive: true});
   addEventListener("resize", schedule, {passive: true});
   addEventListener("pageshow", schedule);
+  document.fonts?.ready.then(schedule);
   schedule();
 }
 

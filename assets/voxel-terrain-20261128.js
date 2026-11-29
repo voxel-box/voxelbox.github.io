@@ -135,7 +135,7 @@ function pine(ctx, x, base, height, color, lit) {
   for (let y = base; y < base + 12; y += step) pixel(ctx, x, y, step, color);
 }
 
-function workshop(ctx) {
+export function workshop(ctx) {
   hatch(ctx, [[335, 401], [532, 338], [722, 400], [542, 466]], "#a9b6a3", "#4d6b62", "/:·=+", .59, 13);
   hatch(ctx, [[335, 401], [542, 466], [542, 483], [335, 419]], "#3a5b54", "#7d9988", "×/-_", .46, 25);
   hatch(ctx, [[542, 466], [722, 400], [722, 418], [542, 483]], "#263f3e", "#628578", "#×:;", .51, 37);
@@ -242,7 +242,7 @@ const fireflies = [
   {x: 865, y: 449, spread: 28, speed: .69, offset: 2.7}
 ];
 
-function drawWorkshopActivity(ctx, time) {
+export function drawWorkshopActivity(ctx, time) {
   for (let column = 0; column < 12; column++) {
     const x = 552 + column * 5;
     const y = 347 - column * 2;
