@@ -131,7 +131,7 @@ h3{font-size:1.28rem;font-weight:500}
 .btn--primary{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#05121f;
   box-shadow:0 0 0 1px var(--cta-ring),0 14px 34px -14px var(--glow)}
 .btn--primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--cta-ring-hover),0 20px 44px -14px var(--glow)}
-.btn--primary:active{transform:translateY(0)}
+.btn--primary:active{transform:translateY(-2px)}
 .btn--ghost{background:rgba(255,255,255,.02);color:var(--ink);border-color:var(--line-2)}
 .btn--ghost:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--menu-hover)}
 .btn--ghost:active{transform:translateY(0)}
