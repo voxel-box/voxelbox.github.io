@@ -14,7 +14,7 @@
   /* --- tiny helpers ------------------------------------------------------- */
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (m) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]
     });
   }
   function el(tag, attrs, html) {
