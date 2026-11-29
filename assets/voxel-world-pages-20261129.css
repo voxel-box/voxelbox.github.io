@@ -178,10 +178,10 @@ body[data-flagship^="case-"]:has(> .route-landscape) main > .page-hero .cs-hero-
 body[data-flagship^="case-"]:has(> .route-landscape) main .cs-hero-details {
   --terrain-surface: transparent;
   --terrain-line: transparent;
-  --glass-ink: var(--terrain-ink);
-  --glass-muted: var(--terrain-ink-soft);
-  --ink: var(--terrain-ink);
-  --muted: var(--terrain-ink-soft);
+  --glass-ink: var(--terrain-surface);
+  --glass-muted: var(--terrain-line);
+  --ink: var(--terrain-surface);
+  --muted: var(--terrain-line);
   color: var(--terrain-ink);
   background: transparent;
 }
