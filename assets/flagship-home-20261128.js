@@ -17,7 +17,7 @@ if (sculpture && canvas && replay) {
           const hash = hashCell(x, y, z);
           const ring = (edges > 1 && hash > .10)
             || (ay === range && ax + az > 6.5 && hash > .20)
-            || (az === range && ay + ax > 7.5 && hash > .32)
+            || (az === range && ay + ax > 7.5 && hash > .30)
             || (ax === range && ay + az > 7.5 && hash > .30);
           const inner = ax < 2 && ay < 2 && az < 2;
           const bridge = ay < 1 && (ax === range || az === range) && ax + az > 6.5 && hash > .38;
