@@ -25,7 +25,7 @@ async (page) => {
     return route.fulfill({ status: 200, json: { ok: true, preview: true } });
   });
 
-  async function checkEnquiry({ topic, budget, timeline, brief, expectedBytes }) {
+  async function checkEnquiry({ topic, budget, timeline, brief, expectedBytes, excessCharacters }) {
     const form = page.locator('#inquiry-form');
     const selectedTopic = form.getByRole('radio', { name: topic, exact: true });
     const timing = form.getByRole('combobox', { name: /Timing/ });
@@ -39,10 +39,28 @@ async (page) => {
     await timing.selectOption({ value: timeline });
 
     const requestCount = requests.length;
+    const submit = form.getByRole('button', { name: /Send your idea/ });
+    if (excessCharacters) {
+      await submit.click();
+      await form.getByRole('status').filter({
+        hasText: `Shorten your message by ${excessCharacters} character`
+      }).waitFor();
+      expectEqual(requests.length, requestCount, 'overlong message sends no request');
+      expectEqual(await message.inputValue(), brief, 'overlong message stays in the form');
+      expectEqual(await message.evaluate((element) => element === document.activeElement),
+        true, 'focus returns to the message');
+      expectEqual(await selectedTopic.isChecked(), true, 'selected topic stays in the form');
+      expectEqual(await form.getByRole('combobox', { name: /Budget range/ }).inputValue(),
+        budget, 'selected budget stays in the form');
+      expectEqual(await timing.inputValue(), timeline, 'selected timing stays in the form');
+      expectEqual(await submit.isEnabled(), true, 'submit stays enabled');
+      return;
+    }
+
     const [response] = await Promise.all([
       page.waitForResponse((item) =>
         item.url() === mockEndpoint && item.request().method() === 'POST'),
-      form.getByRole('button', { name: /Send your idea/ }).click()
+      submit.click()
     ]);
     expectEqual(response.status(), 200, `${topic} intake response`);
     await form.getByRole('status').filter({ hasText: 'Your idea is on its way' }).waitFor();
@@ -106,5 +124,16 @@ async (page) => {
     expectedBytes: 10_000
   });
 
-  return 'Passed three structured-enquiry mocks and the 10,000-byte compatibility case.';
+  const lengthCase = {
+    topic: 'Business Launch',
+    budget: '$1,000–$3,000',
+    timeline: 'As soon as practical'
+  };
+  const selectionSummary = `Project: ${lengthCase.topic}\nBudget: ${lengthCase.budget}\nTiming: ${lengthCase.timeline}\n\n`;
+  const briefAtLimit = 'x'.repeat(4_000 - Array.from(selectionSummary).length - 1) + '😀';
+  await page.goto(`${origin}/contact?type=Business%20Launch`);
+  await checkEnquiry({ ...lengthCase, brief: briefAtLimit + 'Z', excessCharacters: 1 });
+  await checkEnquiry({ ...lengthCase, brief: briefAtLimit });
+
+  return 'Passed structured fields, the request-byte cap, and the Unicode message limit.';
 }

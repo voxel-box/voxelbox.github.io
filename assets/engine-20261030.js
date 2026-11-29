@@ -37,6 +37,14 @@ if(inquiry){
   const budget=String(fields.get('budget')||'');
   const timeline=String(fields.get('timing')||'');
   const message=`Project: ${projectType}\nBudget: ${budget||'To discuss'}\nTiming: ${timeline||'To discuss'}\n\n${fields.get('message')}`;
+  // The receiver slices the complete message by Unicode code points.
+  const excessCharacters=Array.from(message).length-4_000;
+  if(excessCharacters>0){
+   status.className='form-status error';
+   status.textContent=`Shorten your message by ${excessCharacters} ${excessCharacters===1?'character':'characters'} to fit with your selected options.`;
+   inquiry.elements.namedItem('message').focus();
+   return;
+  }
   const legacyPayload={
    name:String(fields.get('name')).trim(),
    email:String(fields.get('email')).trim(),

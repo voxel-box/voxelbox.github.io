@@ -43,5 +43,8 @@ emulation. The check exercises Business Launch with **As soon as practical**,
 the direct automation link with selected fields, and an automation enquiry
 with blank optional fields. It also checks that a multibyte brief at the
 receiver's 10,000-byte limit still sends in one request with its original
-message. It blocks requests outside loopback and intercepts each lead POST
-inside the browser using a fixture address under `example.invalid`.
+message. A separate emoji fixture checks the 4,000 Unicode code point limit
+including the selected options. The form retains an overlong draft, then sends
+the full message after it is shortened to the limit. The check blocks requests
+outside loopback and intercepts each lead POST inside the browser using a
+fixture address under `example.invalid`.
