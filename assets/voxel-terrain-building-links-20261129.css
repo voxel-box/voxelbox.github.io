@@ -44,6 +44,11 @@ body[data-world-buildings] .world-building-hit {
   cursor: pointer;
 }
 
+body[data-world-buildings] .world-building-hit::before,
+body[data-world-buildings] .world-building-hit::after {
+  content: none !important;
+}
+
 body[data-world-buildings] .world-building-hit[hidden],
 body[data-world-buildings]:is(.menu-open, :has(.site-menu[open])) :is(.world-building-hits, .world-track-hits) { display: none; }
 

@@ -31,10 +31,17 @@ function smooth(value) {
   return fraction * fraction * (3 - 2 * fraction);
 }
 
-function overlap(a, b, scroll, trackOffsets) {
+function screenBox(box, scroll, storyFrame) {
+  const x = box.step ? storyFrame.x : 0;
+  const y = box.step ? storyFrame.pinTop - storyFrame.yFor(box.step) : -scroll;
+  return {left: box.left - x, right: box.right - x, top: box.top + y, bottom: box.bottom + y};
+}
+
+function overlap(a, b, scroll, trackOffsets, storyFrame) {
+  const box = screenBox(b, scroll, storyFrame);
   const offset = trackOffsets.get(b.track) ?? 0;
-  const width = Math.min(a.right, b.right - offset) - Math.max(a.left, b.left - offset);
-  const height = Math.min(a.bottom, b.bottom - scroll) - Math.max(a.top, b.top - scroll);
+  const width = Math.min(a.right, box.right - offset) - Math.max(a.left, box.left - offset);
+  const height = Math.min(a.bottom, box.bottom) - Math.max(a.top, box.top);
   return Math.min(width, height);
 }
 
@@ -57,7 +64,7 @@ function buildingKind(kind, item, link) {
 function drawTrails(ctx, buildings, offset) {
   const rows = [];
   for (const building of buildings) {
-    let row = rows.find(([first]) => Math.abs(first.top - building.top) < 12);
+    let row = rows.find(([first]) => first.step === building.step && Math.abs(first.top - building.top) < 12);
     if (!row) rows.push(row = []);
     row.push(building);
   }
@@ -96,7 +103,7 @@ function drawTrails(ctx, buildings, offset) {
 function clipToTrack(ctx, clip) {
   if (!clip) return;
   ctx.beginPath();
-  ctx.rect(clip[0], -500, clip[1], 2000);
+  ctx.rect(clip[0], clip[2], clip[1], clip[3]);
   ctx.clip();
 }
 
@@ -175,7 +182,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
   }
   document.fonts?.ready.then(refreshLayout);
 
-  function measure({stride, view, width, height, speed, relief, scroll}) {
+  function measure({stride, view, width, height, speed, relief, scroll, story, storyFrame}) {
     const viewport = canvas.getBoundingClientRect();
     const projection = viewport.width / width;
     if (!projection) return null;
@@ -183,102 +190,111 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     const navStart = nav ? navigation.previousElementSibling.getBoundingClientRect().bottom + scroll : Infinity;
     const navEnd = nav ? navigation.parentElement.getBoundingClientRect().bottom + scroll : 0;
     const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    const trackBounds = new Map(tracks.map(track => {
-      const {left, right, top, bottom} = track.getBoundingClientRect();
-      return [track, {left, right, top: top + scroll, bottom: bottom + scroll}];
-    }));
-    function contentBounds(element) {
+    function contentBounds(element, track) {
       const {left, right, top, bottom, width, height} = element.getBoundingClientRect();
       if (!width || !height) return null;
-      const track = element.closest("[data-world-track]");
-      const offset = track?.scrollLeft ?? 0;
-      return {element, track, left: left + offset, right: right + offset, top: top + scroll, bottom: bottom + scroll};
+      const step = storyFrame ? story.stepFor(element) : null;
+      const offset = (track?.scrollLeft ?? 0) + (step ? storyFrame.x : 0);
+      const vertical = step ? storyFrame.yFor(step) - storyFrame.pinTop : scroll;
+      return {element, track, step, width, height, left: left + offset, right: right + offset, top: top + vertical, bottom: bottom + vertical};
     }
-    const reading = Array.from(main.querySelectorAll(captions), contentBounds).filter(Boolean);
-    const controls = Array.from(main.querySelectorAll("a[href], button, input, select, textarea, video[controls]"), contentBounds)
+    const trackBounds = new Map(tracks.map(track => [track, contentBounds(track)]));
+    const getContent = element => contentBounds(element, element.closest("[data-world-track]"));
+    const reading = Array.from(main.querySelectorAll(captions), getContent).filter(Boolean);
+    const controls = Array.from(main.querySelectorAll("a[href], button, input, select, textarea, video[controls]"), getContent)
       .filter(bounds => bounds && !bounds.element.matches(".world-building-hit"));
     const plots = [];
     for (const site of sites) {
-      const rect = site.slot.getBoundingClientRect();
-      if (!rect.width || !rect.height) continue;
+      const rect = contentBounds(site.slot, site.track);
+      if (!rect) continue;
       const bounds = BUILDING_HIT_BOUNDS[site.kind];
       const ratio = Number.parseFloat(getComputedStyle(site.slot).getPropertyValue("--world-building-fill"));
       const size = Math.min(rect.width * (ratio || .83) / bounds.width, rect.height * .98 / bounds.height);
-      const midpoint = (rect.left + rect.right) / 2 + (site.track?.scrollLeft ?? 0);
-      const documentTop = rect.top + scroll;
-      const anchorScroll = site.opening ? 0 : Math.max(0, Math.min(end, documentTop + rect.height / 2 - viewport.height * .51));
+      const midpoint = (rect.left + rect.right) / 2;
+      const documentTop = rect.top;
+      const anchorScroll = site.opening || rect.step ? 0 : Math.max(0, Math.min(end, documentTop + rect.height / 2 - viewport.height * .51));
       const cameraAtAnchor = Math.round(progressAt(anchorScroll) * stride * speed + view);
       const worldX = (midpoint - viewport.left) / projection + cameraAtAnchor;
       const grounded = relief(worldX);
       const grade = Math.max(-10, Math.min(10, (grounded - height * .745) * projection * .17));
       const foot = documentTop - anchorScroll + (rect.height - bounds.height * size) / 2 - bounds.y * size + grade;
-      plots.push({site, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds});
+      plots.push({site, step: rect.step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds});
     }
     for (const {site, size, bounds} of plots) {
       site.hit.style.width = `${bounds.width * size}px`;
       site.hit.style.height = `${bounds.height * size}px`;
     }
-    return {projection, viewport, navStart, navHeight: nav?.height ?? 0, navEnd, reading, controls, trackBounds, plots};
+    return {projection, viewport, navStart, navHeight: nav?.height ?? 0, navEnd, reading, controls, trackBounds, plots, inStory: !!storyFrame};
   }
 
-  function trackTravel(scroll, height) {
+  function trackTravel(scroll, height, storyFrame) {
     const bounds = layout?.trackBounds.get(activeTrack);
-    if (!bounds) return 0;
-    const visibleHeight = Math.min(height, bounds.bottom - scroll) - Math.max(0, bounds.top - scroll);
+    if (!bounds || (bounds.step && !storyFrame)) return 0;
+    const box = screenBox(bounds, scroll, storyFrame);
+    const visibleHeight = Math.min(height, box.bottom) - Math.max(0, box.top);
     return activeTrack.scrollLeft * smooth(visibleHeight / 74);
   }
 
-  function project({cameraOffset, stride, view, width, height, speed, relief, moving, scroll}) {
+  function project({cameraOffset, stride, view, width, height, speed, relief, moving, scroll, story, storyFrame}) {
     const mode = moving ? "moving" : "static";
     if (document.body.dataset.worldBuildings !== mode) {
       document.body.dataset.worldBuildings = mode;
       layout = undefined;
     }
-    layout ??= measure({stride, view, width, height, speed, relief, scroll});
+    if (layout && layout.inStory !== !!storyFrame) layout = undefined;
+    layout ??= measure({stride, view, width, height, speed, relief, scroll, story, storyFrame});
     if (!layout) return [];
     const {projection, viewport, navStart, navHeight, navEnd, reading, controls, trackBounds, plots} = layout;
     const trackOffsets = new Map(tracks.map(track => [track, track.scrollLeft]));
     const covered = scroll >= navStart ? Math.min(navHeight, navEnd - scroll) : 0;
     const visible = [];
     const displayed = new Set();
-    for (const {site, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds} of plots) {
+    for (const {site, step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds} of plots) {
       const track = trackBounds.get(site.track);
+      const rail = track && screenBox(track, scroll, storyFrame);
       const distance = Math.abs(scroll - anchorScroll);
-      const worldAnchored = moving && !track;
+      const worldAnchored = moving && !track && !step;
       const near = viewport.height * (site.opening ? .29 : .20);
       const far = viewport.height * (site.opening ? .57 : .41);
       if (worldAnchored && distance >= far) continue;
       const trackOffset = trackOffsets.get(site.track) ?? 0;
-      const x = worldAnchored ? worldX - cameraOffset : (midpoint - viewport.left - trackOffset) / projection;
-      const screenFoot = worldAnchored ? foot : foot + anchorScroll - scroll;
+      const stageX = step ? storyFrame.x : 0;
+      const x = worldAnchored ? worldX - cameraOffset : (midpoint - viewport.left - trackOffset - stageX) / projection;
+      const screenFoot = step ? foot + storyFrame.pinTop - storyFrame.yFor(step) : worldAnchored ? foot : foot + anchorScroll - scroll;
       const y = (screenFoot - viewport.top) / projection;
       const hitTop = screenFoot + bounds.y * size;
       const hitBottom = hitTop + bounds.height * size;
       if (hitBottom + 105 * size < viewport.top || hitTop > viewport.bottom + 14) continue;
       const left = viewport.left + x * projection + bounds.x * size;
       const right = left + bounds.width * size;
-      const visibleLeft = track?.left ?? viewport.left;
-      const visibleRight = track?.right ?? viewport.right;
+      const visibleLeft = Math.max(rail?.left ?? viewport.left, viewport.left);
+      const visibleRight = Math.min(rail?.right ?? viewport.right, viewport.right);
+      const visibleTop = Math.max(step ? storyFrame.pinTop : viewport.top, viewport.top, covered);
+      const visibleBottom = Math.min(step ? storyFrame.pinTop + storyFrame.height : viewport.bottom, viewport.bottom);
+      if (visibleRight <= visibleLeft || visibleBottom <= visibleTop ||
+          hitBottom < visibleTop - 135 * size || hitTop > visibleBottom + 16) continue;
       if (right < visibleLeft - 60 || left > visibleRight + 60) continue;
       const shape = {left, right, top: hitTop, bottom: hitBottom};
-      const text = worldAnchored ? reading.reduce((covered, region) => Math.max(covered, overlap(shape, region, scroll, trackOffsets)), 0) : 0;
+      const text = worldAnchored ? reading.reduce((covered, region) => Math.max(covered, overlap(shape, region, scroll, trackOffsets, storyFrame)), 0) : 0;
       const opacity = worldAnchored ? smooth((far - distance) / (far - near)) * (1 - .65 * smooth(text / 30)) : 1;
-      const blocked = controls.some(region => region.element !== site.link && overlap(shape, region, scroll, trackOffsets) > 4);
+      const blocked = controls.some(region => region.element !== site.link && overlap(shape, region, scroll, trackOffsets, storyFrame) > 4);
       if (!blocked && opacity > .36 && right > visibleLeft && left < visibleRight &&
-          hitBottom > Math.max(viewport.top, covered) && hitTop < viewport.bottom) {
+          hitBottom > visibleTop && hitTop < visibleBottom) {
         const {hit} = site;
-        const linkX = track ? left - track.left + trackOffset : left;
-        const linkY = track ? hitTop - track.top + scroll : hitTop;
+        const linkX = rail ? left - rail.left + trackOffset : left;
+        const linkY = rail ? hitTop - rail.top : hitTop;
         const shift = `translate(${linkX.toFixed(2)}px, ${linkY.toFixed(2)}px)`;
-        const clip = covered > 0 && covered > hitTop ? `inset(${(covered - hitTop).toFixed(2)}px 0 0)` : "";
+        const clipTop = Math.max(0, visibleTop - hitTop);
+        const clipBottom = Math.max(0, hitBottom - visibleBottom);
+        const clip = clipTop || clipBottom ? `inset(${clipTop.toFixed(2)}px 0 ${clipBottom.toFixed(2)}px)` : "";
         if (hit.style.transform !== shift) hit.style.transform = shift;
         if (hit.style.clipPath !== clip) hit.style.clipPath = clip;
         if (hit.hidden) hit.hidden = false;
         displayed.add(site);
       }
       const active = site.hit.matches(":hover") || site.link.matches(":focus-visible, :hover");
-      visible.push({x, y, top: documentTop, scale: size / projection, opacity, active, kind: site.kind, seed: site.seed,
-        clip: track && [visibleLeft / projection, (visibleRight - visibleLeft) / projection]});
+      visible.push({x, y, step, top: documentTop, scale: size / projection, opacity, active, kind: site.kind, seed: site.seed,
+        clip: (rail || step) && [visibleLeft / projection, (visibleRight - visibleLeft) / projection, visibleTop / projection, (visibleBottom - visibleTop) / projection]});
     }
     for (const site of sites) if (!site.hit.hidden && !displayed.has(site)) site.hit.hidden = true;
     return visible;

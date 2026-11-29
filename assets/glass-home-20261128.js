@@ -123,6 +123,10 @@ function trackChapters() {
   let frame;
   function update() {
     frame = 0;
+    if (home.querySelector("[data-world-story]")) {
+      current = undefined;
+      return;
+    }
     const guide = Math.max(toolbar.offsetHeight + 12, innerHeight * .24);
     const chapter = chapters.findLast(({section}) => section.getBoundingClientRect().top <= guide);
     if (chapter === current) return;

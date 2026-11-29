@@ -1,0 +1,186 @@
+/* The painted terrain supplies the reading field across each moving chapter. */
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+  .gh-intro-copy, .gh-feature, .gh-project-prism, .gh-band .gh-split,
+  .gh-section-lead, .gh-section-line, .gh-prism-tabs, .gh-prism-caption,
+  .gh-project-info, .gh-worlds, .gh-world-links, .gh-servers,
+  .gh-lab .gh-split, .gh-lab-chart, .gh-next, .gh-next > :is(.gh-actions, .gh-next-links),
+  .landmark-intro, .landmark-summary, .landmark-plate, .landmark-copy,
+  .landmark-index-heading, .server-roster-heading, .gp-lead, .page-hero > .wrap,
+  .world-building-hit,
+  [data-world-building]:is(.gh-index > a, .official-showcase-card, .server-card, .cs, .holo, .mod, .card)
+)::before,
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+  .gh-project-prism, .gh-band .gh-section-lead, .gh-worlds,
+  .gh-servers, .gh-lab .gh-split, .gh-next, .gp-intro, .page-hero, .world-building-hit,
+  .server-roster .server-card[data-world-building]
+)::after {
+  content: none;
+}
+
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+  .server-roster .server-card[data-world-building],
+  #studies .cs[data-world-building]
+) {
+  border-inline-color: transparent;
+  backdrop-filter: none;
+}
+
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+  .landmark-tail, .server-roster, .server-roster-heading, .server-roster .server-card[data-world-building],
+  .page-hero, .page-hero > .wrap, #studies > .wrap, #studies .sec-head,
+  .gh-servers, .gh-next, .gh-next-links
+) {
+  color: var(--building-ink);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(.page-hero h1, #studies .sec-head h2) {
+  color: var(--building-ink);
+}
+
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+  .page-hero .lead, #studies .sec-head .lead, .server-roster .server-card[data-world-building] > p, .gh-index > a p:not(.gh-kicker)
+) {
+  color: var(--building-muted);
+}
+
+body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+  .page-hero :is(.eyebrow, .g), #studies .sec-head .eyebrow,
+  .server-roster .server-card[data-world-building] :is(.gpl-game-label, .gpl-access-label) span
+) {
+  color: var(--building-accent);
+  background: transparent;
+}
+
+body[data-world-buildings][data-flagship="case-index"] main [data-world-story] [data-world-story-step] .page-hero .btn--ghost {
+  color: var(--building-ink);
+  background: var(--terrain-paper);
+  border-color: var(--building-accent);
+}
+
+body[data-world-buildings][data-flagship="case-index"] main [data-world-story] [data-world-story-step] .page-hero .btn--ghost:hover {
+  background: var(--terrain-mint);
+}
+
+body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-lab-chart {
+  border: 0;
+}
+
+/* The Systems archive, studio, and demo pipeline sit on the same path. */
+body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band {
+  --systems-site: clamp(124px, 23svh, 218px);
+}
+
+body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-section-lead {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  padding-inline: .25rem;
+}
+
+body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-section-lead .world-building-site {
+  grid-row: 3;
+}
+
+body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band :is(.gh-section-lead, .gh-index > a)[data-world-building] > .world-building-site {
+  --world-building-fill: .92;
+  height: var(--systems-site);
+}
+
+body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index > a[data-world-building] h3 {
+  text-decoration: underline;
+  text-decoration-color: #2164518f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .21em;
+}
+
+@media (min-width: 761px) {
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-split {
+    width: min(calc(100% - 2 * var(--home-gutter)), 112rem);
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.5fr);
+    align-items: end;
+    column-gap: clamp(22px, 5vw, 76px);
+    row-gap: 0;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-section-lead[data-world-building] {
+    grid-area: 1 / 1 / span 2;
+    padding-block-end: 4.25rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .world-track-controls {
+    grid-area: 1 / 2;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index {
+    --world-track-card: calc((100% - var(--world-track-gap, 20px)) / 2);
+    grid-area: 2 / 2;
+    align-items: end;
+    margin-block: 0;
+    padding-block: 0 .2rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index > a[data-world-building] > div {
+    min-height: 7rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-section-lead > .gh-sign-link {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+    .server-roster .server-card[data-world-building], #studies .cs[data-world-building]
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  body[data-world-buildings][data-flagship][data-route] main [data-world-story] [data-world-story-step] :is(
+    .server-roster .server-card[data-world-building], #studies .cs[data-world-building]
+  ) > * {
+    grid-area: auto / 1;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band {
+    --systems-site: clamp(104px, 32vw, 153px);
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-section-lead {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: .45rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-section-lead > .world-building-site {
+    grid-area: 1 / 2 / span 3;
+    align-self: end;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index {
+    --world-track-inset: 6px;
+    --world-track-card: calc((100% - var(--world-track-gap, 12px)) / 2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 0;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index > a[data-world-building] {
+    padding-inline: .38rem;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index :is(h3, p:not(.gh-kicker)) {
+    overflow-wrap: anywhere;
+  }
+
+  body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band .gh-index p:not(.gh-kicker) {
+    font-size: .9375rem;
+  }
+}

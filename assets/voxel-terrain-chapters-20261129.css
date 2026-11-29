@@ -1,0 +1,51 @@
+/* Only the enhanced chapters enter the pinned stage. The document still owns scrolling. */
+[data-world-story] {
+  position: relative;
+  min-inline-size: 0;
+}
+
+[data-world-story]::after {
+  content: "";
+  display: block;
+  block-size: var(--world-story-distance, 0px);
+}
+
+[data-world-story-pin] {
+  position: sticky;
+  inset-block-start: var(--world-story-top, 0px);
+  block-size: var(--world-story-height, auto);
+  min-inline-size: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+[data-world-story-track] {
+  display: flex;
+  align-items: flex-start;
+  inline-size: 100%;
+  transform: translateX(calc(-1 * var(--world-story-x, 0px)));
+}
+
+[data-world-story-step] {
+  display: flow-root;
+  flex: 0 0 var(--world-story-width, 100%);
+  inline-size: var(--world-story-width, 100%);
+  min-inline-size: 0;
+  transform: translateY(calc(-1 * var(--world-step-y, 0px)));
+}
+
+[data-world-story-step][hidden] { display: none; }
+
+.landscape-home [data-world-story-step] {
+  padding-block: clamp(16px, 3.75svh, 48px);
+}
+
+.landscape-home [data-world-story-step] > :is(.gh-feature, .gh-band, .gh-worlds, .gh-servers, .gh-lab, .gh-next) {
+  margin-block: 0;
+}
+
+@media (max-width: 760px), (max-height: 710px) {
+  .landscape-home [data-world-story-step] {
+    padding-block: clamp(12px, 2.4svh, 22px);
+  }
+}

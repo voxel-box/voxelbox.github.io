@@ -1,5 +1,6 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=sideways1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=story1";
+import {mountWorldStory} from "./voxel-terrain-story-20261129.js";
 
 const ink = "#152327";
 const mint = "#8cdec3";
@@ -387,7 +388,7 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
-function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, home, sites) {
+function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, home, routeAnchor, sites, story) {
   const compact = viewportWidth <= 650;
   const panoramic = viewportWidth >= 1700 && viewportWidth >= viewportHeight * 2;
   const height = compact ? 880 : 760;
@@ -413,10 +414,24 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     mist.addColorStop(.72, "#eae9dad4");
     mist.addColorStop(1, "#eae9dade");
   }
+  let valleyMist;
+  if (story && !mist) {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    valleyMist = ctx.createLinearGradient(0, 0, 0, height);
+    valleyMist.addColorStop(0, "#eae9da00");
+    valleyMist.addColorStop(.42, "#eae9da22");
+    valleyMist.addColorStop(.63, "#eae9da9c");
+    valleyMist.addColorStop(.83, "#eae9dab7");
+    valleyMist.addColorStop(1, "#eae9da50");
+  }
 
   return (progress, time, moving, scroll = scrollY) => {
-    const trackTravel = sites?.trackTravel(scroll, viewportHeight) ?? 0;
-    const world = progress * chapterStride + trackTravel * width / (viewportWidth * terrain[2].speed);
+    const storyFrame = story?.render(scroll);
+    const trackTravel = sites?.trackTravel(scroll, viewportHeight, storyFrame) ?? 0;
+    const storyPan = storyFrame?.entered;
+    const groundTravel = trackTravel + (storyPan ? storyFrame.x : 0);
+    const base = storyPan ? (home ? 1 : routeAnchor) : progress;
+    const world = base * chapterStride + groundTravel * width / (viewportWidth * terrain[2].speed);
     const chapter = Math.floor(progress);
     const transition = progress - chapter;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -430,7 +445,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     const groundOffset = Math.round(world * terrain[2].speed + view);
     const buildings = sites?.project({
       cameraOffset: groundOffset, stride: chapterStride, view, width, height, speed: terrain[2].speed,
-      relief: x => relief(x, terrain[2], 2, height, elevations[2]), moving, scroll
+      relief: x => relief(x, terrain[2], 2, height, elevations[2]), moving, scroll, story, storyFrame
     }) || [];
 
     terrain.forEach((layer, index) => {
@@ -441,7 +456,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         const {ground, top} = tileFor(cut, index, tile, height, elevations[index], tileLimit);
         ctx.drawImage(ground, tile * tileWidth - offset, top);
       }
-      if (index !== 2) return;
+      if (index !== 2 || storyPan) return;
       for (let current = 0; current <= lastChapter; current++) {
         const x = current * chapterStride + landmarkOrigin - world - view;
         if (x < -220 || x > width + 220) continue;
@@ -461,15 +476,16 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
       }
     });
     sites?.paintGround(ctx, buildings, groundOffset);
-    if (mist) {
+    const atmosphere = mist || (storyPan && valleyMist);
+    if (atmosphere) {
       travelers(ctx, time, world, view, width, height);
       const reveal = home ? clamp((scroll - viewportHeight * .06) / (viewportHeight * .40), 0, 1) : 1;
       ctx.globalAlpha = reveal * reveal * (3 - 2 * reveal);
-      block(ctx, 0, 0, width, height, mist);
+      block(ctx, 0, 0, width, height, atmosphere);
       ctx.globalAlpha = 1;
     }
     sites?.paintBuildings(ctx, buildings, time);
-    if (!mist) travelers(ctx, time, world, view, width, height);
+    if (!atmosphere) travelers(ctx, time, world, view, width, height);
   };
 }
 
@@ -507,7 +523,15 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   let stillFrame = 0;
   let scrollUntil = 0;
   let scrollRange = 1;
+  const main = document.querySelector("main");
+  const story = mountWorldStory(main, path, motionAllowed, refreshStory);
   const sites = mountBuildingSites(canvas, pageProgress, refreshSites);
+
+  function refreshStory() {
+    measure();
+    sites?.refreshLayout();
+    refreshSites();
+  }
 
   function phaseOf(pose) {
     const travel = pose?.animated && motionAllowed() ? Math.min(pose.age / 1000, .7) : 0;
@@ -515,6 +539,8 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   }
 
   function pageProgress(scroll = scrollY) {
+    const storyChapter = story?.chapter(scroll);
+    if (storyChapter != null) return storyChapter;
     if (!marks.length) {
       const distance = clamp(scroll / scrollRange, 0, 1) * (sites ? .51 : .23);
       return clamp(routeAnchor + (routeAnchor > lastChapter - .22 ? -distance : distance), 0, lastChapter);
@@ -582,6 +608,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   function fit() {
     const {width, height} = canvas.getBoundingClientRect();
     if (!(width && height)) return;
+    story?.measure();
     measure();
     const compact = width <= 650;
     const pixelLimit = compact ? 520000 : 2000000;
@@ -595,7 +622,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     if (!paint) arrive(source, initialTarget());
     canvas.width = w;
     canvas.height = h;
-    paint = makeScene(ctx, w, h, width, height, home, sites);
+    paint = makeScene(ctx, w, h, width, height, home, routeAnchor, sites, story);
     paint(progress, time, motionAllowed());
     if (sites) {
       measure();
@@ -679,6 +706,7 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
   }
 
   function sync() {
+    if (story?.sync()) refreshStory();
     const next = visible && !document.hidden && motionAllowed();
     if (!next) {
       stop();
@@ -696,7 +724,6 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     const changes = new ResizeObserver(fit);
     changes.observe(canvas);
     chapters.forEach(({element}) => changes.observe(element));
-    const main = document.querySelector("main");
     if (sites && main) changes.observe(main);
   }
   if ("IntersectionObserver" in window) {
