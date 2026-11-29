@@ -1,0 +1,311 @@
+/* The same landscape stays behind each main-site page. Local content surfaces keep it readable. */
+body[data-flagship]:has(> .route-landscape) {
+  --route-paper: #f0ede1;
+  --route-dark: #18282b;
+  --route-shadow: 5px 5px #15232735;
+  --route-gutter: max(5%, calc((100% - 1440px) / 2));
+  --route-gap: clamp(24px, 6svh, 78px);
+  --route-open: clamp(28px, 8svh, 96px);
+  isolation: isolate;
+  background: var(--terrain-paper);
+}
+.route-landscape {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  contain: strict;
+  pointer-events: none;
+  background: var(--terrain-paper);
+}
+.route-landscape :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.route-landscape img { object-fit: cover; object-position: center bottom; }
+.route-landscape canvas:not([data-voxel-ready]) { visibility: hidden; }
+.route-landscape:has(canvas[data-voxel-ready]) img { visibility: hidden; }
+.route-landscape:not(:has(canvas[data-voxel-ready]))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, #ebe9dd 0%, #ebe9dded 23%, #ebe9dd8c 41%, transparent 68%);
+}
+body[data-flagship]:has(> .route-landscape) > main { background: transparent; }
+body[data-flagship]:has(> .route-landscape) > .site-footer { position: relative; }
+body[data-flagship]:has(> .route-landscape) > .site-footer::before {
+  position: absolute;
+  inset: auto 0 100%;
+  height: clamp(15px, 4vw, 50px);
+  content: "";
+  background: var(--terrain-night);
+  pointer-events: none;
+  clip-path: polygon(0 52%, 11% 52%, 11% 32%, 22% 32%, 22% 62%, 38% 62%, 38% 47%, 48% 47%, 48% 74%, 64% 74%, 64% 54%, 76% 54%, 76% 32%, 89% 32%, 89% 15%, 100% 15%, 100% 100%, 0 100%);
+}
+
+/* Sky-backed first views. Screenshots and live directories start below the heading. */
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner, .gp-intro) {
+  border-color: transparent;
+  background: transparent;
+}
+body[data-flagship]:has(> .route-landscape) main :is(.inner-hero, .page-hero, .banner, .hero)::after { content: none; }
+body[data-flagship]:has(> .route-landscape) main > .gp-intro:not(.gpl-photo-essay) {
+  min-height: min(58svh, 560px);
+  padding-block: var(--route-gap) var(--route-open);
+  margin-top: 0;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="about"]) .gp-lead,
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap,
+body[data-flagship]:has(> .route-landscape) main > .inner-hero:not(.gp-intro, .ld-server-hero, .ld-work-hero) {
+  --terrain-current: var(--terrain-green);
+  --glass-color: var(--terrain-green);
+  --glass-ink: var(--terrain-ink);
+  --glass-muted: var(--terrain-ink-soft);
+  --glass-line: var(--terrain-edge);
+  --gpl-ink: var(--terrain-ink);
+  --gpl-muted: var(--terrain-ink-soft);
+  --gpl-tint: var(--terrain-green);
+  --paper: var(--route-paper);
+  --ink: var(--terrain-ink);
+  --muted: var(--terrain-ink-soft);
+  --line: var(--terrain-edge);
+  --accent: var(--terrain-green);
+  --cs-rim: var(--terrain-edge);
+  color: var(--terrain-ink);
+  background: var(--route-paper);
+  border: 1px solid var(--terrain-edge);
+  border-radius: 0;
+  box-shadow: var(--route-shadow);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary]:not([data-glass-primary="about"]) .gp-lead,
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap {
+  width: min(100%, 52rem);
+  margin-inline: 0 auto;
+  padding: clamp(22px, 4vw, 59px);
+}
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap :is(.meta, .kv, .lead) { color: var(--terrain-ink-soft); }
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap .btn--ghost { color: var(--terrain-ink); }
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary] .gp-intro > .glass-motion-button:not([hidden]) {
+  inset: .3rem 0 auto auto;
+  margin: 0;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro {
+  display: block;
+  width: min(90%, 1440px);
+  text-align: start;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro .gp-lead { width: min(100%, 43rem); }
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gp-intro .inner-hero-bottom { justify-content: flex-start; }
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="contact"] .gpl-enquiry-lane > aside {
+  padding: clamp(17px, 3vw, 33px);
+  background: var(--route-paper);
+  border: 1px solid var(--terrain-edge);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .gpl-portfolio {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--route-gap);
+  padding-top: var(--route-gap);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .gpl-portfolio .gp-work-index {
+  position: relative;
+  top: auto;
+  min-height: min(45svh, 420px);
+  padding: 0 0 53px;
+  border: 0;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .gpl-portfolio .gp-work-index > .glass-motion-button:not([hidden]) {
+  inset: auto auto 0 0;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .gpl-portfolio .gp-work-index .gp-lead h1 {
+  font-size: clamp(3rem, 6.1vw, 6.7rem);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .work-section {
+  width: min(100%, 65rem);
+  margin-inline: auto 0;
+  padding-block-end: var(--route-open);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .gpl-portfolio .work-filters,
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .work-more {
+  padding: 8px clamp(10px, 2.25vw, 22px);
+  border: 1px solid var(--terrain-line);
+  background: var(--route-dark);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="games"] .gpl-cinema .gp-lead {
+  width: min(100%, 43rem);
+  padding: clamp(20px, 3.6vw, 56px);
+  text-align: start;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="games"] .gpl-cinema .gp-lead h1 { margin-inline: 0; }
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="games"] .gpl-cinema .inner-hero-bottom { justify-items: start; justify-content: start; }
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="games"] .gpl-cinema .gp-game-feature {
+  width: min(100%, 68rem);
+  margin: var(--route-gap) 0 0 auto;
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="about"] .gpl-photo-essay {
+  width: min(80%, 68rem);
+  margin: var(--route-gap) auto var(--route-gap) var(--route-gutter);
+}
+body[data-flagship]:has(> .route-landscape) main[data-glass-primary="business-launch"] .gp-intro { border: 0; background: transparent; }
+
+/* Individual work, case, and server compositions keep their media and diagrams. */
+body[data-flagship]:has(> .route-landscape) main.ld-work .ld-work-hero,
+body[data-flagship]:has(> .route-landscape) main.ld-server :is(.ld-server-hero, .ld-chart-stage, .ld-server-split) {
+  width: min(88%, 79rem);
+  margin: var(--route-gap) auto 0;
+  box-shadow: var(--route-shadow);
+}
+body[data-flagship]:has(> .route-landscape) main.ld-server :is(.ld-chart-stage, .ld-server-split) .ld-server-hero { width: auto; margin: 0; box-shadow: none; }
+body[data-flagship]:has(> .route-landscape) main.ld-server:is(.ld-shore, .ld-eclipse) .ld-server-hero {
+  width: min(88%, 61rem);
+  margin-inline: var(--route-gutter) auto;
+  padding-block: clamp(42px, 6vw, 90px);
+}
+body[data-flagship]:has(> .route-landscape) main.ld-work :is(.ld-work-story, .next-project) {
+  width: min(88%, 73rem);
+  margin-inline: auto;
+  background: var(--route-dark);
+}
+body[data-flagship]:has(> .route-landscape) main.ld-work .ld-work-story { box-shadow: var(--route-shadow); }
+body[data-flagship]:has(> .route-landscape) main.ld-server .ld-join { box-shadow: var(--route-shadow); }
+body[data-flagship^="case-"]:has(> .route-landscape) main > .page-hero .cs-hero-content { --terrain-surface: var(--route-paper); }
+body[data-flagship^="case-"]:has(> .route-landscape) main .cs-hero-details {
+  --terrain-surface: var(--route-paper);
+  --glass-ink: var(--terrain-ink);
+  --glass-muted: var(--terrain-ink-soft);
+  --ink: var(--terrain-ink);
+  --muted: var(--terrain-ink-soft);
+  color: var(--terrain-ink);
+  background: var(--route-paper);
+}
+body[data-flagship^="case-"]:has(> .route-landscape) main .cs-hero-details .cs-tag { color: var(--terrain-green); }
+body.ql-page[data-flagship="article"]:has(> .route-landscape) .ql-article {
+  width: min(88%, 64rem);
+  margin: var(--route-gap) auto var(--route-open) var(--route-gutter);
+  box-shadow: var(--route-shadow);
+}
+
+/* Reading, lists, and forms sit on their own surfaces, with terrain between them. */
+body[data-flagship]:has(> .route-landscape) main :is(.sec > .wrap, .gpl-studio-reading, .process-section, .launch-package, .server-roster, .arcade-list) {
+  --route-section: var(--route-dark);
+  background: var(--route-section);
+  border: 1px solid var(--terrain-line);
+  box-shadow: var(--route-shadow);
+}
+body[data-flagship]:has(> .route-landscape) main .sec > .wrap {
+  width: min(90%, 79rem);
+  padding: clamp(17px, 3.2vw, 45px);
+}
+body[data-flagship]:has(> .route-landscape) main .gpl-studio-reading { padding-inline: clamp(17px, 3.2vw, 45px); }
+body[data-flagship]:has(> .route-landscape) main > .wrap:has(.cta) { margin-block: var(--route-gap); }
+body[data-flagship]:has(> .route-landscape) main :is(.launch-package, .server-roster, .arcade-list) { padding: clamp(16px, 3vw, 45px); }
+body[data-flagship]:has(> .route-landscape) main .process-section {
+  --paper: var(--terrain-text);
+  --acid: var(--terrain-mint);
+  width: min(90%, 79rem);
+  margin: var(--route-gap) auto;
+  color: var(--terrain-text);
+}
+body[data-flagship]:has(> .route-landscape) main .gpl-services .service-block {
+  padding-inline: clamp(15px, 2.2vw, 35px);
+  margin-block-end: 12px;
+  background: var(--route-dark);
+  border: 1px solid var(--terrain-line);
+}
+body[data-flagship]:has(> .route-landscape) main :is(.quote-note, .arcade-note, .server-arcade) {
+  background: var(--route-dark);
+  border: 1px solid var(--terrain-line);
+  box-shadow: var(--route-shadow);
+}
+body[data-flagship]:has(> .route-landscape) main :is(.contact-band, .final) {
+  width: min(88%, 77rem);
+  margin: var(--route-gap) auto var(--route-open);
+  box-shadow: var(--route-shadow);
+}
+body[data-flagship]:has(> .route-landscape) main > :last-child { margin-block-end: var(--route-open); }
+body[data-flagship]:has(> .route-landscape):is([data-layout="privacy-reader"], [data-route="terms"], [data-route="ip"], [data-route="rules"], [data-route="costs"]) main .sec > .wrap {
+  --route-section: var(--route-paper);
+  border-color: var(--terrain-edge);
+}
+body[data-flagship]:has(> .route-landscape)[data-route="rules"] main > #server-rules { background: transparent; border: 0; }
+body[data-flagship]:has(> .route-landscape)[data-layout="privacy-reader"] main > .banner { margin-inline: var(--route-gutter) auto; border: 0; }
+body[data-flagship]:has(> .route-landscape):is([data-layout="newsroom"], [data-layout="service-console"], [data-layout="beta-counter"]) main > .sec > .wrap {
+  width: 100%;
+  padding: clamp(17px, 2.4vw, 30px);
+}
+body[data-flagship]:has(> .route-landscape)[data-layout="newsroom"] main > .sec:nth-of-type(2) { background: transparent; border: 0; }
+body[data-flagship]:has(> .route-landscape)[data-layout="application-desk"] main #apply > .wrap { background: transparent; border: 0; box-shadow: none; }
+body[data-flagship]:has(> .route-landscape)[data-layout="application-desk"] #apply .sec-head,
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .wrap {
+  width: min(90%, 79rem);
+  padding: clamp(16px, 3vw, 34px);
+  background: var(--route-dark);
+  border: 1px solid var(--terrain-line);
+}
+body[data-flagship]:has(> .route-landscape)[data-layout="beta-counter"] #signup > .wrap { background: transparent; border: 0; box-shadow: none; }
+body[data-flagship="error"]:has(> .route-landscape) main > .inner-hero {
+  width: min(90%, 54rem);
+  margin: var(--route-gap) auto var(--route-open) var(--route-gutter);
+}
+body[data-flagship="agency"]:has(> .route-landscape) main > :is(.hero, .section) {
+  background: var(--route-dark);
+  border: 1px solid var(--terrain-line);
+  box-shadow: var(--route-shadow);
+  margin-block: var(--route-gap);
+}
+body[data-flagship="agency"]:has(> .route-landscape) main > :is(#services, #portfolio, #about, #contact) { padding-inline: clamp(18px, 4vw, 45px); }
+body[data-flagship="agency"]:has(> .route-landscape) main > .hero { width: min(88%, 75rem); margin-inline: var(--route-gutter) auto; }
+body[data-flagship="agency"]:has(> .route-landscape) main > [data-cs-mount] { box-shadow: var(--route-shadow); }
+body[data-flagship="agency"]:has(> .route-landscape) main > .btn--ghost { background: var(--route-dark); }
+body[data-flagship="product"]:has(> .route-landscape) > :is(header, footer) {
+  background: var(--route-paper);
+  color: var(--terrain-ink);
+}
+body[data-flagship="product"]:has(> .route-landscape) main > :is(.eyebrow, h1, .muted) {
+  width: min(100%, 52rem);
+  max-width: none;
+  margin: 0;
+  padding-inline: clamp(18px, 4vw, 50px);
+  background: var(--route-paper);
+  color: var(--terrain-ink);
+  border-inline: 1px solid var(--terrain-edge);
+  box-shadow: 5px 0 #15232735;
+}
+body[data-flagship="product"]:has(> .route-landscape) main > .eyebrow {
+  --terrain-current: var(--terrain-green);
+  padding-top: clamp(20px, 3.1vw, 44px);
+  border-top: 1px solid var(--terrain-edge);
+  color: var(--terrain-green);
+}
+body[data-flagship="product"]:has(> .route-landscape) main > h1 {
+  padding-block: .24em;
+  font-size: clamp(2.6rem, 6.1vw, 6.15rem);
+  overflow-wrap: anywhere;
+}
+body[data-flagship="product"]:has(> .route-landscape) main > .muted {
+  padding-bottom: clamp(20px, 3.1vw, 44px);
+  border-bottom: 1px solid var(--terrain-edge);
+  color: var(--terrain-ink-soft);
+}
+
+@media (max-width: 760px) {
+  .route-landscape img { object-position: 61% bottom; }
+  .route-landscape:not(:has(canvas[data-voxel-ready]))::after {
+    background: linear-gradient(to bottom, #ebe9dd 0%, #ebe9dded 32%, #ebe9dd91 46%, transparent 65%);
+  }
+  body[data-flagship]:has(> .route-landscape) > main { padding-block-start: 1px; }
+  body[data-flagship]:has(> .route-landscape) main > .gp-intro:not(.gpl-photo-essay),
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary] .gp-intro {
+    min-height: 0;
+    padding-block: max(54px, var(--route-gap)) max(49px, var(--route-open));
+  }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="work"] .gpl-portfolio .gp-work-index { min-height: 0; }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="about"] .gpl-photo-essay { width: 90%; margin-inline: auto; padding-top: 100px; }
+  body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap { padding: 17px; }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="games"] .gpl-cinema .gp-lead { padding: 17px; }
+  body[data-flagship]:has(> .route-landscape) main[data-glass-primary="servers"] .server-roster { padding: 0; }
+  body.ql-page[data-flagship="article"]:has(> .route-landscape) .ql-article { width: 92%; margin-inline: auto; }
+  body[data-flagship="product"]:has(> .route-landscape) main:has(> .glass-motion-button:not([hidden])) { padding-top: 61px; }
+}

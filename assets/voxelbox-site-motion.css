@@ -1,35 +1,3 @@
-/* Interior terrain sits behind copy and screenshots and needs no pointer input. */
-[data-voxel-ambient-host] {
-  position: relative;
-  isolation: isolate;
-}
-
-body[data-flagship] [data-voxel-ambient-host] > canvas.voxel-ambient[data-voxel-ambient] {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto auto;
-  width: var(--voxel-ambient-width, min(56%, 43rem));
-  height: var(--voxel-ambient-height, min(100%, 28rem));
-  display: block;
-  pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, #000 var(--voxel-ambient-fade, 29%));
-  opacity: var(--voxel-ambient-opacity, 1);
-}
-
-.gpl-portfolio [data-voxel-ambient-host] {
-  --voxel-ambient-width: 100%;
-  --voxel-ambient-fade: 48%;
-  --voxel-ambient-opacity: .7;
-}
-
-@media (max-width: 640px) {
-  [data-voxel-ambient-host] {
-    --voxel-ambient-width: min(75%, 29rem);
-    --voxel-ambient-height: min(100%, 22rem);
-    --voxel-ambient-opacity: .66;
-  }
-}
-
 body[data-flagship] main.glass-has-scene > .glass-motion-button {
   position: absolute;
   inset: .6rem var(--glass-gutter, 1rem) auto auto;
@@ -71,8 +39,8 @@ html:has(body[data-glass-paused]), body[data-glass-paused] { scroll-behavior: au
   @view-transition { navigation: auto; }
 
   ::view-transition-group(root) { animation-duration: .26s; }
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: voxel-route-in .26s steps(5, jump-end) both; mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: none; opacity: 1; }
+  ::view-transition-new(root) { animation: voxel-route-in .26s ease-out both; mix-blend-mode: normal; }
   :root:not(:has(body[data-site-motion]))::view-transition-group(root),
   :root:not(:has(body[data-site-motion]))::view-transition-old(root),
   :root:not(:has(body[data-site-motion]))::view-transition-new(root) { animation: none; }
@@ -133,8 +101,8 @@ html:has(body[data-glass-paused]), body[data-glass-paused] { scroll-behavior: au
 }
 
 @keyframes voxel-route-in {
-  from { translate: 0 8px; }
-  to { translate: 0 0; }
+  from { opacity: .94; }
+  to { opacity: 1; }
 }
 
 @keyframes voxel-route-label {

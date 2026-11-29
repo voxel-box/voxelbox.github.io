@@ -25,13 +25,10 @@ html:has(body[data-route="home"]) { scroll-padding-top: 70px; }
 }
 
 .landscape-backdrop {
-  position: sticky;
-  inset-block-start: 0;
-  height: 100vh;
-  height: 100svh;
-  margin-block-end: -100vh;
-  margin-block-end: -100svh;
+  position: fixed;
+  inset: 0;
   overflow: clip;
+  contain: strict;
   pointer-events: none;
   background: var(--home-paper);
 }

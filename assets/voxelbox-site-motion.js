@@ -1,6 +1,5 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const preferenceKey = "voxelbox-glass-motion";
-const lightRoutes = new Set(["contact", "costs", "ip", "privacy", "rules", "terms"]);
 
 function motionAllowed() {
   if (reduced.matches || document.body?.hasAttribute("data-glass-paused")) return false;
@@ -17,6 +16,7 @@ function useRouteTransition(event) {
   const {viewTransition} = event;
   if (!viewTransition) return;
   routeTransition = viewTransition;
+  viewTransition.ready.catch(() => {});
   const clear = () => {
     if (routeTransition === viewTransition) routeTransition = null;
   };
@@ -40,25 +40,6 @@ addEventListener("pagereveal", event => {
   useRouteTransition(event);
   if (!event.viewTransition) markRouteArrival(true);
 });
-
-function mountInteriorTerrain(main) {
-  const {body} = document;
-  const hero = main.querySelector(".inner-hero, .page-hero, .banner, .hero, .ql-article, .modal-hero") || main;
-  mountMotionControl(hero);
-  const tone = lightRoutes.has(body.dataset.route) || body.dataset.flagship === "article" ? "light" : "dark";
-  const canvas = document.createElement("canvas");
-  canvas.className = "voxel-ambient";
-  canvas.dataset.voxelAmbient = tone;
-  canvas.setAttribute("aria-hidden", "true");
-  hero.setAttribute("data-voxel-ambient-host", "");
-  hero.prepend(canvas);
-  import("/assets/voxel-terrain-20261128.js?v=terrain2")
-    .then(({mountAmbient}) => mountAmbient(canvas))
-    .catch(() => {
-      canvas.remove();
-      hero.removeAttribute("data-voxel-ambient-host");
-    });
-}
 
 function mountMotionControl(hero) {
   const {body} = document;
@@ -123,7 +104,8 @@ function init() {
   const main = document.querySelector("main");
   if (main && body.dataset.flagship !== "home") {
     if (body.dataset.route) main.dataset.glassMotion = body.dataset.route;
-    mountInteriorTerrain(main);
+    const hero = main.querySelector(".inner-hero, .page-hero, .banner, .hero, .ql-article, .modal-hero") || main;
+    mountMotionControl(hero);
   }
   if (!("IntersectionObserver" in window)) return;
   const observed = new WeakSet();

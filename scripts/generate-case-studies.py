@@ -380,7 +380,7 @@ def head(title, description, route):
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#101526">
+  <meta name="theme-color" content="#ebe9dd">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <meta property="og:title" content="{title}">
@@ -395,10 +395,12 @@ def head(title, description, route):
   <script src="/assets/studio-data-20261030.js" defer></script>
   <link rel="stylesheet" href="/assets/glass-20261128.css?v=layouts20261128">
   <link rel="stylesheet" href="/assets/glass-case-studies-20261128.css?v=layouts20261128">
-  <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=terrain2">
+  <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=world1">
   <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
-  <script type="module" src="/assets/voxelbox-site-motion.js?v=terrain2"></script>
+  <script type="module" src="/assets/voxelbox-site-motion.js?v=world1"></script>
   <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css">
+  <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css">
+  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=world1"></script>
 </head>
 """
 
@@ -408,6 +410,9 @@ def open_page(title, description, route, page_type, header, layout=None):
     return (
         head(title, description, route)
         + f'<body class="retained" data-flagship="{page_type}" data-route="{route}"{attrs}>'
+        + '<div class="route-landscape" aria-hidden="true">'
+        + '<img src="/assets/voxel-terrain-20261128.webp" width="740" height="440" alt="" decoding="async">'
+        + '<canvas data-voxel-journey="systems"></canvas></div>'
         + '<a class="skip-link" href="#main">Skip to content</a>'
         + header.strip()
         + '\n<main id="main">'
