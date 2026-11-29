@@ -1,0 +1,436 @@
+/* Site palette and type are shared by the studio, its work, and community pages. */
+body[data-flagship] {
+  --terrain-paper: #ebe9dd;
+  --terrain-paper-raised: #f5f2e6;
+  --terrain-ink: #152327;
+  --terrain-ink-soft: #43534e;
+  --terrain-edge: #b4b9a8;
+  --terrain-night: #101b20;
+  --terrain-surface: #19282b;
+  --terrain-raised: #223434;
+  --terrain-text: #f4f0e2;
+  --terrain-muted: #c2cec2;
+  --terrain-line: #4a615a;
+  --terrain-mint: #8cdec3;
+  --terrain-amber: #f5aa72;
+  --terrain-green: #216452;
+  --terrain-ochre: #914a21;
+  --terrain-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --terrain-current: var(--terrain-mint);
+  --terrain-component: var(--terrain-surface);
+  --terrain-grid: radial-gradient(circle, currentColor 1px, transparent 1.35px) 0 0 / 9px 9px;
+  --glass-ink: var(--terrain-text);
+  --glass-muted: var(--terrain-muted);
+  --glass-hush: var(--terrain-muted);
+  --glass-base: var(--terrain-night);
+  --glass-panel: var(--terrain-surface);
+  --glass-line: var(--terrain-line);
+  --glass-rim: var(--terrain-line);
+  --glass-apricot: var(--terrain-amber);
+  --glass-blue: var(--terrain-mint);
+  --glass-violet: var(--terrain-mint);
+  --glass-color: var(--terrain-current) !important;
+  --glass-mono: var(--terrain-mono);
+  --glass-radius: 0px;
+  --night: var(--terrain-night);
+  --acid: var(--terrain-raised);
+  background: var(--terrain-night);
+  color: var(--terrain-text);
+  accent-color: var(--terrain-mint);
+}
+
+body[data-flagship] ::selection { background: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] :focus-visible { outline: 2px solid var(--terrain-current); outline-offset: 4px; }
+body[data-flagship] .skip-link { background: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] .glass-reading-line { background: var(--terrain-mint); box-shadow: none; }
+body[data-flagship] .motion-heading-accent { background: var(--terrain-current); box-shadow: none; }
+
+/* Shared navigation. */
+body[data-flagship] :is(.site-header, .site-header:has(.desktop-nav), .ql-top) {
+  --terrain-current: var(--terrain-green);
+  --paper: var(--terrain-paper);
+  --ink: var(--terrain-ink);
+  --muted: var(--terrain-ink-soft);
+  --line: var(--terrain-edge);
+  color-scheme: light;
+  background: var(--terrain-paper);
+  color: var(--terrain-ink);
+  border-color: var(--terrain-edge);
+  box-shadow: none;
+}
+body[data-flagship] .site-header:has(.desktop-nav) { padding-inline: var(--glass-gutter); }
+body[data-site-motion][data-flagship] .site-header::after { background: var(--terrain-green); }
+body[data-flagship] :is(.site-header, .ql-top) a { color: var(--terrain-ink); }
+body[data-flagship] .site-header :is(.brand, .brand b) { color: var(--terrain-ink); }
+body[data-flagship] .site-header .brand > svg { color: var(--terrain-ink); --paper: var(--terrain-paper); }
+body[data-flagship] .site-header :is(.desktop-nav, .nav-links) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0;
+  backdrop-filter: none;
+}
+body[data-flagship] .site-header .desktop-nav a::after { background: var(--terrain-green); }
+body[data-flagship] .site-header :is(.desktop-nav, .nav-links) a:hover { color: var(--terrain-green); }
+body[data-flagship] .site-header :is(.header-contact, .menu-toggle, .nav-links .btn) {
+  gap: 9px;
+  padding: 8px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--terrain-edge);
+  border-radius: 0;
+  font: 700 .875rem/1.1 var(--terrain-mono);
+  background: transparent;
+  color: var(--terrain-ink);
+}
+body[data-flagship] .site-header :is(.header-contact, .nav-links .btn) {
+  background: var(--terrain-ink);
+  border-color: var(--terrain-ink);
+  color: var(--terrain-text);
+}
+body[data-flagship] .site-header :is(.header-contact, .menu-toggle, .nav-links .btn):hover {
+  background: var(--terrain-mint);
+  border-color: var(--terrain-ink);
+  color: var(--terrain-ink);
+}
+body[data-flagship] .site-header .header-contact > svg { display: none; }
+body[data-flagship] .site-header .menu-toggle .menu-glyph { color: inherit; font: 500 1.35rem/1 var(--terrain-mono); }
+body[data-flagship] .site-header .menu-toggle > span:first-child { display: inline; }
+body[data-flagship] .site-menu {
+  --paper: var(--terrain-night);
+  --ink: var(--terrain-text);
+  --line: var(--terrain-line);
+  border-color: var(--terrain-line);
+  border-radius: 0;
+  background: var(--terrain-night);
+  color: var(--terrain-text);
+  backdrop-filter: none;
+}
+body[data-flagship] .site-menu::backdrop { background: #101b20cc; backdrop-filter: none; }
+body[data-flagship] .site-menu :is(.menu-top, .menu-bottom, .menu-layout nav a) { border-color: var(--terrain-line); }
+body[data-flagship] .site-menu .menu-top .brand svg { color: var(--terrain-amber); }
+body[data-flagship] .site-menu .menu-close { min-height: 44px; border: 1px solid var(--terrain-line); font-family: var(--terrain-mono); }
+body[data-flagship] .site-menu .menu-layout nav a { font-size: clamp(1.9rem, 4.4vw, 4.8rem); padding-block: .12em; }
+body[data-flagship] .site-menu .menu-layout nav :is(small, a > svg) { display: none; }
+body[data-flagship] .site-menu .menu-secondary > .mono { color: var(--terrain-mint); }
+body[data-flagship] .site-menu a:hover, body[data-flagship] .site-menu .menu-close:hover { color: var(--terrain-mint); }
+
+/* Footer balances the light site header and carries the brand mark. */
+body[data-flagship] :is(.site-footer, .site-footer:has(.footer-upper)) {
+  --terrain-current: var(--terrain-mint);
+  --paper: var(--terrain-night);
+  --ink: var(--terrain-text);
+  --muted: var(--terrain-muted);
+  --line: var(--terrain-line);
+  background: var(--terrain-night);
+  color: var(--terrain-text);
+  border-top: 1px solid var(--terrain-line);
+  box-shadow: none;
+}
+body[data-flagship] .site-footer :is(.brand, .brand b, .footer-word) { color: var(--terrain-text); }
+body[data-flagship] .site-footer .brand svg { color: var(--terrain-amber); }
+body[data-flagship] .site-footer .footer-word { border-color: var(--terrain-line); font-size: clamp(3.15rem, 11vw, 10rem); }
+body[data-flagship] .site-footer .footer-word:hover { color: var(--terrain-mint); }
+body[data-flagship] .site-footer .footer-word > span { display: none; }
+body[data-flagship] .site-footer .footer-bottom .grants { border: 1px solid var(--terrain-line); border-radius: 0; background: var(--terrain-surface); color: var(--terrain-muted); }
+body[data-site-motion][data-flagship] .site-footer[data-motion-arrived] .footer-word::before { background: var(--terrain-mint); }
+
+/* The inner pages keep their layout and real imagery beneath a shared terrain texture. */
+body[data-flagship]:not([data-flagship="home"]) main {
+  background: var(--terrain-night);
+  color: var(--glass-ink);
+}
+body[data-flagship] main[data-glass-primary] {
+  --gpl-glass: var(--terrain-surface);
+  --gpl-depth: none;
+  --gpl-tint: var(--terrain-current);
+  background: var(--terrain-night);
+}
+body[data-flagship] main:is([data-glass-primary="about"], [data-glass-primary="contact"]) { --gpl-tint: var(--terrain-current); }
+body[data-flagship] main:is([data-glass-primary="games"], [data-glass-primary="business-launch"]) { --gpl-tint: var(--terrain-amber); }
+body[data-flagship]:not([data-flagship="home"]) main :is(h1, h2) { letter-spacing: -.06em; }
+body[data-flagship]:not([data-flagship="home"]) main :is(.eyebrow, .section-label, .gp-lead > .mono, .ld-kicker) {
+  font: 700 .875rem/1.45 var(--terrain-mono);
+  letter-spacing: .07em;
+  color: var(--terrain-current);
+}
+body[data-flagship]:not([data-flagship="home"]) main :is(.inner-hero, .page-hero, .banner, .hero) {
+  --terrain-grid-ink: var(--terrain-mint);
+  background: var(--terrain-surface);
+  border-color: var(--glass-line);
+  border-radius: 0;
+}
+body[data-flagship] main :is(.inner-hero, .page-hero, .banner, .hero)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 0 auto;
+  width: min(55%, 45rem);
+  color: var(--terrain-grid-ink);
+  background: var(--terrain-grid);
+  opacity: .22;
+  clip-path: polygon(0 100%,0 88%,12% 88%,12% 75%,27% 75%,27% 80%,38% 80%,38% 59%,51% 59%,51% 65%,65% 65%,65% 43%,80% 43%,80% 24%,92% 24%,92% 12%,100% 12%,100% 100%);
+}
+body[data-flagship] main :is(.inner-hero, .page-hero, .banner, .hero) .glass-motif { opacity: .18; mix-blend-mode: luminosity; }
+body[data-flagship] main[data-glass-primary] .gp-intro { background: transparent; }
+body[data-flagship] main[data-glass-primary] .gp-intro::after { opacity: .14; }
+body[data-flagship] main[data-glass-primary="business-launch"] .gp-intro,
+body[data-flagship] main[data-glass-primary="about"] .gpl-photo-essay { border-color: var(--terrain-line); background: var(--terrain-surface); }
+body[data-flagship] main[data-glass-primary="about"] .gpl-photo-essay .gp-lead { background: #101b20ee; border-radius: 0; }
+body[data-flagship] main .gpl-photo-essay figcaption { background: var(--terrain-night); border-radius: 0; }
+body[data-flagship] main .gpl-photo-essay .gp-studio-figure::after { background: linear-gradient(0deg, #101b2077, transparent 75%); }
+body[data-flagship] main[data-glass-primary="games"] .gp-game-feature { background: var(--terrain-surface); border-radius: 0; }
+body[data-flagship] main[data-glass-primary="games"] .gp-game-feature .arcade-body { background: #101b20ed; }
+body[data-flagship] main[data-glass-primary="games"] .gp-game-feature .ed-game-shot::after { background: linear-gradient(0deg, #101b20eb, transparent 86%); }
+body[data-flagship] main[data-glass-primary="games"] .arcade-grid .arcade-card,
+body[data-flagship] main[data-glass-primary="work"] :is(.project, .work-filters),
+body[data-flagship] main[data-glass-primary="services"] .ed-project-figure { border-radius: 0; background: var(--terrain-surface); box-shadow: none; }
+body[data-flagship][data-route="work"] .gpl-portfolio {
+  --gallery-rule: var(--terrain-line);
+  --gallery-matte: var(--terrain-surface);
+}
+body[data-flagship][data-route="work"] main[data-glass-primary] .gpl-portfolio :is(.project, .project .project-picture, .work-filters button) { border-radius: 0; box-shadow: none; }
+body[data-flagship][data-route="work"] main[data-glass-primary] .gpl-portfolio .work-filters button:is([aria-pressed="true"], :hover) {
+  background: var(--terrain-mint);
+  border-color: var(--terrain-mint);
+  color: var(--terrain-ink);
+}
+body[data-flagship][data-route="games"] main[data-glass-primary] :is(.gpl-cinema .gp-game-feature, .arcade-grid .arcade-card:has(.ed-game-shot)) {
+  background: var(--terrain-surface);
+  border-color: var(--terrain-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+body[data-flagship][data-route="games"] main[data-glass-primary] .gpl-cinema .gp-game-feature .ed-game-shot::after {
+  background: linear-gradient(90deg, #19282b 1%, #19282bcf 15%, #19282b45 45%, transparent 65%), linear-gradient(0deg, #101b20b9, transparent 55%);
+}
+body[data-flagship][data-route="games"] main[data-glass-primary] .gpl-cinema .gp-game-feature .arcade-body > a.text-link {
+  background: var(--terrain-amber);
+  border-color: var(--terrain-amber);
+  border-radius: 0;
+  color: var(--terrain-ink);
+}
+body[data-flagship][data-route="games"] main[data-glass-primary] .gpl-cinema .gp-game-feature .arcade-body > a.text-link:is(:hover, :focus-visible) {
+  background: var(--terrain-mint);
+  border-color: var(--terrain-mint);
+}
+body[data-flagship] main[data-glass-primary="services"] .process-section,
+body[data-flagship] main[data-glass-primary="business-launch"] .quote-note,
+body[data-flagship] main .gpl-launch-timeline li { background: var(--terrain-surface); }
+body[data-flagship] main :is(.gpl-contents, .gpl-contents a, .launch-package .gp-rail a, .gp-game-feature .ed-game-shot, .project .project-picture, .project .project-open) { border-radius: 0; }
+body[data-flagship] main .gpl-contents a:is(:hover, :focus-visible, [aria-current]) { background: var(--terrain-raised); }
+body[data-flagship] main[data-glass-primary="servers"] .server-card[data-theme] { background: var(--terrain-surface); }
+body[data-flagship] main[data-glass-primary="servers"] .server-card:is(:hover, :focus-within) { background: var(--terrain-raised); }
+body[data-flagship] main :is(.gpl-directory-labels, .gpl-access-label span) { background: var(--terrain-raised); border-radius: 0; }
+
+/* Light sheets give document-heavy routes and forms a clear reading surface. */
+body[data-flagship]:is([data-layout="privacy-reader"], [data-route="terms"], [data-route="ip"], [data-route="rules"], [data-route="costs"]) main,
+body[data-flagship] main[data-glass-primary="contact"],
+body[data-flagship] main :is(.contact-band, .final) {
+  --terrain-current: var(--terrain-green);
+  --terrain-component: var(--terrain-paper-raised);
+  --glass-color: var(--terrain-green);
+  --glass-blue: var(--terrain-green);
+  --glass-violet: var(--terrain-green);
+  --glass-ink: var(--terrain-ink);
+  --glass-muted: var(--terrain-ink-soft);
+  --glass-hush: var(--terrain-ink-soft);
+  --glass-apricot: var(--terrain-ochre);
+  --glass-line: var(--terrain-edge);
+  --glass-rim: var(--terrain-edge);
+  --ink: var(--terrain-ink);
+  --muted: var(--terrain-ink-soft);
+  --line: var(--terrain-edge);
+  --paper: var(--terrain-paper);
+  --accent: var(--terrain-green);
+  --accent-2: var(--terrain-green);
+  --orange-2: var(--terrain-ochre);
+  color-scheme: light;
+  accent-color: var(--terrain-green);
+  background: var(--terrain-paper);
+  color: var(--terrain-ink);
+}
+body[data-flagship] main :is(.contact-band, .final) .final-bg { opacity: .08; mix-blend-mode: multiply; }
+body[data-flagship] main .contact-band .circle-cta {
+  border-radius: 0;
+  background: var(--terrain-ink);
+  border-color: var(--terrain-ink);
+  color: var(--terrain-paper);
+}
+body[data-flagship] main .contact-band .circle-cta:hover { background: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] main :is(.contact-band, .final) :is(.lead, .contact-band-bottom, .contact-band-bottom .mono) { color: var(--terrain-ink-soft); }
+body[data-flagship] main[data-glass-primary="contact"] #inquiry-form {
+  background: var(--terrain-paper-raised);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #b4b9a85c;
+}
+body[data-flagship] main[data-glass-primary="contact"] #inquiry-form .brief-options label span { border-radius: 0; font-size: .875rem; }
+body[data-flagship] main[data-glass-primary="contact"] #inquiry-form .brief-options input:checked + span {
+  background: var(--terrain-mint);
+  border-color: var(--terrain-green);
+  color: var(--terrain-ink);
+}
+body[data-flagship] main[data-glass-primary="contact"] .gp-intro::after { --terrain-grid-ink: var(--terrain-green); }
+body[data-flagship] main[data-glass-primary="contact"] .field :is(input, select, textarea):not([type="hidden"]) {
+  background: var(--terrain-paper);
+  color: var(--terrain-ink);
+  border-color: var(--terrain-green);
+}
+body[data-flagship] main[data-glass-primary="contact"] :is(input, textarea)::placeholder { color: var(--terrain-ink-soft); }
+body[data-flagship] main[data-glass-primary="contact"] :is(.form-status.success, .form-status.ok) { color: var(--terrain-green); }
+body[data-flagship] main[data-glass-primary="contact"] :is(.form-status.error, .form-status.err) { color: #9b392d; }
+body[data-flagship]:is([data-layout="privacy-reader"], [data-route="terms"], [data-route="ip"], [data-route="rules"], [data-route="costs"]) main :is(.page-hero, .banner) {
+  --terrain-grid-ink: var(--terrain-green);
+  background: var(--terrain-paper-raised);
+}
+body[data-flagship]:is([data-layout="privacy-reader"], [data-route="terms"], [data-route="ip"], [data-route="rules"], [data-route="costs"]) main :is(.vtable-wrap, #server-rules) { background: var(--terrain-component); }
+body[data-flagship][data-layout="privacy-reader"] main .sec .grid > .card { background: transparent; }
+body[data-flagship][data-layout="cost-ledger"] .vtable-wrap tr:nth-child(even) { background: var(--terrain-paper); }
+
+/* Controls, interactive panels, and status preserve the existing behavior. */
+body[data-flagship]:not([data-flagship="home"]) main :is(.button, .btn, .inquiry-submit, .glass-motion-button, .text-link) { min-height: 44px; font-size: .875rem; }
+body[data-flagship] main :is(.button, .btn, .inquiry-submit, .glass-has-scene > .glass-motion-button) {
+  border-radius: 0;
+  box-shadow: none;
+}
+body[data-flagship] main :is(.button, .btn--primary, .inquiry-submit) {
+  background: var(--terrain-mint);
+  border-color: var(--terrain-mint);
+  color: var(--terrain-ink);
+}
+body[data-flagship] main :is(.button, .btn--primary, .inquiry-submit):hover { background: var(--terrain-amber); border-color: var(--terrain-amber); color: var(--terrain-ink); }
+body[data-flagship] main :is(.contact-band, .final, #inquiry-form) :is(.button, .btn--primary, .inquiry-submit) {
+  background: var(--terrain-ink);
+  border-color: var(--terrain-ink);
+  color: var(--terrain-text);
+}
+body[data-flagship] main :is(.contact-band, .final, #inquiry-form) :is(.button, .btn--primary, .inquiry-submit):hover { background: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] main .btn--ghost:hover { background: var(--terrain-mint); border-color: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] main :is(.btn, .text-link) .ar,
+body[data-flagship] main .button > svg,
+body[data-flagship="agency"] main .btn > svg { display: none; }
+body[data-flagship] main input,
+body[data-flagship] main textarea,
+body[data-flagship] main select { font-size: 1rem; }
+body[data-flagship] main :is(input, select, textarea):not([type="radio"], [type="checkbox"], [type="hidden"]) {
+  background: var(--terrain-night);
+  color: var(--terrain-text);
+  border: 1px solid var(--terrain-line);
+  border-radius: 0;
+  padding-inline: .75rem;
+}
+body[data-flagship] main :is(input, textarea)::placeholder { color: var(--terrain-muted); }
+body[data-flagship] main .field label { font-size: .875rem; }
+body[data-flagship] main :is(.form-status.success, .form-status.ok, .up) { color: var(--terrain-mint); }
+body[data-flagship] main :is(.form-status.error, .form-status.err, .down) { color: #ffbfa9; }
+body[data-flagship] main .glass-has-scene > .glass-motion-button { background: var(--terrain-night); color: var(--terrain-text); border-color: var(--terrain-line); }
+body[data-flagship] main .glass-has-scene > .glass-motion-button:hover { color: var(--terrain-ink); background: var(--terrain-mint); }
+body[data-flagship] main .glass-motion-button[hidden] { display: none; }
+body[data-flagship] main :is(.panel, .mod, .fact, .srv, .retained .card, .notice, .callout, .faq, pre, .cta) {
+  border-radius: 0;
+  background: var(--terrain-component);
+  border-color: var(--glass-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body[data-flagship] main.retained :is(.mod, .card, .fact, .cs-card, .prose) p { font-size: 1rem; }
+body[data-flagship] main :is(.panel h2, .mod h3, .fact h3, .card h3) { overflow-wrap: anywhere; }
+body[data-flagship] main :is(.mod, .card, .fact) :is(.k, .tag) { font-size: .8125rem; }
+body[data-flagship] main .project-picture { border-radius: 0; padding: 0; background: var(--terrain-surface); border-color: var(--terrain-line); box-shadow: none; }
+body[data-flagship] main .project-picture > img { border-radius: 0; box-shadow: none; }
+body[data-flagship] main .project:is(:hover, :focus-within) .project-picture > img { rotate: none; }
+body[data-flagship] main .project-open { background: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] main button[data-filter]:is([aria-pressed="true"], :hover) { background: var(--terrain-mint); color: var(--terrain-ink); }
+body[data-flagship] main :is(.server-card, .server-card[data-theme]) { border-color: var(--terrain-line); border-radius: 0; background: var(--terrain-surface); box-shadow: none; backdrop-filter: none; }
+body[data-flagship] main .server-address { background: var(--terrain-night); border-radius: 0; }
+body[data-flagship] main .paladise-status { border-radius: 0; color: var(--terrain-amber); background: var(--terrain-night); border-color: var(--terrain-line); }
+body[data-flagship] main .paladise-status[data-state="online"] { color: var(--terrain-mint); }
+body[data-flagship] main .paladise-status[data-state="offline"] { color: #ffbfa9; }
+body[data-flagship] main .paladise-status::before { border-radius: 0; }
+
+/* Retain the specialized work, server, and case-study compositions. */
+body[data-flagship] main :is(.ld-work, .ld-server) { --ld-text: var(--terrain-muted); }
+body[data-flagship][data-flagship="work-detail"] main .ld-work .ld-work-hero,
+body[data-flagship][data-flagship="server-detail"] main .ld-server .ld-server-hero { background: var(--terrain-surface); }
+body[data-flagship][data-flagship="work-detail"] main .ld-work :is(.detail-image, .ld-exhibit-visual, .ld-dive-display, .ld-map-card, .ld-folio-margin) {
+  background: var(--terrain-surface);
+  border-color: var(--terrain-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+body[data-flagship][data-flagship="work-detail"] main .ld-map .ld-work-hero > .ld-image { background: transparent; }
+body[data-flagship][data-flagship="work-detail"] main .ld-work .detail-image img { border-radius: 0; }
+body[data-flagship][data-flagship="work-detail"] main .ld-exhibit .ld-exhibit-story { background: var(--terrain-night); }
+body[data-flagship][data-flagship="server-detail"] main .ld-server :is(.ld-join, .ld-address-dock, .ld-console, .ld-checkpoint-pane, .ld-ridge-line, .ld-chart-stage, .ld-dispatch-head > :last-child) {
+  background: var(--terrain-raised);
+  border-color: var(--terrain-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+body[data-flagship][data-flagship="server-detail"] main .ld-server .ld-steps li { background: var(--terrain-surface); }
+body[data-flagship][data-flagship="server-detail"] main .ld-server .ld-connect-note { background: var(--terrain-night); color: var(--terrain-amber); }
+body[data-flagship][data-layout] main :is(.scene-stage, .vtable-wrap, .faq, #signup form, [data-cs-content] .cs-block) { background: var(--terrain-component); border-radius: 0; box-shadow: none; }
+body[data-flagship][data-layout="two-islands"] main #pal-live > :first-child,
+body[data-flagship][data-layout="showcase-shelf"] main .mods > :first-child,
+body[data-flagship][data-layout="notification-signal"] main > .sec:nth-of-type(2) .panel { background: var(--terrain-component); box-shadow: none; }
+body[data-flagship][data-layout="newsroom"] main > .sec:nth-of-type(2) { background: var(--terrain-surface); border-radius: 0; }
+body[data-flagship^="case-"] { --cs-surface: var(--terrain-surface); --cs-rim: var(--terrain-line); --cs-light: #8cdec329; }
+body[data-flagship^="case-"] main :is(.page-hero, [data-cs-hero]) { background: var(--terrain-surface); }
+body[data-flagship^="case-"] main :is(.cs-hero-content, .cs-hero-details, #studies .sec-head, .cs-list .cs, .cs-chapters > .sec, .cs-milestones) {
+  background: var(--terrain-surface);
+  border-color: var(--terrain-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+body[data-flagship^="case-"] main .cs-list .cs:first-child { background: var(--terrain-raised); }
+body[data-flagship^="case-"] main .cs-list .cs::before { display: none; }
+body[data-flagship^="case-"] main .cs-chapters .facts .fact { background: var(--terrain-raised); }
+body[data-flagship^="case-"] main :is(.cs-tag, .cs-milestones a, .cs-pn a) { border-radius: 0; }
+body[data-flagship^="case-"] main .cs-milestones::after { background: var(--terrain-mint); }
+body[data-flagship="product"] main .card { background: var(--terrain-surface); border-color: var(--terrain-line); border-radius: 0; }
+
+/* The lab notebook and consulting page have their own shared components. */
+body.ql-page[data-flagship="article"] {
+  --qn-ink: var(--terrain-ink);
+  --qn-muted: var(--terrain-ink-soft);
+  --qn-paper: var(--terrain-paper-raised);
+  --qn-line: var(--terrain-edge);
+  --qn-accent: var(--terrain-green);
+  --qn-pencil: #c8d9ca;
+  --qn-annotation: #e0ebdd;
+  --qn-shell: var(--terrain-night);
+  background: var(--terrain-night);
+}
+body.ql-page[data-flagship="article"] .ql-article { border-color: var(--terrain-edge); border-top-color: var(--terrain-green); border-radius: 0; box-shadow: none; }
+body.ql-page[data-flagship="article"] .ql-article .glass-motif { opacity: .12; }
+body.ql-page[data-flagship="article"] .ql-article > p:nth-of-type(2) { border-radius: 0; }
+body[data-flagship="agency"] {
+  --bg: var(--terrain-night);
+  --bg-2: var(--terrain-surface);
+  --surface: var(--terrain-surface);
+  --surface-solid: var(--terrain-raised);
+  --border-strong: var(--terrain-line);
+  --grad-accent: var(--terrain-mint);
+  --grad-text: var(--terrain-mint);
+  --radius: 0px;
+  --radius-sm: 0px;
+}
+body[data-flagship="agency"] .site-header .brand-mark { background: var(--terrain-ink); color: var(--terrain-mint); }
+body[data-flagship="agency"] .site-header .nav-toggle span { background: var(--terrain-ink); }
+body[data-flagship="agency"] main .grad-text { color: var(--terrain-mint); background: none; -webkit-text-fill-color: currentColor; }
+body[data-flagship="agency"] [data-cs-mount] .modal-hero { background: var(--terrain-surface) !important; }
+
+@media (max-width: 760px) {
+  body[data-flagship] .site-header .desktop-nav a { font-size: .875rem; }
+  body[data-flagship] .site-header :is(.header-contact, .menu-toggle) { padding-inline: 8px; }
+  body[data-flagship] .site-header .header-actions { gap: 7px; }
+  body[data-flagship] .site-menu .menu-close { font-size: .875rem; }
+  body[data-flagship] main .form-actions { align-items: start; }
+  body[data-flagship][data-layout="service-console"] main > .page-hero { padding-inline-end: var(--glass-gutter); }
+}
+
+@media (max-width: 360px) {
+  body[data-flagship] .site-header .menu-toggle > span:first-child { display: none; }
+  body[data-flagship] .site-header .menu-toggle { justify-content: center; }
+}

@@ -399,6 +399,7 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=1">
   <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
   <script type="module" src="/assets/voxelbox-site-motion.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/voxel-terrain-site-20261128.css">
 </head>
 """
 
