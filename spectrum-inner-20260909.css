@@ -91,7 +91,7 @@ body:not([data-page="home"]) :is(.page-hero,.banner) .btn--ghost { color:#fff; b
 body:not([data-page="home"]) :is(.page-hero,.banner) .btn--ghost:hover { background:#ffffff1a; color:#fff; }
 body:not([data-page="home"]) .banner :is(.panel,.scene-stage) { --ink:var(--s-ink); --muted:#515049; --line:#c8c4b7; --line-2:#8b877c; }
 body:not([data-page="home"]) .banner .panel :is(h2,h3,p,dd) { color:var(--s-ink); }
-body:not([data-page="home"]) .banner .panel .kv dt { color:var(--s-accent)!important; }
+body:not([data-page="home"]) .banner .panel .kv dt { color:var(--s-accent); }
 body:not([data-page="home"]) .banner-side { border-top-color:#ffffff5c; }
 body:not([data-page="home"]) .banner-side [style*="var(--ok)"] { color:#fff!important; }
 body:not([data-page="home"]) .scene-stage { background:var(--s-butter)!important; border:1px solid var(--s-ink); border-radius:0; box-shadow:8px 8px 0 var(--s-ink); }
