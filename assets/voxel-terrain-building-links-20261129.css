@@ -759,6 +759,14 @@ body[data-world-buildings] .landscape-home [data-world-building].official-showca
     line-height: 1.08;
   }
 
+  body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] p {
+    line-height: 1.52;
+  }
+
+  body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] :is(.cs-num, .cs-read) {
+    color: var(--building-accent);
+  }
+
   body[data-world-buildings][data-route="case-studies"][data-flagship] main #studies .cs-list > a.cs[data-world-building] .cs-tag {
     color: var(--building-accent);
     border-color: #21645166;
