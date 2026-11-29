@@ -86,6 +86,7 @@ body[data-world-buildings] main.landscape-home [data-world-story] [data-world-st
 }
 
 body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-caption {
+  --building-accent: #123a2f;
   min-inline-size: 0;
   padding-inline: .2rem;
 }

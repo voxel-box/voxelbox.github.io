@@ -7,6 +7,7 @@ const mint = "#8cdec3";
 const amber = "#f5aa72";
 const step = 9;
 const tileWidth = step * 42;
+const tileMargin = step * 8;
 const mapWidth = 1200;
 const chapterStride = mapWidth * .93;
 const landmarkOrigin = mapWidth * .72;
@@ -129,8 +130,8 @@ function relief(worldX, layer, index, height, lift = 0) {
   return floorTo(y - lift, step);
 }
 
-function tileFor(cache, index, tile, height, lift, limit) {
-  const key = `${index}:${tile}:${lift}`;
+function tileFor(cache, index, tile, height, lift, limit, profile) {
+  const key = `${index}:${tile}:${lift}${profile ? `:${profile.join(",")}` : ""}`;
   if (cache.has(key)) {
     const value = cache.get(key);
     cache.delete(key);
@@ -139,7 +140,8 @@ function tileFor(cache, index, tile, height, lift, limit) {
   }
   const layer = terrain[index];
   const ground = document.createElement("canvas");
-  const top = floorTo(height * (.37 + index * .085) - lift, step);
+  const regularTop = floorTo(height * (.37 + index * .085) - lift, step);
+  const top = profile ? Math.min(regularTop, Math.min(...profile) - step * 3) : regularTop;
   ground.width = tileWidth;
   ground.height = Math.ceil(height - top);
   const ctx = ground.getContext("2d");
@@ -147,20 +149,41 @@ function tileFor(cache, index, tile, height, lift, limit) {
   ctx.textBaseline = "top";
   ctx.translate(0, -top);
   const start = tile * tileWidth;
+  const level = profile
+    ? x => profile[Math.floor((x - start + tileMargin) / step)]
+    : x => relief(x, layer, index, height, lift);
+  let soil;
+  if (profile) {
+    // The exposed tops of the hills transition into the same green as the lower valley.
+    soil = ctx.createLinearGradient(0, 0, 0, height);
+    soil.addColorStop(.26, "#c0ccb8");
+    soil.addColorStop(.45, "#b2c2ae");
+    soil.addColorStop(.61, "#99b09f");
+    soil.addColorStop(.79, "#739183");
+    soil.addColorStop(.96, layer.base);
+  }
   for (let col = 0; col < tileWidth; col += step) {
     const worldX = start + col;
-    const y = relief(worldX, layer, index, height, lift);
+    const y = level(worldX);
+    const nativeY = profile ? relief(worldX, layer, index, height, lift) : y;
     const region = worldX / (mapWidth * 1.35) + index * .38;
     const shade = Math.max(0, Math.sin(region * 1.33 + index)) * (index < 2 ? .22 : .2);
-    const tint = colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
+    const tint = soil ?? colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
     const treeBand = index === 0 ? 20 : step;
     block(ctx, col, y + treeBand, step, height - y + step, tint);
-    for (let row = y - step; row < Math.min(height + step, y + layer.band); row += step) {
+    const edge = profile ? nativeY + layer.band + 5 * step : y + layer.band;
+    for (let row = y - step; row < Math.min(height + step, edge); row += step) {
       const value = hash(worldX / step, row / step, 33 + index * 24);
-      const threshold = row < y + step && index === 0 ? .64 : .31;
+      let threshold = row < y + step && index === 0 ? .64 : .31;
+      if (profile) {
+        const crestGrain = clamp(1 - (row - y - 3 * step) / (layer.band + step), 0, 1);
+        const slopeGrain = clamp(1 - Math.abs(row - nativeY - 3 * step) / (layer.band + step), 0, 1);
+        threshold = .96 - .61 * Math.max(crestGrain, slopeGrain * .72);
+      }
       if (value < threshold) continue;
       const mark = layer.marks[Math.floor(value * 31) % layer.marks.length];
-      glyph(ctx, mark, col, row, value > .85 && index > 1 ? "#95ab94" : layer.color);
+      const light = value > .85 && index > 1;
+      glyph(ctx, mark, col, row, profile ? (light ? "#c0ceb1b0" : "#395f5285") : (light ? "#95ab94" : layer.color));
     }
   }
   if (index > 1) {
@@ -169,9 +192,12 @@ function tileFor(cache, index, tile, height, lift, limit) {
       const seed = hash(slot, index, 85);
       if (seed < (index === 2 ? .32 : .44)) continue;
       const worldX = Math.round((slot + (seed - .5) * .68) * spacing);
-      const y = relief(worldX, layer, index, height, lift) + (index === 2 ? 25 : 27);
+      const base = level(worldX);
+      if (base == null) continue;
+      const y = base + (index === 2 ? 25 : 27);
       const size = (19 + Math.round(hash(slot, 19, 85) * 38)) * (index === 2 ? .85 : 1.16);
-      pine(ctx, worldX - start, y, Math.round(size), index === 2 ? "#335a50" : ink, "#52786a");
+      pine(ctx, worldX - start, y, Math.round(size),
+        profile ? "#527565a8" : index === 2 ? "#335a50" : ink, profile ? "#789880c8" : "#52786a");
     }
   }
   const value = {ground, top};
@@ -400,49 +426,39 @@ function settlementRows(plots, width) {
     const first = row[0];
     const last = row.at(-1);
     return {
-      row, first, last, index: 0,
+      row,
+      left: first.x - first.scale * 128,
+      right: last.x + last.scale * 128,
       visibility: clamp((first.clip?.[1] ?? width) / (width * .24), 0, 1),
     };
   });
 }
 
-function drawSettlementGround(ctx, plots, offset, width, height, lift, shoulder) {
-  if (!plots.length) return;
+function settlementElevation(plots, offset, width, height, lift, shoulder) {
   const rows = settlementRows(plots, width);
-  for (let worldX = floorTo(offset, step); worldX < offset + width; worldX += step) {
+  return worldX => {
     const x = worldX - offset;
-    const native = relief(worldX, terrain[2], 2, height, lift) + step;
-    const roll = Math.sin(worldX / 157) * 11 + Math.sin(worldX / 58) * 4;
+    const native = relief(worldX, terrain[2], 2, height, lift);
+    const roll = Math.sin(worldX / 157) * 13 + Math.sin(worldX / 62) * 5 +
+      (hash(Math.floor(worldX / (step * 3)), 0, 40) - .5) * step;
     let crest = native;
-    for (const field of rows) {
-      const {row, first, last, visibility} = field;
-      const left = first.x - first.scale * 128;
-      const right = last.x + last.scale * 128;
+    for (const {row, left, right, visibility} of rows) {
       const outside = Math.max(left - x, x - right, 0);
       if (outside >= shoulder || visibility === 0) continue;
-      while (field.index + 1 < row.length && x >= row[field.index + 1].x) field.index++;
-      const from = row[field.index];
-      const to = row[field.index + 1] ?? from;
+      let index = 0;
+      while (index + 1 < row.length && x >= row[index + 1].x) index++;
+      const from = row[index];
+      const to = row[index + 1] ?? from;
       const fraction = to === from ? 0 : clamp((x - from.x) / (to.x - from.x), 0, 1);
-      const grade = from.y + (to.y - from.y) * fraction - 10 * from.scale - step;
+      const foot = from.y + (to.y - from.y) * fraction;
+      const grade = foot - 12 * from.scale - step;
       const weight = (1 - outside / shoulder) * visibility;
       const blend = weight * weight * (3 - 2 * weight);
-      crest = Math.min(crest, native + (Math.max(height * .28, grade + roll) - native) * blend);
+      const planted = Math.max(height * .28, Math.min(foot - step * .5, grade + roll));
+      crest = Math.min(crest, native + (planted - native) * blend);
     }
-    if (native - crest < step) continue;
-    const y = floorTo(crest, step);
-    const tint = colorBetween("#a5b5a4", "#b8c3ae", .48 + Math.sin(worldX / 224) * .18);
-    // The soil continues below the native ridge, which covers its lower edge.
-    block(ctx, x, y + step, step, native - y + step, tint);
-    for (let row = y; row < native; row += step) {
-      const sample = hash(worldX / step, row / step, 126);
-      const density = row < y + 3 * step ? .48 : .73;
-      if (sample > density) {
-        glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, row,
-          sample > .90 ? "#617f6e" : "#8fa493");
-      }
-    }
-  }
+    return floorTo(crest, step);
+  };
 }
 
 function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, path, home, routeAnchor, sites, story) {
@@ -519,11 +535,12 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
       const first = Math.floor(offset / tileWidth);
       const end = Math.ceil((offset + width) / tileWidth);
       const lift = elevations[index] + (connectedFrame && index === 2 ? height * .048 : 0);
-      if (index === 2 && connectedRoute) {
-        drawSettlementGround(ctx, buildings, offset, width, height, lift, settlementReach);
-      }
+      const elevation = index === 2 && connectedRoute
+        ? settlementElevation(buildings, offset, width, height, lift, settlementReach) : null;
       for (let tile = first; tile < end; tile++) {
-        const {ground, top} = tileFor(cut, index, tile, height, lift, tileLimit);
+        const profile = elevation && Array.from({length: (tileWidth + 2 * tileMargin) / step + 1},
+          (_, i) => elevation(tile * tileWidth - tileMargin + i * step));
+        const {ground, top} = tileFor(cut, index, tile, height, lift, tileLimit, profile);
         ctx.drawImage(ground, tile * tileWidth - offset, top);
       }
       if (index !== 2) return;
@@ -546,7 +563,7 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         if (opacity > 0) site(ctx, current, x, ground, size, time, opacity);
       }
     });
-    if (home || !connectedRoute) sites?.paintGround(ctx, buildings, groundOffset, !home);
+    if (!connectedRoute) sites?.paintGround(ctx, buildings, groundOffset);
     const atmosphere = mist || (storyPan && valleyMist);
     if (atmosphere) {
       travelers(ctx, time, world, view, width, height);
