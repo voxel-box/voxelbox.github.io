@@ -25,7 +25,7 @@ if (sculpture && canvas && replay) {
           if (ring || inner || bridge) {
             frames.push({
               point: [x, y, z],
-              tint: inner ? 'ember' : x + z < -2 && hash < .56 ? 'lilac' : 'copper',
+              tint: inner ? 'ember' : (x + z < -2 && hash < .56) ? 'lilac' : 'copper',
               mote: false,
               hash
             });
