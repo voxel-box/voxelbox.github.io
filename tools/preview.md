@@ -41,6 +41,7 @@ npx --yes --package @playwright/cli@0.1.25 playwright-cli -s=structured-intake c
 Add `--mobile` to the `open` command to repeat the same cases with touch
 emulation. The check exercises Business Launch with **As soon as practical**,
 the direct automation link with selected fields, and an automation enquiry
-with blank optional fields. It blocks requests outside loopback and intercepts
-each lead POST inside the browser using a fixture address under
-`example.invalid`.
+with blank optional fields. It also checks that a multibyte brief at the
+receiver's 10,000-byte limit still sends in one request with its original
+message. It blocks requests outside loopback and intercepts each lead POST
+inside the browser using a fixture address under `example.invalid`.
