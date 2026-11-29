@@ -3,7 +3,7 @@ const scenes = {
   work: ".landmark-opening, .landmark-index, .landmark-tail, .contact-band",
   games: ".landmark-opening, .landmark-index, .landmark-tail, .contact-band",
   servers: ".gp-intro, .server-roster",
-  "case-studies": ".page-hero, #studies",
+  "case-studies": ".page-hero, #case-studies",
 };
 const homeChapters = ["intro", "work", "systems", "worlds", "community", "lab", "contact"];
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
