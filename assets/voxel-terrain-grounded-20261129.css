@@ -68,6 +68,146 @@ body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-
   border: 0;
 }
 
+/* The featured building and its neighboring projects share one terrain stop. */
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] > .gh-feature {
+  width: min(90%, 112rem);
+  margin-inline: auto;
+  padding-block-start: clamp(12px, 5svh, 64px);
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-panel[data-world-building] {
+  --building-slot: clamp(174px, 26svh, 274px);
+  align-items: end;
+  column-gap: clamp(10px, 1.25vw, 24px);
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-shot > .world-building-site {
+  --world-building-fill: .94;
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-caption {
+  min-inline-size: 0;
+  padding-inline: .2rem;
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-shot:has(.gh-prism-gameplay:not([hidden])) {
+  min-block-size: 0;
+  aspect-ratio: 16 / 9;
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-small-spread {
+  --building-slot: clamp(128px, 20svh, 204px);
+  --world-track-card: calc((100% - 2 * var(--world-track-gap, 16px)) / 3);
+  margin-block-start: clamp(15px, 2.5svh, 30px);
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-small-spread .gh-project-info {
+  padding: .55rem .25rem .25rem;
+}
+
+body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-small-spread .gh-project-info h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .21em;
+  text-decoration-color: #2164518f;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1120px) {
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] > .gh-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(26px, 4vw, 82px);
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-project-prism {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .world-track-controls {
+    grid-area: 1 / 2;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-small-spread {
+    grid-area: 2 / 2;
+    margin-block-start: 0;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-small-spread .gh-project-info h3 {
+    font-size: clamp(1.25rem, 1.65vw, 1.95rem);
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] > .gh-feature {
+    padding-block-start: .25rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-section-line {
+    width: 100%;
+    gap: 0 .65rem;
+    padding: 0 .2rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-tabs {
+    margin-block: .2rem .33rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-panel[data-world-building] {
+    --building-slot: clamp(118px, 38vw, 170px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-panel:has(.gh-prism-gameplay:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-caption {
+    align-self: center;
+    padding: .22rem 0;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-caption h3 {
+    overflow-wrap: anywhere;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-category {
+    font-size: .7rem;
+    letter-spacing: .075em;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-links {
+    gap: 0 .7rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-prism-shot > .gh-prism-watch:not([hidden]) {
+    justify-self: center;
+    margin-inline: 0;
+    padding-inline: .45rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-feature .gh-small-spread {
+    --world-track-card: min(82%, 23rem);
+    margin-block-start: .35rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-small-spread > .gh-project[data-world-building] {
+    --building-slot: clamp(118px, 33vw, 151px);
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-small-spread .gh-project-info {
+    padding-block-start: .32rem;
+  }
+
+  body[data-world-buildings] main.landscape-home [data-world-story] [data-world-story-step] .gh-small-spread .gh-project-info p {
+    margin-block-start: .32rem;
+    font-size: .9375rem;
+    line-height: 1.42;
+  }
+}
+
 /* The Systems archive, studio, and demo pipeline sit on the same path. */
 body[data-world-buildings] .landscape-home [data-world-story] [data-world-story-step] .gh-band {
   --systems-site: clamp(124px, 23svh, 218px);

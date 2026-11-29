@@ -1,6 +1,6 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=story1";
-import {mountWorldStory} from "./voxel-terrain-story-20261129.js";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=baked1";
+import {mountWorldStory} from "./voxel-terrain-story-20261129.js?v=baked1";
 
 const ink = "#152327";
 const mint = "#8cdec3";
@@ -129,6 +129,12 @@ function relief(worldX, layer, index, height, lift = 0) {
   return floorTo(y - lift, step);
 }
 
+function terrainTint(layer, index, worldX) {
+  const region = worldX / (mapWidth * 1.35) + index * .38;
+  const shade = Math.max(0, Math.sin(region * 1.33 + index)) * (index < 2 ? .22 : .2);
+  return colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
+}
+
 function tileFor(cache, index, tile, height, lift, limit) {
   const key = `${index}:${tile}`;
   if (cache.has(key)) {
@@ -150,9 +156,7 @@ function tileFor(cache, index, tile, height, lift, limit) {
   for (let col = 0; col < tileWidth; col += step) {
     const worldX = start + col;
     const y = relief(worldX, layer, index, height, lift);
-    const region = worldX / (mapWidth * 1.35) + index * .38;
-    const shade = Math.max(0, Math.sin(region * 1.33 + index)) * (index < 2 ? .22 : .2);
-    const tint = colorBetween(layer.base, index < 2 ? "#d3d9ce" : "#789385", shade);
+    const tint = terrainTint(layer, index, worldX);
     const treeBand = index === 0 ? 20 : step;
     block(ctx, col, y + treeBand, step, height - y + step, tint);
     for (let row = y - step; row < Math.min(height + step, y + layer.band); row += step) {
@@ -388,6 +392,35 @@ function dispatch(ctx, time, camera, view, width, height) {
   ctx.globalAlpha = 1;
 }
 
+function buildSlopes(ctx, plots, offset, width, height, lift) {
+  const layer = terrain[2];
+  const slopes = plots.filter(plot => plot.step).map(plot => ({
+    x: plot.x,
+    y: Math.max(height * .35, plot.y + 28 * plot.scale),
+    crest: 76 * plot.scale,
+    shoulder: 310 * plot.scale,
+  }));
+  if (!slopes.length) return;
+  for (let worldX = floorTo(offset, step); worldX < offset + width; worldX += step) {
+    const x = worldX - offset;
+    const ground = relief(worldX, layer, 2, height, lift);
+    let y = ground;
+    for (const slope of slopes) {
+      const distance = Math.abs(x - slope.x);
+      if (distance >= slope.shoulder || slope.y >= ground) continue;
+      const rise = clamp((slope.shoulder - distance) / (slope.shoulder - slope.crest), 0, 1);
+      y = Math.min(y, ground - (ground - slope.y) * rise * rise * (3 - 2 * rise));
+    }
+    if (ground - y < step) continue;
+    y = floorTo(y, step);
+    block(ctx, x, y + step, step, ground - y, terrainTint(layer, 2, worldX));
+    for (let row = y; row < ground + step; row += step) {
+      const sample = hash(worldX / step, row / step, 126);
+      if (sample > .32) glyph(ctx, ".:+/×="[Math.floor(sample * 29) % 6], x, row, sample > .83 ? "#aec4aa" : "#4a7062");
+    }
+  }
+}
+
 function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, home, routeAnchor, sites, story) {
   const compact = viewportWidth <= 650;
   const panoramic = viewportWidth >= 1700 && viewportWidth >= viewportHeight * 2;
@@ -421,16 +454,17 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     valleyMist.addColorStop(0, "#eae9da00");
     valleyMist.addColorStop(.42, "#eae9da22");
     valleyMist.addColorStop(.63, "#eae9da9c");
-    valleyMist.addColorStop(.83, "#eae9dab7");
-    valleyMist.addColorStop(1, "#eae9da50");
+    valleyMist.addColorStop(.83, "#eae9da97");
+    valleyMist.addColorStop(1, "#eae9da29");
   }
 
   return (progress, time, moving, scroll = scrollY) => {
     const storyFrame = story?.render(scroll);
     const trackTravel = sites?.trackTravel(scroll, viewportHeight, storyFrame) ?? 0;
-    const storyPan = storyFrame?.entered;
+    const homeStory = home && storyFrame;
+    const storyPan = homeStory || storyFrame?.entered;
     const groundTravel = trackTravel + (storyPan ? storyFrame.x : 0);
-    const base = storyPan ? (home ? 1 : routeAnchor) : progress;
+    const base = storyPan ? routeAnchor : progress;
     const world = base * chapterStride + groundTravel * width / (viewportWidth * terrain[2].speed);
     const chapter = Math.floor(progress);
     const transition = progress - chapter;
@@ -440,7 +474,8 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     ctx.textBaseline = "top";
     block(ctx, 0, 0, width, height, colorBetween(skies[chapter], skies[Math.min(chapter + 1, skies.length - 1)], transition));
     cloudsInView(ctx, sky, time, world, view, width, height, compact);
-    crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view), Math.round(height * (compact ? .54 : .25)));
+    crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view),
+      Math.round(height * (compact ? .54 : homeStory ? .132 : .25)));
     dispatch(ctx, time, world, view, width, height);
     const groundOffset = Math.round(world * terrain[2].speed + view);
     const buildings = sites?.project({
@@ -456,7 +491,9 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
         const {ground, top} = tileFor(cut, index, tile, height, elevations[index], tileLimit);
         ctx.drawImage(ground, tile * tileWidth - offset, top);
       }
-      if (index !== 2 || storyPan) return;
+      if (index !== 2) return;
+      if (homeStory) buildSlopes(ctx, buildings, groundOffset, width, height, elevations[2]);
+      if (storyPan) return;
       for (let current = 0; current <= lastChapter; current++) {
         const x = current * chapterStride + landmarkOrigin - world - view;
         if (x < -220 || x > width + 220) continue;
@@ -479,10 +516,19 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     const atmosphere = mist || (storyPan && valleyMist);
     if (atmosphere) {
       travelers(ctx, time, world, view, width, height);
-      const reveal = home ? clamp((scroll - viewportHeight * .06) / (viewportHeight * .40), 0, 1) : 1;
+      const reveal = homeStory ? clamp(storyFrame.x / (storyFrame.width * .34), 0, 1)
+        : home ? clamp((scroll - viewportHeight * .06) / (viewportHeight * .40), 0, 1) : 1;
       ctx.globalAlpha = reveal * reveal * (3 - 2 * reveal);
       block(ctx, 0, 0, width, height, atmosphere);
       ctx.globalAlpha = 1;
+    }
+    if (homeStory) {
+      const projection = viewportWidth / width;
+      const x = width * focus - storyFrame.x / projection;
+      if (x >= -215 * size && x <= width + 215 * size) {
+        const y = height * (compact ? .75 : .798) - elevations[2] + storyFrame.pinTop / projection;
+        site(ctx, 0, x, y, size, time, 1);
+      }
     }
     sites?.paintBuildings(ctx, buildings, time);
     if (!atmosphere) travelers(ctx, time, world, view, width, height);

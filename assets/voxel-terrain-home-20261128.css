@@ -1,6 +1,4 @@
 /* The full homepage scrolls through one persistent terrain. */
-html:has(body[data-route="home"]) { scroll-padding-top: 70px; }
-
 .landscape-home {
   --home-night: #111c20;
   --home-panel: #19282b;
@@ -15,6 +13,7 @@ html:has(body[data-route="home"]) { scroll-padding-top: 70px; }
   --home-faded: #c4d2c6;
   --home-edge: #a1aa9b;
   --home-gutter: max(5%, calc((100% - 1440px) / 2));
+  --home-header-height: var(--wide-header-height, 74px);
   --home-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --chapter-space: clamp(48px, 13svh, 132px);
   --reading-fade-inline: min(4vw, 3rem);
@@ -63,7 +62,7 @@ html:has(body[data-route="home"]) { scroll-padding-top: 70px; }
 .gh-intro {
   display: grid;
   align-items: start;
-  min-height: max(570px, calc(100svh - 134px));
+  min-height: max(570px, calc(100svh - var(--home-header-height)));
   padding-block: clamp(44px, 10.1svh, 112px) 32px;
 }
 .gh-opening { display: block; }
@@ -120,54 +119,46 @@ body[data-flagship="home"] .gh-intro h1 em { color: var(--home-green); font-styl
 .gh-button:hover, .gh-text:hover { background: var(--home-mint); color: var(--home-ink); border-color: var(--home-green); }
 
 .landscape-home :is(a, button, [tabindex="0"]):focus-visible { outline: 2px solid var(--home-green); outline-offset: 4px; }
-.landscape-home :is(.gh-prism-panel, .journey-tools, .gh-worlds) :is(a, button):focus-visible,
+.landscape-home :is(.gh-prism-panel, .gh-worlds) :is(a, button):focus-visible,
 .landscape-home .gh-prism-panel:focus-visible { outline-color: var(--home-amber); }
 .gh-prism-panel:focus-visible { outline-offset: -4px !important; }
+.landscape-home [data-landscape-chapter][tabindex="-1"]:focus-visible { outline: none; }
+.landscape-home [data-landscape-chapter][tabindex="-1"]:focus-visible :is(h1, h2) {
+  outline: 2px solid var(--home-green);
+  outline-offset: 4px;
+}
 
-/* Chapter controls stay together when they pin to the top. */
-.journey-tools {
-  --control-edge: #4b6159;
-  position: sticky;
-  z-index: 4;
-  inset-block-start: 0;
+/* Homepage navigation and motion settings are part of the Site Index. */
+.site-menu .home-chapter-index {
   display: flex;
-  align-items: stretch;
-  width: max-content;
-  max-width: min(90%, 92rem);
-  margin-inline: auto;
-  border: 1px solid var(--control-edge);
-  background: var(--home-night);
-  color: var(--home-faded);
-}
-.gh-jump-wrap { min-width: 0; }
-.gh-section-nav {
-  display: flex;
-  gap: 0;
-  width: auto;
-  margin: 0;
-}
-.gh-section-nav a, .gh-motion.journey-motion {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 48px;
-  padding: 7px clamp(9px, 1.38vw, 23px);
-  border: 0;
-  border-inline-end: 1px solid var(--control-edge);
-  color: var(--home-faded);
-  font: 700 .875rem/1.22 var(--home-mono);
+  column-gap: clamp(12px, 2vw, 25px);
+  padding-block: 5px;
+  border-top: 1px solid var(--terrain-line);
 }
-.gh-section-nav a { position: relative; white-space: nowrap; }
-.gh-motion.journey-motion { color: var(--home-amber); white-space: nowrap; border-inline-end: 0; background: transparent; }
-.gh-motion[hidden] { display: none; }
-.gh-section-nav a:hover, .gh-section-nav a[aria-current="location"], .gh-motion.journey-motion:hover { color: var(--home-mint); background: var(--home-panel); }
-.gh-section-nav a[aria-current="location"]::before {
-  position: absolute;
-  content: "";
-  height: 3px;
-  inset: auto 0 0;
-  background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 8px);
+.site-menu .home-chapter-index > span { color: var(--terrain-mint); }
+.site-menu .home-chapter-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
 }
-.journey-tools :is(a, button):focus-visible { outline-offset: -4px; }
+.site-menu .home-chapter-index a[aria-current="location"] {
+  color: var(--terrain-mint);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.site-menu .home-motion-toggle {
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--terrain-line);
+  color: var(--terrain-text);
+  background: transparent;
+  font: 700 .8125rem/1.25 var(--terrain-mono);
+}
+.site-menu .home-motion-toggle:hover { color: var(--terrain-mint); border-color: var(--terrain-mint); }
 
 /* Reading areas sit in quiet patches of the landscape and feather out to the terrain. */
 .gh-feature, .gh-band, .gh-worlds, .gh-servers, .gh-lab, .gh-next { margin-block-start: var(--chapter-space); }
@@ -465,10 +456,6 @@ body[data-route="home"] .site-footer::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-site-motion] .gh-section-nav a[aria-current="location"]::before {
-    transform-origin: left;
-    animation: journey-signal .32s steps(7, end) both;
-  }
   [data-site-motion] .gh-project-prism[data-prism-engaged] .gh-prism-panel:not([hidden]) img { animation: journey-project .32s steps(6, end) both; }
   [data-site-motion] .gh-lab[data-home-active] .gh-lab-track span {
     transform-origin: left;
@@ -476,7 +463,6 @@ body[data-route="home"] .site-footer::before {
   }
 }
 
-@keyframes journey-signal { from { scale: .12 1; } to { scale: 1 1; } }
 @keyframes journey-project { from { translate: 5px 0; } to { translate: 0 0; } }
 @keyframes journey-reading { from { scale: .54 1; } to { scale: 1 1; } }
 
@@ -486,15 +472,13 @@ body[data-route="home"] .site-footer::before {
 }
 
 @media (max-width: 800px) {
-  html:has(body[data-route="home"]) { scroll-padding-top: 108px; }
-  .journey-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: min(90%, 38rem); }
-  .gh-section-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .gh-section-nav a { grid-column: span 2; min-height: 44px; padding-inline: 9px; white-space: normal; }
-  .gh-section-nav a:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--control-edge); }
-  .gh-motion.journey-motion { justify-content: center; white-space: normal; max-width: 7.2rem; }
-  .gh-intro { min-height: max(570px, calc(100svh - 94px)); padding-top: clamp(32px, 6svh, 60px); }
+  .gh-intro { padding-top: clamp(32px, 6svh, 60px); }
   .gh-intro-copy { max-width: min(80vw, 32rem); }
   .gh-intro h1 { font-size: clamp(3.25rem, 10vw, 6rem); }
+}
+
+@media (max-width: 760px) {
+  .landscape-home { --home-header-height: 95px; }
 }
 
 @media (max-width: 650px) {
@@ -541,10 +525,6 @@ body[data-route="home"] .site-footer::before {
 }
 
 @media (max-width: 450px) {
-  html:has(body[data-route="home"]) { scroll-padding-top: 116px; }
-  .journey-tools { max-width: 100%; width: 100%; }
-  .gh-section-nav a, .gh-motion.journey-motion { font-size: .8125rem; padding-inline: 7px; }
-  .gh-motion.journey-motion { max-width: 5.25rem; }
   .gh-index { grid-template-columns: minmax(0, 1fr); }
   .gh-index a, .gh-index a + a { padding-inline: 0; }
   .gh-index a + a { border-inline-start: 0; border-top: 1px solid var(--home-edge); }
@@ -563,7 +543,7 @@ body[data-route="home"] .site-footer::before {
   .landscape-backdrop { bottom: auto; height: 100%; height: 100lvh; }
   .landscape-home { --chapter-space: clamp(44px, 8svh, 74px); }
   .gh-intro {
-    min-height: max(465px, calc(100svh - 160px));
+    min-height: max(465px, calc(100svh - var(--home-header-height)));
     padding-top: clamp(24px, 4.5svh, 44px);
   }
   .gh-intro-copy > p:not(.gh-kicker) { margin-top: .9rem; }
@@ -574,18 +554,12 @@ body[data-route="home"] .site-footer::before {
   }
 }
 
-@media (max-width: 540px) and (scripting: none) {
-  .gh-intro { min-height: max(465px, calc(100svh - 190px)); }
+@media (max-width: 540px) and (scripting: enabled) {
+  .landscape-home { --home-header-height: 62px; }
 }
 
 @media (max-width: 350px) {
   .gh-intro h1 { font-size: 2.86rem; }
-  .gh-section-nav { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .gh-section-nav a { padding-inline: 6px; font-size: .78125rem; }
-  .gh-section-nav a:nth-child(1) { grid-column: span 3; }
-  .gh-section-nav a:nth-child(2) { grid-column: span 5; }
-  .gh-section-nav a:nth-child(3) { grid-column: span 4; }
-  .gh-section-nav a:nth-child(n+4) { grid-column: span 6; }
   .gh-project { grid-template-columns: minmax(0, 1fr); }
 }
 

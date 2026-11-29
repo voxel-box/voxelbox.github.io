@@ -24,7 +24,7 @@
 
   .landscape-home { --home-gutter: var(--wide-gutter); }
   .landscape-home .gh-intro {
-    min-height: max(29rem, calc(100svh - var(--wide-header-height) - 64px));
+    min-height: max(29rem, calc(100svh - var(--wide-header-height)));
     padding-block-start: clamp(54px, 8.4svh, 132px);
   }
   .landscape-home .gh-opening { width: var(--wide-rail); }
@@ -45,7 +45,6 @@
   .landscape-home .gh-intro h1 { font-size: clamp(6.15rem, 14svh, 10rem); }
   .landscape-home .gh-intro-copy > p:not(.gh-kicker) { max-width: 42ch; font-size: clamp(1.125rem, 1.95svh, 1.5rem); }
   .landscape-home .gh-intro .gh-actions :is(a, button) { min-height: 49px; font-size: clamp(.9375rem, 1.45svh, 1.125rem); }
-  .landscape-home .journey-tools :is(a, button) { min-height: 52px; font-size: .9375rem; }
   .landscape-home .gh-feature { width: min(70vw, clamp(70rem, 54vw, 88rem)); }
   .landscape-home :is(.gh-servers, .gh-worlds) { width: min(67vw, clamp(64rem, 46vw, 82rem)); }
   .landscape-home :is(.gh-band, .gh-lab) .gh-split { width: min(62vw, clamp(57rem, 37vw, 76rem)); }

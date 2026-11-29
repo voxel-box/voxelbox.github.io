@@ -135,7 +135,6 @@ function makeDestination(root, item, selector, kind, interior) {
 export function mountBuildingSites(canvas, progressAt, invalidate) {
   const main = document.querySelector("main");
   if (!main) return null;
-  const navigation = main.querySelector(".journey-tools");
   const overlay = document.createElement("div");
   overlay.className = "world-building-hits";
   overlay.setAttribute("aria-hidden", "true");
@@ -177,7 +176,6 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
   if ("ResizeObserver" in window) {
     const sizes = new ResizeObserver(refreshLayout);
     sizes.observe(main);
-    if (navigation) sizes.observe(navigation);
     for (const {slot} of sites) sizes.observe(slot);
   }
   document.fonts?.ready.then(refreshLayout);
@@ -186,9 +184,6 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     const viewport = canvas.getBoundingClientRect();
     const projection = viewport.width / width;
     if (!projection) return null;
-    const nav = navigation?.getBoundingClientRect();
-    const navStart = nav ? navigation.previousElementSibling.getBoundingClientRect().bottom + scroll : Infinity;
-    const navEnd = nav ? navigation.parentElement.getBoundingClientRect().bottom + scroll : 0;
     const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     function contentBounds(element, track) {
       const {left, right, top, bottom, width, height} = element.getBoundingClientRect();
@@ -224,7 +219,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       site.hit.style.width = `${bounds.width * size}px`;
       site.hit.style.height = `${bounds.height * size}px`;
     }
-    return {projection, viewport, navStart, navHeight: nav?.height ?? 0, navEnd, reading, controls, trackBounds, plots, inStory: !!storyFrame};
+    return {projection, viewport, reading, controls, trackBounds, plots, inStory: !!storyFrame};
   }
 
   function trackTravel(scroll, height, storyFrame) {
@@ -232,7 +227,9 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     if (!bounds || (bounds.step && !storyFrame)) return 0;
     const box = screenBox(bounds, scroll, storyFrame);
     const visibleHeight = Math.min(height, box.bottom) - Math.max(0, box.top);
-    return activeTrack.scrollLeft * smooth(visibleHeight / 74);
+    const viewport = layout.viewport;
+    const visibleWidth = Math.min(viewport.right, box.right) - Math.max(viewport.left, box.left);
+    return activeTrack.scrollLeft * smooth(visibleHeight / 74) * smooth(visibleWidth / Math.min(150, bounds.width));
   }
 
   function project({cameraOffset, stride, view, width, height, speed, relief, moving, scroll, story, storyFrame}) {
@@ -244,9 +241,8 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     if (layout && layout.inStory !== !!storyFrame) layout = undefined;
     layout ??= measure({stride, view, width, height, speed, relief, scroll, story, storyFrame});
     if (!layout) return [];
-    const {projection, viewport, navStart, navHeight, navEnd, reading, controls, trackBounds, plots} = layout;
+    const {projection, viewport, reading, controls, trackBounds, plots} = layout;
     const trackOffsets = new Map(tracks.map(track => [track, track.scrollLeft]));
-    const covered = scroll >= navStart ? Math.min(navHeight, navEnd - scroll) : 0;
     const visible = [];
     const displayed = new Set();
     for (const {site, step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds} of plots) {
@@ -269,11 +265,12 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const right = left + bounds.width * size;
       const visibleLeft = Math.max(rail?.left ?? viewport.left, viewport.left);
       const visibleRight = Math.min(rail?.right ?? viewport.right, viewport.right);
-      const visibleTop = Math.max(step ? storyFrame.pinTop : viewport.top, viewport.top, covered);
+      const visibleTop = Math.max(step ? storyFrame.pinTop : viewport.top, viewport.top);
       const visibleBottom = Math.min(step ? storyFrame.pinTop + storyFrame.height : viewport.bottom, viewport.bottom);
       if (visibleRight <= visibleLeft || visibleBottom <= visibleTop ||
           hitBottom < visibleTop - 135 * size || hitTop > visibleBottom + 16) continue;
-      if (right < visibleLeft - 60 || left > visibleRight + 60) continue;
+      const shoulder = step ? Math.max(60, 230 * size) : 60;
+      if (right < visibleLeft - shoulder || left > visibleRight + shoulder) continue;
       const shape = {left, right, top: hitTop, bottom: hitBottom};
       const text = worldAnchored ? reading.reduce((covered, region) => Math.max(covered, overlap(shape, region, scroll, trackOffsets, storyFrame)), 0) : 0;
       const opacity = worldAnchored ? smooth((far - distance) / (far - near)) * (1 - .65 * smooth(text / 30)) : 1;

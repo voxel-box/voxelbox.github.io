@@ -12,7 +12,7 @@
 
 [data-world-story-pin] {
   position: sticky;
-  inset-block-start: var(--world-story-top, 0px);
+  inset-block-start: 0;
   block-size: var(--world-story-height, auto);
   min-inline-size: 0;
   overflow: hidden;
@@ -42,6 +42,12 @@
 
 .landscape-home [data-world-story-step] > :is(.gh-feature, .gh-band, .gh-worlds, .gh-servers, .gh-lab, .gh-next) {
   margin-block: 0;
+}
+
+.landscape-home [data-world-story-step]:has(> .gh-intro) { padding-block: 0; }
+
+.landscape-home [data-world-story-step] > .gh-intro {
+  min-block-size: var(--world-story-height, 100svh);
 }
 
 @media (max-width: 760px), (max-height: 710px) {

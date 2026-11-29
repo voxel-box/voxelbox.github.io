@@ -366,7 +366,9 @@ def shared_shell() -> tuple[str, str]:
         raise ValueError("The homepage header, site menu, or footer was not found.")
     if "/cdn-cgi/" in header.group() or "/cdn-cgi/" in footer.group():
         raise ValueError("Use the checked-in homepage shell before Cloudflare rewrites it.")
-    return header.group(), footer.group()
+    shared_header = re.sub(r'\s*<nav class="home-chapter-index"(?:\s[^>]*)?>.*?</nav>\s*',
+                           "", header.group(), flags=re.S)
+    return shared_header, footer.group()
 
 
 def head(title, description, route):
@@ -402,11 +404,11 @@ def head(title, description, route):
   <link rel="stylesheet" href="/assets/voxel-world-pages-20261129.css?v=panorama1">
   <link rel="stylesheet" href="/assets/voxel-landmarks-20261129.css">
   <link rel="stylesheet" href="/assets/voxel-terrain-building-links-20261129.css?v=story1">
-  <link rel="stylesheet" href="/assets/voxel-terrain-ultrawide-20261129.css">
+  <link rel="stylesheet" href="/assets/voxel-terrain-ultrawide-20261129.css?v=baked1">
   <link rel="stylesheet" href="/assets/voxel-terrain-tracks-20261129.css">
-  <link rel="stylesheet" href="/assets/voxel-terrain-chapters-20261129.css">
-  <link rel="stylesheet" href="/assets/voxel-terrain-grounded-20261129.css">
-  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=story1"></script>
+  <link rel="stylesheet" href="/assets/voxel-terrain-chapters-20261129.css?v=baked1">
+  <link rel="stylesheet" href="/assets/voxel-terrain-grounded-20261129.css?v=baked1">
+  <script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=baked1"></script>
 </head>
 """
 

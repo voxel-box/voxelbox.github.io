@@ -1,5 +1,6 @@
 const home = document.querySelector(".glass-home");
-const button = home?.querySelector(".gh-motion");
+const siteMenu = document.getElementById("site-menu");
+const button = siteMenu?.querySelector(".home-motion-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const storageKey = "voxelbox-glass-motion";
 const prism = home?.querySelector("[data-project-prism]");
@@ -109,9 +110,8 @@ function setupPrism() {
 }
 
 function trackChapters() {
-  const nav = home.querySelector(".gh-jump-wrap");
+  const nav = siteMenu?.querySelector(".home-chapter-index");
   if (!nav) return;
-  const toolbar = nav.closest(".journey-tools") ?? nav;
 
   const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map(link => [link.hash.slice(1), link]));
   const chapters = [...home.querySelectorAll("[data-landscape-chapter]")].map(section => ({
@@ -127,7 +127,7 @@ function trackChapters() {
       current = undefined;
       return;
     }
-    const guide = Math.max(toolbar.offsetHeight + 12, innerHeight * .24);
+    const guide = innerHeight * .24;
     const chapter = chapters.findLast(({section}) => section.getBoundingClientRect().top <= guide);
     if (chapter === current) return;
     current?.link?.removeAttribute("aria-current");
