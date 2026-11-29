@@ -41,7 +41,7 @@
       });
     }).catch(function (error) {
       status.className = "form-status err";
-      status.textContent = errorText(error && error.status ? error.status : 0);
+      status.textContent = errorText(error && error.status ? error.status : 'unknown');
     }).then(function () {
       button.disabled = false;
     });
