@@ -56,7 +56,7 @@ body:not([data-page="home"]) :is(.top .btn--primary,.site-header .nav-cta):hover
 body:not([data-page="home"]) .btn--ghost { border-color:#829d8b; }
 
 /* Each chapter opens onto the same strange horizon as the homepage. */
-body:not([data-page="home"]) :is(.page-hero,.banner) {
+body:not([data-page="home"]) :is(.page-hero,.banner) { background:var(--w-paper); color:var(--w-night); border-radius:3px; font-weight:500; letter-spacing:.005em; }
   --ink:var(--w-paper); --muted:#b9cdc1; --line:#a2ffe038; --line-2:#a2ffe061;
   background:radial-gradient(ellipse at 95% 95%,#19453e 0%,transparent 52%),var(--w-night)!important;
   color:var(--w-paper); border-bottom:1px solid var(--w-night);
