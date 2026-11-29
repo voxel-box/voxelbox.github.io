@@ -6,6 +6,7 @@ const mint = "#8cdec3";
 const amber = "#f5aa72";
 const cell = 9;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const mounted = new WeakSet();
 
 function noise(x, y, seed) {
   const mixed = Math.imul(x + seed, 374761393) + Math.imul(y - seed, 668265263);
@@ -57,18 +58,27 @@ function moon(ctx, x, y) {
   }
 }
 
-function cloud(ctx, centerX, centerY, width, seed) {
+function makeCloud(centerX, centerY, width, seed, speed, travel) {
   const marks = ".·-~:='";
+  const texture = [];
   for (let x = -width; x <= width; x += cell) {
     for (let y = -30; y <= 18; y += cell) {
       const swell = (x / width) ** 2 + (y / (y < 0 ? 30 : 19)) ** 2;
       const shade = noise(x, y, seed);
       if (swell + shade * .85 > 1.1 || shade < .15) continue;
-      glyph(ctx, marks[Math.floor(shade * 100) % marks.length], centerX + x, centerY + y,
-        y > 0 ? "#7f8c85" : "#a5aaa0");
+      texture.push({x: centerX + x, y: centerY + y, mark: marks[Math.floor(shade * 100) % marks.length],
+        color: y > 0 ? "#76867d" : "#989f94"});
     }
   }
+  return {texture, speed, travel};
 }
+
+const clouds = [
+  makeCloud(113, 157, 104, 81, .28, 48),
+  makeCloud(309, 98, 107, 65, -.24, 46),
+  makeCloud(705, 192, 148, 46, .22, 56),
+  makeCloud(911, 107, 121, 97, -.27, 44)
+];
 
 const terrainLayers = [
   {
@@ -191,10 +201,6 @@ function drawLandscape(ctx) {
   ctx.font = "600 12px ui-monospace, monospace";
   ctx.textBaseline = "top";
 
-  cloud(ctx, 113, 157, 104, 81);
-  cloud(ctx, 309, 98, 107, 65);
-  cloud(ctx, 705, 192, 148, 46);
-  cloud(ctx, 911, 107, 121, 97);
   moon(ctx, 761, 117);
 
   for (let i = 0; i < 69; i++) {
@@ -227,63 +233,168 @@ function drawLandscape(ctx) {
   }
 }
 
-const lights = [
-  {x: 217, y: 132, color: "#5e8074", timing: 0},
-  {x: 584, y: 115, color: "#658577", timing: 1.1},
-  {x: 834, y: 159, color: "#6b8579", timing: 1.9},
-  {x: 581, y: 213, color: amber, timing: .4},
-  {x: 657, y: 399, color: mint, timing: 2.7}
+const fireflies = [
+  {x: 150, y: 432, spread: 23, speed: .84, offset: 1.2},
+  {x: 226, y: 482, spread: 37, speed: .59, offset: 3.1},
+  {x: 309, y: 472, spread: 20, speed: .70, offset: 1.8},
+  {x: 702, y: 456, spread: 28, speed: .76, offset: 4.1},
+  {x: 774, y: 481, spread: 41, speed: .52, offset: 2.2},
+  {x: 865, y: 449, spread: 28, speed: .69, offset: 2.7}
 ];
 
-function mount(canvas) {
+function drawWorkshopActivity(ctx, time) {
+  for (let column = 0; column < 12; column++) {
+    const x = 552 + column * 5;
+    const y = 347 - column * 2;
+    ctx.globalAlpha = .17 + .6 * Math.max(0, Math.sin(time * 2.1 - column * .65));
+    ctx.fillStyle = column % 4 === 0 ? "#a8563d" : "#ffe1a2";
+    ctx.fillRect(x, y + 4, 5, 8);
+    ctx.fillRect(x, y + 19, 5, 6);
+  }
+
+  const ping = (time % 4) / 4;
+  const reach = 8 + Math.round(ping * 38);
+  ctx.globalAlpha = (1 - ping) * .76;
+  pixel(ctx, 579, 211, 6, amber);
+  glyph(ctx, "·", 580 - reach, 206 - reach / 2, "#925339");
+  glyph(ctx, "·", 580 + reach, 206 - reach / 2, "#925339");
+  glyph(ctx, "+", 578, 206 - reach, "#925339");
+
+  const travel = Math.sin(time * .52);
+  const x = Math.round(695 + travel * 39);
+  const y = Math.round(330 + travel * 13 + Math.sin(time * 1.9) * 7);
+  ctx.globalAlpha = .25;
+  ctx.fillStyle = ink;
+  ctx.fillRect(x - 8, 391 + Math.round(travel * 9), 17, 3);
+  ctx.globalAlpha = 1;
+  polygon(ctx, [[x - 12, y], [x, y - 6], [x + 12, y], [x, y + 6]], "#609d8a");
+  polygon(ctx, [[x - 12, y], [x, y + 6], [x, y + 18], [x - 12, y + 12]], "#2d5e53");
+  polygon(ctx, [[x, y + 6], [x + 12, y], [x + 12, y + 12], [x, y + 18]], ink);
+  pixel(ctx, x + 5, y + 7, 4, mint);
+  glyph(ctx, "·", x - 2, y + 16 + Math.round(time * 7) % 6, "#c17b4e");
+}
+
+function paintWorkshop(ctx, w, h) {
   const backdrop = document.createElement("canvas");
-  const ctx = canvas.getContext("2d", {alpha: false});
+  backdrop.width = w;
+  backdrop.height = h;
   const base = backdrop.getContext("2d", {alpha: false});
-  if (!ctx || !base) return;
+  const scale = Math.max(w / sceneWidth, h / sceneHeight);
+  const left = (w - sceneWidth * scale) / 2;
+  const top = (h - sceneHeight * scale) / 2;
+  base.setTransform(scale, 0, 0, scale, left, top);
+  drawLandscape(base);
 
-  let inView = false;
-  let timer = 0;
-  let scale = 1;
-  let left = 0;
-  let top = 0;
-
-  function paintLights(time) {
-    for (const light of lights) {
-      const x = Math.max(0, Math.floor((light.x - 7) * scale + left));
-      const y = Math.max(0, Math.floor((light.y - 7) * scale + top));
-      const size = Math.ceil(15 * scale + 1);
-      ctx.drawImage(backdrop, x, y, size, size, x, y, size, size);
-    }
+  return time => {
+    ctx.resetTransform();
+    ctx.drawImage(backdrop, 0, 0);
     ctx.setTransform(scale, 0, 0, scale, left, top);
-    for (const light of lights) {
-      ctx.globalAlpha = .55 + Math.sin(time + light.timing) * .35;
-      ctx.fillStyle = light.color;
-      ctx.fillRect(light.x - 4, light.y, 9, 1);
-      ctx.fillRect(light.x, light.y - 4, 1, 9);
-      ctx.fillRect(light.x - 1, light.y - 1, 3, 3);
+    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.textBaseline = "top";
+
+    for (const {texture, speed, travel} of clouds) {
+      const offset = Math.round(Math.sin(time * speed) * travel);
+      for (const dot of texture) glyph(ctx, dot.mark, dot.x + offset, dot.y, dot.color);
+    }
+    drawWorkshopActivity(ctx, time);
+
+    for (const {x, y, spread, speed, offset} of fireflies) {
+      const angle = time * speed + offset;
+      ctx.globalAlpha = .5 + Math.sin(angle * 1.7) * .36;
+      const xx = Math.round(x + Math.sin(angle) * spread);
+      const yy = Math.round(y + Math.cos(angle * 1.1) * 10);
+      glyph(ctx, offset > 3 ? "·" : "+", xx, yy, mint);
+    }
+    for (let index = 0; index < 13; index++) {
+      const phase = (time * (12 + index % 5) + index * 17) % 33;
+      const x = 9 + index * 13 + Math.round(phase);
+      const y = 469 - index * 4 + (index % 3) * 8;
+      ctx.globalAlpha = .45 * Math.sin(phase / 33 * Math.PI);
+      glyph(ctx, "=", x, y, mint);
     }
     ctx.globalAlpha = 1;
-    ctx.resetTransform();
-  }
+  };
+}
 
-  function allowed() {
-    return inView && !document.hidden && !reduced.matches && !document.body.hasAttribute("data-glass-paused");
-  }
+function ambientPainter(ctx, w, h, ratio, tone) {
+  const width = w / ratio;
+  const height = h / ratio;
+  const step = Math.min(11, Math.max(6, Math.round(width / 46)));
+  const color = tone === "light" ? "#224c40" : mint;
+  const marks = "·.:-+=×#/";
+  const columns = Math.ceil(width / step);
+  const rows = Math.ceil(height / step);
+
+  return time => {
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = `600 ${step}px ui-monospace, monospace`;
+    ctx.textBaseline = "top";
+    ctx.fillStyle = color;
+
+    for (let col = 0; col < columns; col++) {
+      const progress = col / columns;
+      const x = step * col;
+      const curve = Math.sin(progress * 10 - time * .5) * 1.7 + Math.sin(progress * 22 + time * .25);
+      const ridge = Math.round(rows * (.66 - progress * .28) + curve + noise(col, 0, 17) * 2);
+      for (let row = Math.max(0, ridge - 2); row < rows; row++) {
+        const texture = noise(col, row, 71);
+        const depth = row - ridge;
+        if (texture < .58 - progress * .31 || (depth < 0 && texture < .83)) continue;
+        const shade = Math.sin(col * .34 - row * .49 - time * 2.2);
+        ctx.globalAlpha = progress * (.31 + (depth < 2 ? .37 : .16) + shade * .15);
+        ctx.fillText(marks[Math.floor(texture * 100) % marks.length], x, row * step);
+      }
+    }
+
+    for (let i = 0; i < 14; i++) {
+      const progress = .35 + noise(i, 9, 74) * .65;
+      const x = progress * width + Math.sin(time * .44 + i) * step * 3;
+      const y = height * (.11 + noise(i, 8, 12) * .33) + Math.cos(time * .8 + i) * step;
+      ctx.globalAlpha = progress * (.38 + Math.sin(time + i) * .23);
+      ctx.fillText(i % 3 ? "·" : "+", Math.round(x), Math.round(y));
+    }
+    ctx.globalAlpha = 1;
+  };
+}
+
+function motionAllowed() {
+  if (document.hidden || reduced.matches || document.body.hasAttribute("data-glass-paused")) return false;
+  try { return localStorage.getItem("voxelbox-glass-motion") !== "paused"; }
+  catch { return true; }
+}
+
+function mount(canvas, painter, interval, alpha) {
+  if (mounted.has(canvas)) return;
+  const ctx = canvas.getContext("2d", {alpha});
+  if (!ctx) return;
+  mounted.add(canvas);
+
+  let inView = false;
+  let playing = false;
+  let timer = 0;
+  let lastFrame = 0;
+  let time = 0;
+  let paint;
 
   function pulse() {
     timer = 0;
-    if (!allowed()) return;
-    paintLights(performance.now() / 1150);
-    timer = window.setTimeout(pulse, 225);
+    if (!playing || document.hidden) return;
+    const now = performance.now();
+    time += Math.min((now - lastFrame) / 1000, .25);
+    lastFrame = now;
+    paint(time);
+    timer = window.setTimeout(pulse, interval);
   }
 
   function sync() {
-    if (allowed()) {
-      if (!timer) pulse();
-    } else {
+    playing = inView && Boolean(paint) && motionAllowed();
+    if (!playing) {
       window.clearTimeout(timer);
       timer = 0;
-      if (inView && !document.hidden) paintLights(0);
+    } else if (!timer) {
+      lastFrame = performance.now();
+      timer = window.setTimeout(pulse, interval);
     }
   }
 
@@ -293,30 +404,35 @@ function mount(canvas) {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(width * ratio));
     const h = Math.max(1, Math.round(height * ratio));
-    if (w === backdrop.width && h === backdrop.height && canvas.hasAttribute("data-voxel-ready")) return;
+    if (w === canvas.width && h === canvas.height && paint) return;
 
-    canvas.width = backdrop.width = w;
-    canvas.height = backdrop.height = h;
-    scale = Math.max(w / sceneWidth, h / sceneHeight);
-    left = Math.round((w - sceneWidth * scale) / 2);
-    top = Math.round((h - sceneHeight * scale) / 2);
-    base.setTransform(scale, 0, 0, scale, left, top);
-    drawLandscape(base);
-    ctx.drawImage(backdrop, 0, 0);
-    paintLights(0);
+    canvas.width = w;
+    canvas.height = h;
+    paint = painter(ctx, w, h, ratio);
+    paint(time);
     canvas.setAttribute("data-voxel-ready", "");
+    sync();
   }
 
   fit();
-  new ResizeObserver(fit).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    sync();
-  }).observe(canvas);
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(canvas);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(canvas);
+  }
   document.addEventListener("visibilitychange", sync);
   addEventListener("voxelbox-motion-change", sync);
+  addEventListener("pageshow", sync);
+  addEventListener("storage", sync);
   addEventListener("resize", fit, {passive: true});
   reduced.addEventListener("change", sync);
 }
 
-document.querySelectorAll("canvas[data-voxel-terrain]").forEach(mount);
+export function mountAmbient(canvas) {
+  mount(canvas, (ctx, w, h, ratio) => ambientPainter(ctx, w, h, ratio, canvas.dataset.voxelAmbient), 110, true);
+}
+
+document.querySelectorAll("canvas[data-voxel-terrain]").forEach(canvas => mount(canvas, paintWorkshop, 80, false));
+document.querySelectorAll("canvas[data-voxel-ambient]").forEach(mountAmbient);

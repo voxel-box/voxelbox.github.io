@@ -45,10 +45,11 @@ function setupGameplay() {
   gameplay.addEventListener("ended", () => stopGameplay(true));
 }
 
-function showProject(index) {
+function showProject(index, animate = false) {
   if (!prismPanels[index] || selectedProject === index) return;
   stopGameplay();
   selectedProject = index;
+  prism.toggleAttribute("data-prism-engaged", animate);
   prism.dataset.prismProject = prismPanels[index].id;
   prismPanels.forEach((panel, position) => {
     const active = position === index;
@@ -73,7 +74,7 @@ function setupPrism() {
     tab.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showProject(index);
+      showProject(index, true);
     });
   });
 
@@ -90,7 +91,7 @@ function setupPrism() {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    showProject(next);
+    showProject(next, true);
     prismTabs[next].focus({preventScroll: true});
   });
 
@@ -107,6 +108,37 @@ function setupPrism() {
   setupGameplay();
 }
 
+function trackChapters() {
+  const nav = home.querySelector(".gh-jump-wrap");
+  if (!nav) return;
+
+  const chapters = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+  })).filter(({section}) => section);
+
+  let current;
+  let frame;
+  function update() {
+    frame = 0;
+    const guide = Math.max(nav.offsetHeight + 12, innerHeight * .24);
+    const chapter = chapters.findLast(({section}) => section.getBoundingClientRect().top <= guide);
+    if (chapter === current) return;
+    current?.link.removeAttribute("aria-current");
+    current?.section.removeAttribute("data-home-active");
+    chapter?.link.setAttribute("aria-current", "location");
+    chapter?.section.setAttribute("data-home-active", "");
+    current = chapter;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  addEventListener("scroll", schedule, {passive: true});
+  addEventListener("resize", schedule, {passive: true});
+  addEventListener("pageshow", schedule);
+  schedule();
+}
+
 function syncMotion() {
   const active = motionAllowed();
   document.body.toggleAttribute("data-glass-paused", !active);
@@ -119,6 +151,7 @@ function syncMotion() {
 
 if (home) {
   setupPrism();
+  trackChapters();
   button?.addEventListener("click", () => {
     paused = !paused;
     try {
