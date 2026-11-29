@@ -139,7 +139,7 @@ function mountScene(hero, [shape, effect, color, description]) {
     noise: ((x * 37 + y * 73 + seed * 31) % 97) / 97,
     z: ((x * 13 + y * 29 + seed) % 7) / 7
   }] : []));
-  const movingCells = cells.map(cell => ({ ...cell, ...choreography(effect, cell) }));
+  const movingCells = cells.map(cell => ({ ...cell, ...choreography(effect, cell), z: cell.z }));
   const colorNum = parseInt(color.slice(1), 16);
   const rgb = [colorNum >> 16, colorNum >> 8 & 255, colorNum & 255];
   const start = performance.now();
