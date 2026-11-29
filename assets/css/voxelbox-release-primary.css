@@ -1,0 +1,163 @@
+/* Add a small gap to the document's existing anchor inset. */
+body[data-flagship] main[data-glass-primary="contact"] #inquiry-form,
+body[data-flagship] main[data-glass-primary="services"] .service-block[id],
+body[data-flagship] main[data-glass-primary="business-launch"] .gpl-launch-timeline li[id],
+body[data-flagship] main[data-glass-primary="servers"] #server-roster {
+  scroll-margin-block-start: 12px;
+}
+
+body[data-flagship] main[data-glass-primary] .contact-band-bottom > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+/* The work filter follows the actual catalogue introduction height. */
+body[data-route="work"][data-flagship] main[data-glass-primary] .gpl-portfolio .gp-work-index {
+  padding-bottom: 16px;
+}
+
+body[data-route="work"][data-flagship] main[data-glass-primary] .gpl-portfolio .gp-work-index:has(> .glass-motion-button:not([hidden])) {
+  padding-bottom: 60px;
+}
+
+body[data-route="work"][data-flagship] main[data-glass-primary] .gpl-portfolio .work-filters button {
+  min-inline-size: 44px;
+}
+
+/* Keep the featured game's action in view on shorter desktop displays. */
+@media (min-width: 821px) {
+  body[data-route="games"][data-flagship] main[data-glass-primary] .gpl-cinema {
+    padding-top: clamp(35px, 3.6vw, 52px);
+  }
+
+  body[data-route="games"][data-flagship] main[data-glass-primary] .gpl-cinema .gp-game-feature .arcade-body {
+    align-self: start;
+    padding-block: clamp(40px, 6.8vw, 96px) 32px;
+  }
+}
+
+body[data-flagship] main[data-glass-primary="services"] .gp-intro .glass-motif,
+body[data-flagship] main[data-glass-primary="business-launch"] .gp-intro .glass-motif {
+  opacity: .42;
+  mask-image: linear-gradient(90deg, transparent 27%, #000 74%);
+}
+
+body[data-flagship] main[data-glass-primary="services"] .ed-project-figure figcaption {
+  padding-block: 0;
+  line-height: 1.5;
+}
+
+body[data-flagship] main[data-glass-primary="services"] .ed-project-figure figcaption a,
+body[data-flagship] main[data-glass-primary="about"] .gp-studio-figure figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  text-underline-offset: .2em;
+}
+
+body[data-flagship] main[data-glass-primary="about"] .gp-studio-figure figcaption {
+  padding-block: 3px;
+  background: #111824f2;
+}
+
+/* The enquiry form is the main action, with email available alongside it. */
+body[data-flagship] main[data-glass-primary="contact"] .gp-intro .inner-hero-bottom {
+  gap: 13px;
+}
+
+body[data-flagship] main[data-glass-primary="contact"] .gp-intro a[href="#inquiry-form"] {
+  padding-inline: 15px;
+  border: 1px solid #bfb4ff;
+  border-radius: 999px;
+  background: #bfb4ff;
+  color: #15192c;
+}
+
+body[data-flagship] main[data-glass-primary="contact"] .gp-intro a[href="#inquiry-form"]:is(:hover,:focus-visible) {
+  background: #ded6ff;
+  color: #15192c;
+}
+
+body[data-flagship] main[data-glass-primary="contact"] #inquiry-form .brief-options label span {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+body[data-flagship] main[data-glass-primary="contact"] #inquiry-form :is(input:not([type]),input[type="email"],select,textarea) {
+  font-size: 1rem;
+}
+
+/* Let the dispatch text wrap separately from the timestamp. */
+body[data-route="announcements"] main .banner .glass-motif {
+  opacity: .46;
+  mask-image: linear-gradient(90deg, transparent 21%, #000 92%);
+}
+
+body[data-route="announcements"] main [data-bot] .bot-line {
+  align-items: baseline;
+  gap: 9px;
+  line-height: 1.55;
+}
+
+body[data-route="announcements"] main [data-bot] .bot-line > :not(.bot-ic,.bot-time) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-route="announcements"] main [data-bot] .bot-time {
+  flex: none;
+  color: var(--glass-muted);
+}
+
+body[data-layout="community-mosaic"] main > .page-hero .glass-motif {
+  opacity: .4;
+  mask-image: linear-gradient(90deg, transparent 45%, #000 82%);
+}
+
+/* The directory is a scan-friendly table, with the active guide easy to locate. */
+body[data-flagship] main[data-glass-primary="servers"] .server-card[data-theme] {
+  padding-block: clamp(10px, 1.1vw, 16px);
+}
+
+body[data-flagship] main[data-glass-primary="servers"] .server-card:has(h3 a:focus-visible) {
+  box-shadow: inset 3px 0 var(--gpl-tint);
+}
+
+body[data-flagship] main[data-glass-primary="servers"] .server-card h3 a:is(:hover,:focus-visible) {
+  color: var(--gpl-tint);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 570px) {
+  body[data-flagship] main[data-glass-primary="services"] .gpl-contents,
+  body[data-flagship] main[data-glass-primary="business-launch"] .gp-rail {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  body[data-flagship] main[data-glass-primary="services"] .gpl-contents a,
+  body[data-flagship] main[data-glass-primary="business-launch"] .gp-rail a {
+    justify-content: space-between;
+    min-block-size: 44px;
+  }
+
+  body[data-flagship] main[data-glass-primary="about"] .gp-studio-figure figcaption {
+    right: 13px;
+    width: fit-content;
+    max-width: calc(100% - 26px);
+    line-height: 1.4;
+  }
+
+  body[data-route="announcements"][data-layout="newsroom"] main > .banner {
+    padding-block: 30px;
+  }
+
+  body[data-route="announcements"] main .banner .glass-motif,
+  body[data-layout="community-mosaic"] main > .page-hero .glass-motif {
+    opacity: .26;
+  }
+}

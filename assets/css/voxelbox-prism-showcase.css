@@ -1,20 +1,21 @@
 .gh-intro {
-  min-height: clamp(595px, 49vw, 780px);
-  padding-block: clamp(38px, 5.35vw, 86px) 25px;
-  gap: clamp(24px, 3.5vw, 54px);
+  min-height: clamp(510px, 40.8vw, 690px);
+  padding-block: clamp(28px, 3.7vw, 60px) 26px;
+  gap: clamp(20px, 3vw, 46px);
 }
 
 .gh-opening {
   display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 74px);
+  gap: clamp(24px, 4.6vw, 74px);
 }
 
 .gh-intro-copy { max-width: none; min-width: 0; }
-.gh-intro h1 { font-size: clamp(48px, 7.5vw, 121px); }
+.gh-intro h1 { font-size: clamp(48px, 7.55vw, 121px); }
+.gh-intro-copy > p:not(.gh-kicker) { max-width: 36ch; }
 .gh-jump-wrap { position: relative; inset: auto; }
-.gh-intro > .gh-prism { opacity: .74; }
+.gh-intro > .gh-prism { opacity: .76; }
 
 .gh-project-prism {
   --prism-accent: #8ce9ff;
@@ -23,8 +24,8 @@
   position: relative;
   isolation: isolate;
   border: 1px solid #ecf0ff66;
-  border-radius: 27px;
-  padding: 10px;
+  border-radius: 24px;
+  padding: 8px;
   color: #f7f8ff;
   background: linear-gradient(154deg, #353d5de8, #1d263dda 51%, #29233edb);
   box-shadow: 0 24px 82px #08091cac, inset 0 1px #ffffff4a;
@@ -57,7 +58,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 0 8px;
+  margin: 0 0 7px;
 }
 
 .gh-prism-tabs {
@@ -103,12 +104,14 @@
   text-align: right;
 }
 
-.glass-home[data-gh-motion-active] [data-prism-ready]:not([data-prism-manual]) .gh-prism-hint { display: block; }
+@media (min-width: 861px) {
+  .glass-home[data-gh-motion-active] [data-prism-ready]:not([data-prism-manual]) .gh-prism-hint { display: block; }
+}
 
 .gh-prism-projects {
   overflow: clip;
   border: 1px solid #d3e6ff44;
-  border-radius: 19px;
+  border-radius: 17px;
   background: #101827;
 }
 
@@ -122,7 +125,7 @@
   position: relative;
   overflow: clip;
   isolation: isolate;
-  aspect-ratio: 1.9;
+  aspect-ratio: 2.12;
   background: var(--prism-shadow);
 }
 .gh-prism-shot::after {
@@ -175,8 +178,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 9px 13px;
-  min-height: 108px;
-  padding: clamp(12px, 1.5vw, 22px);
+  min-height: 95px;
+  padding: clamp(10px, 1.15vw, 16px);
   border-top: 1px solid #cde1f83b;
   background: radial-gradient(ellipse at 96% 5%, color-mix(in srgb, var(--prism-shadow) 57%, #131b2b), transparent 73%), #141c2e;
 }
@@ -248,19 +251,19 @@
 }
 
 @media (max-width: 760px) {
-  .gh-intro { min-height: 0; padding-block: clamp(28px, 8vw, 54px) 24px; }
-  .gh-opening { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .gh-intro { min-height: 0; padding-block: clamp(23px, 6.5vw, 42px) 18px; gap: 18px; }
+  .gh-opening { grid-template-columns: minmax(0, 1fr); gap: 19px; }
   .gh-intro h1 { font-size: clamp(39px, 11.8vw, 70px); }
-  .gh-intro > .gh-prism { inset: 0 -28% auto -38%; height: min(600px, 102vw); opacity: .52; }
+  .gh-intro > .gh-prism { inset: 0 -28% auto -38%; height: min(560px, 100vw); opacity: .49; }
   .gh-intro::after { background: linear-gradient(180deg, #10152666, #101526 64%); }
-  .gh-prism-shot { aspect-ratio: 1.82; }
+  .gh-intro-copy > p:not(.gh-kicker) { font-size: clamp(1rem, 3.9vw, 1.16rem); }
+  .gh-intro-copy .gh-actions { margin-top: 18px; }
+  .gh-prism-shot { aspect-ratio: 2; }
   .gh-project-prism { border-radius: 20px; padding: 7px; }
   .gh-prism-projects { border-radius: 14px; }
-  .gh-jump-wrap { margin-top: -6px; }
 }
 
 @media (max-width: 375px) {
-  .gh-prism-hint { font-size: .64rem; }
   .gh-prism-tabs a { padding-inline: 7px; }
   .gh-prism-caption { grid-template-columns: minmax(0, 1fr); }
   .gh-prism-caption > a { justify-self: start; }

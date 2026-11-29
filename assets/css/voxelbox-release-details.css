@@ -1,0 +1,285 @@
+/* Reading and wayfinding for the case studies, guides, and reference pages. */
+body:is([data-flagship="work-detail"], [data-flagship="server-detail"]) .ld-back {
+  max-inline-size: 100%;
+  padding-block: .4rem;
+  border-block-end-color: color-mix(in srgb, var(--glass-color) 64%, transparent);
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+body:is([data-flagship="work-detail"], [data-flagship="server-detail"]) main
+  :is(.ld-back, .ld-join-cta, .ld-join-end .text-link):focus-visible {
+  outline: 2px solid var(--glass-color);
+  outline-offset: 4px;
+}
+
+body:is([data-flagship="work-detail"], [data-flagship="server-detail"]) main
+  :is(.ld-kicker, .ld-side-label) {
+  font-size: .76rem;
+  line-height: 1.45;
+  letter-spacing: .09em;
+}
+
+body[data-flagship="work-detail"] .ld-work-story .ld-text p {
+  max-inline-size: 66ch;
+  font-size: clamp(1rem, 1.18vw, 1.1rem);
+  line-height: 1.7;
+}
+
+body[data-flagship="work-detail"] .ld-exhibit-story .ld-text p { margin-inline: auto; }
+
+body[data-flagship="server-detail"] .ld-server .ld-join {
+  scroll-margin-block-start: 1.25rem;
+}
+
+body[data-flagship="server-detail"] .ld-server .ld-join-cta {
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+body[data-flagship="server-detail"] main .server-address code {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-flagship="server-detail"] main .ld-connect-note {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+body[data-route="palworld-server"] main .paladise-status {
+  font-size: .82rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+body[data-flagship="case-study"] .cs-chapters .cs-prose {
+  line-height: 1.68;
+}
+
+body[data-flagship="case-study"] .cs-chapters .facts .fact :is(p, li) {
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+body[data-flagship="case-study"] .cs-milestones a:focus-visible {
+  outline: 2px solid var(--glass-color);
+  outline-offset: 1px;
+}
+
+body[data-flagship="case-study"] .cs-chapters > .sec:target {
+  border-block-start-color: var(--glass-color);
+}
+
+body[data-flagship="case-index"] .cs-list .cs > p {
+  line-height: 1.58;
+}
+
+body.retained:is([data-flagship="reference"], [data-flagship="studio"], [data-flagship="product"]) main
+  :is(.card, .mod, .notice) p:not(.eyebrow, .mono) {
+  font-size: clamp(.975rem, 1.15vw, 1.06rem);
+  line-height: 1.68;
+}
+
+body:is([data-layout="privacy-reader"], [data-layout="terms-spread"], [data-layout="rights-index"]) main
+  :is(.card, .notice) :is(p, ul, ol) {
+  max-inline-size: 65ch;
+}
+
+body.retained[data-flagship="reference"] main :is(p, li) > a:not(.btn, .button, .text-link) {
+  color: var(--glass-color);
+  text-decoration: underline;
+  text-decoration-thickness: .07em;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+body.retained:is([data-flagship="reference"], [data-flagship="studio"], [data-flagship="product"]) main
+  :is(.card, .mod) h3 { line-height: 1.24; }
+
+body[data-layout="help-desk"] main .faq-q {
+  padding-block: .95rem;
+  line-height: 1.35;
+  text-align: start;
+}
+
+body[data-layout="help-desk"] main .faq-a {
+  max-inline-size: 65ch;
+  line-height: 1.6;
+}
+
+body[data-layout="tool-directory"] > :is(header, footer) {
+  max-inline-size: none;
+  padding: .55rem var(--glass-gutter);
+}
+
+body[data-layout="tool-directory"] > :is(header, footer) a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+body[data-layout="tool-directory"] > header a:last-child {
+  color: var(--glass-color);
+}
+
+body[data-layout="tool-directory"] main .card > p {
+  max-inline-size: 50ch;
+  line-height: 1.55;
+}
+
+body[data-layout="tool-directory"] main .card > span {
+  display: inline-block;
+  margin-block-start: .45rem;
+  color: var(--glass-color);
+  font-weight: 650;
+}
+
+body[data-layout="tool-directory"] main .card:focus-visible {
+  outline-offset: 3px;
+}
+
+body:is([data-layout="application-desk"], [data-layout="beta-counter"], [data-layout="notification-signal"]) main
+  form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) {
+  min-block-size: 2.875rem;
+  font-size: max(1rem, 16px);
+}
+
+body:is([data-layout="application-desk"], [data-layout="beta-counter"], [data-layout="notification-signal"]) main
+  form textarea { font-size: max(1rem, 16px); }
+
+body[data-flagship="agency"] main :is(.hero .lead, .section-head p, .about-copy p) {
+  max-inline-size: 61ch;
+  color: #e0e9f9;
+  line-height: 1.62;
+}
+
+body[data-flagship="agency"] main :is(.hero .stat span, .cs-note) {
+  color: #d3dff4;
+  line-height: 1.5;
+}
+
+body[data-layout="agency-case"] main [data-cs-content][data-case-project] {
+  padding: 0;
+  gap: 0;
+}
+
+body[data-layout="agency-case"] main [data-cs-content] > .modal-body {
+  padding: clamp(.75rem, 3vw, 2.75rem);
+}
+
+body[data-layout="agency-case"] main [data-cs-content] .cs-block :is(p, ul) {
+  max-inline-size: 66ch;
+  line-height: 1.63;
+}
+
+body[data-layout="agency-case"] main [data-cs-content] .cs-block h2 {
+  margin: 0 0 .5em;
+  line-height: 1.15;
+}
+
+body[data-layout="agency-case"] main > .btn--ghost {
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+body.ql-page[data-flagship="article"] .ql-article > p:not(:nth-of-type(-n + 2)) {
+  max-inline-size: 69ch;
+}
+
+body.ql-page[data-flagship="article"] .ql-article details[open] summary {
+  margin-block-end: .5rem;
+  border-block-end: 1px solid var(--qn-line);
+}
+
+body.ql-page[data-flagship="article"] .ql-article summary {
+  line-height: 1.4;
+}
+
+body.ql-page[data-flagship="article"] .ql-article summary:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 44rem) {
+  body.ql-page[data-flagship="article"] .ql-article table {
+    font-size: clamp(.77rem, 3.1vw, .91rem);
+    line-height: 1.37;
+  }
+
+  body.ql-page[data-flagship="article"] .ql-article th {
+    font-size: 1em;
+    hyphens: auto;
+  }
+}
+
+@media (max-width: 35rem) {
+  body[data-flagship="case-study"] .cs-milestones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .2rem;
+    padding: .35rem;
+  }
+
+  body[data-flagship="case-study"] .cs-milestones a {
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  body[data-flagship="case-study"] .cs-chapters > .sec {
+    scroll-margin-block-start: calc(4.5rem + var(--flagship-header-height, 0px));
+  }
+
+  body[data-flagship="server-detail"] .ld-server .ld-steps li {
+    padding-inline: 2.6rem .75rem;
+  }
+
+  body[data-flagship="server-detail"] .ld-server .ld-steps li::before {
+    inset-inline-start: .75rem;
+  }
+
+  body[data-layout="help-desk"] main .faq-q {
+    gap: .75rem;
+    padding-block: .8rem;
+  }
+
+  body[data-layout="agency-case"] main [data-cs-mount] {
+    padding: 0;
+  }
+
+  body[data-layout="agency-case"] main [data-cs-content]:not([data-case-project]) {
+    padding: 1.25rem;
+  }
+
+  body[data-layout="agency-case"] main [data-cs-content] > .modal-hero {
+    padding: clamp(1rem, 5vw, 1.5rem);
+  }
+}
+
+@media (max-width: 22.5rem) {
+  body[data-flagship="case-study"] :is([data-cs-evidence="pipeline"], [data-cs-evidence="lanes"]) .fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .38rem;
+  }
+
+  body.ql-page[data-flagship="article"] .ql-article > table:first-of-type :is(th, td) {
+    box-sizing: border-box;
+    padding-inline: .24em;
+  }
+
+  body[data-route="quantum-lab"] .ql-article > table:first-of-type th {
+    font-size: .95em;
+  }
+
+  body[data-route="quantum-lab"] .ql-article > table:first-of-type th:nth-child(1) { width: 29%; }
+  body[data-route="quantum-lab"] .ql-article > table:first-of-type th:nth-child(2) { width: 28%; }
+  body[data-route="quantum-lab"] .ql-article > table:first-of-type th:nth-child(3) { width: 20%; }
+
+  body[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(1) { width: 15%; }
+  body[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(2) { width: 21%; }
+  body[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(3) { width: 20%; }
+  body[data-route="quantum-lab-depth"] .ql-article > table:first-of-type th:nth-child(4) { width: 22%; }
+}

@@ -389,16 +389,18 @@ def head(title, description, route):
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{SITE}/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="/assets/space-medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/engine-20261030.css">
+  <link rel="preload" href="/assets/space-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/engine-20261030.css?v=release1">
   <script type="module" src="/assets/engine-20261030.js"></script>
   <script src="/assets/studio-data-20261030.js" defer></script>
-  <link rel="stylesheet" href="/assets/glass-20261128.css?v=layouts20261128">
+  <link rel="stylesheet" href="/assets/glass-20261128.css?v=release1">
   <link rel="stylesheet" href="/assets/glass-case-studies-20261128.css?v=layouts20261128">
   <script type="module" src="/assets/glass-20261128.js?v=motion20261128"></script>
   <link rel="stylesheet" href="/assets/voxelbox-site-motion.css?v=1">
   <link rel="stylesheet" href="/assets/css/voxelbox-detail-motion.css?v=1">
   <script type="module" src="/assets/voxelbox-site-motion.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/voxelbox-release-details.css?v=1">
+  <link rel="stylesheet" href="/assets/css/voxelbox-release-shell.css?v=1">
 </head>
 """
 
