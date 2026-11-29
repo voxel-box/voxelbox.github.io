@@ -20,14 +20,14 @@
 
     const rows = Array.isArray(data) ? data.slice(0, 3) : [];
     const labels = rows.map(row => row.name + ": " + row.hours + " h");
-    if (!labels.length) labels.push("Tracking has just started");
+    if (!labels.length) labels.push({ text: "Tracking has just started" });
 
     leaderboard.replaceChildren(...labels.map(label => {
       const item = document.createElement("li");
-      item.textContent = label;
+      item.textContent = label.text;
       return item;
     }));
-  }
+  
 
   function render(data) {
     const server = data?.server;
