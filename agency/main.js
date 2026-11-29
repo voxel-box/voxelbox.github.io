@@ -282,7 +282,12 @@
       var input = form[c.name];
       var field = input.closest(".field");
       var valid = c.test(input.value);
-      if (!valid) {
+      if (valid) {
+        field.classList.remove("invalid");
+      } else {
+        field.classList.add("invalid");
+      }
+    });      if (!valid) {
         ok = false;
         if (field) {
           field.classList.add("invalid");
