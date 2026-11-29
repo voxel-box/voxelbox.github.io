@@ -27,7 +27,9 @@ export function mountWorldStory(main, route, motionAllowed, invalidate) {
   const track = element("data-world-story-track");
   const steps = sections.map(section => ({
     section, node: element("data-world-story-step"),
-    chapter: homeChapters.indexOf(section.dataset.landscapeChapter),
+    pin: pin.cloneNode(true),
+    track: track.cloneNode(true)
+}})}}    chapter: homeChapters.indexOf(section.dataset.landscapeChapter),
     y: 0,
   }));
   const byNode = new Map(steps.map(step => [step.node, step]));
