@@ -276,7 +276,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const opacity = worldAnchored ? smooth((far - distance) / (far - near)) * (1 - .65 * smooth(text / 30)) : 1;
       const blocked = controls.some(region => region.element !== site.link && overlap(shape, region, scroll, trackOffsets, storyFrame) > 4);
       if (!blocked && opacity > .36 && right > visibleLeft && left < visibleRight &&
-          hitBottom > visibleTop && hitTop < visibleBottom) {
+          hitBottom > visibleTop && hitTop < visibleBottom && text > 0) {
         const {hit} = site;
         const linkX = rail ? left - rail.left + trackOffset : left;
         const linkY = rail ? hitTop - rail.top : hitTop;
