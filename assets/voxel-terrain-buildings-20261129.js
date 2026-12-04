@@ -320,7 +320,43 @@ function spriteFor(kind, seed, onTerrain) {
   return sprite;
 }
 
-export function drawBuilding(ctx, {x, y, scale = 1, kind = "work", seed = 0, active = false}, time = 0, onTerrain = false) {
+function drawSignBracket(ctx, sign, x, y, scale, main, entry) {
+  const [, v0, u1] = main;
+  const [from, to] = entry;
+  const left = (sign.left - x) / scale;
+  const right = (sign.right - x) / scale;
+  const top = (sign.top - y) / scale;
+  const bottom = (sign.bottom - y) / scale;
+  const [startX, startY] = sign.side ? project(u1 + 1, v0 + 15, 21) : project(u1 + 2, (from + to) / 2, 4);
+  const endX = sign.side ? left + 3 : Math.max(left + 8, Math.min(right - 8, startX));
+  const endY = sign.side ? Math.max(top + 11, Math.min(bottom - 11, startY)) : top + 3;
+  if (Math.hypot(endX - startX, endY - startY) > 144 ||
+      (sign.side ? endX < startX : endY < startY - 2)) return;
+
+  ctx.beginPath();
+  ctx.moveTo(startX, startY);
+  if (sign.side) {
+    const elbow = startX + (endX - startX) * .53;
+    ctx.lineTo(elbow, startY);
+    ctx.lineTo(elbow, endY);
+  } else {
+    const elbow = startY + (endY - startY) * .56;
+    ctx.lineTo(startX, elbow);
+    ctx.lineTo(endX, elbow);
+  }
+  ctx.lineTo(endX, endY);
+  ctx.lineJoin = "miter";
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = "#233e33";
+  ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "#709985";
+  ctx.stroke();
+  pixel(ctx, startX - 4, startY - 4, 8, 8, "#314b3e");
+  pixel(ctx, startX - 2, startY - 2, 4, 4, "#d5a37b");
+}
+
+export function drawBuilding(ctx, {x, y, scale = 1, kind = "work", seed = 0, active = false, sign}, time = 0, onTerrain = false) {
   const name = Object.hasOwn(buildings, kind) ? kind : aliases[kind] || "work";
   const salt = typeof seed === "string" ? [...seed].reduce((value, char) => Math.imul(value, 31) + char.codePointAt(0), 17) : seed;
   const sprite = spriteFor(name, salt, onTerrain);
@@ -342,6 +378,7 @@ export function drawBuilding(ctx, {x, y, scale = 1, kind = "work", seed = 0, act
     wall(ctx, "left", v1 + 3, u0 + 4, u1 - 3, z + 2, z + 4, mint);
     wall(ctx, "right", u1 + 3, v0 + 4, v1 - 3, z + 2, z + 4, amber);
   }
+  if (sign) drawSignBracket(ctx, sign, x, y, scale, main, entry);
   ctx.restore();
 }
 

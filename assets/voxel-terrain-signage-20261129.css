@@ -1,0 +1,128 @@
+/* Enamel nameplates share the buildings' palette and preserve real text and links. */
+body[data-world-buildings] [data-world-building] .world-sign {
+  --sign-ink: #f1eddb;
+  --sign-link: #aee6d0;
+  --sign-trim: #cca77e;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: .5rem .78rem .35rem;
+  color: var(--sign-ink);
+}
+
+body[data-world-buildings] [data-world-building] .world-sign::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px,
+    100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%,
+    5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px), 0 5px, 5px 5px);
+  background:
+    linear-gradient(var(--sign-trim), var(--sign-trim)) 5px 7px / 3px 3px no-repeat,
+    linear-gradient(var(--sign-trim), var(--sign-trim)) right 5px top 7px / 3px 3px no-repeat,
+    repeating-linear-gradient(0deg, #b0c2a916 0 1px, transparent 1px 10px),
+    linear-gradient(145deg, #34584c, #203a34 56%, #182e2d);
+  box-shadow: inset 0 2px #76998a, inset 0 -3px #122723, inset -3px 0 #152e2a;
+}
+
+body[data-world-buildings] main [data-world-building] .world-sign :is(h2, h3),
+body[data-world-buildings] main [data-world-building] h3.world-sign {
+  margin: 0;
+  color: var(--sign-ink);
+  font-size: clamp(1.06rem, 2vw, 1.43rem);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+body[data-world-buildings] main [data-world-building] .world-sign a[href] {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .2rem 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--sign-link);
+  font-size: .875rem;
+  line-height: 1.22;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .21em;
+  text-shadow: none;
+}
+
+body[data-world-buildings] main [data-world-building] .world-sign a[href]:hover,
+body[data-world-buildings] main [data-world-building] .world-sign a[href]:focus-visible {
+  color: #ffe7ae;
+}
+
+body[data-world-buildings] main [data-world-building] .world-sign a[href]:focus-visible {
+  outline: 2px solid #ffe7ae;
+  outline-offset: 3px;
+}
+
+body[data-world-buildings] main.landscape-home #design .gh-prism-caption {
+  align-self: center;
+  gap: .45rem;
+}
+
+body[data-world-buildings] main.landscape-home #design .gh-prism-caption .world-sign { width: max-content; }
+
+body[data-world-buildings] main.landscape-home #design .world-sign h3 {
+  color: var(--sign-ink);
+  font-size: clamp(1.17rem, 2.3vw, 1.55rem);
+}
+
+body[data-world-buildings] main.landscape-home #design .world-sign .gh-prism-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .64rem;
+}
+
+body[data-world-buildings] main.landscape-home #design .world-sign a[href] {
+  color: var(--sign-link);
+}
+
+body[data-world-buildings] main.landscape-home #design .world-sign a[href]:is(:hover, :focus-visible) {
+  color: #ffe7ae;
+}
+
+body[data-world-buildings] main.landscape-home #design .gh-project-info {
+  margin-block-start: -8px;
+  padding: 0 .25rem .22rem;
+  text-align: center;
+}
+
+body[data-world-buildings] main.landscape-home #design .gh-project-info .world-sign {
+  align-items: center;
+  min-height: 44px;
+  margin-inline: auto;
+  padding-block: .48rem;
+  color: var(--sign-ink);
+  font-size: clamp(1rem, 1.68vw, 1.3rem);
+  text-decoration: none;
+}
+
+body[data-world-buildings] main.landscape-home #design .gh-project:is(:hover, :focus-visible) .world-sign {
+  color: #ffe7ae;
+}
+
+body[data-world-buildings] main.landscape-home #design .gh-project-info p {
+  max-width: 28ch;
+  margin-inline: auto;
+}
+
+@media (min-width: 1120px) {
+  body[data-world-buildings] main.landscape-home #design .gh-project-info { margin-block-start: -17px; }
+}

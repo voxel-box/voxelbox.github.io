@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="/assets/voxel-terrain-tracks-20261129.css">
 <link rel="stylesheet" href="/assets/voxel-terrain-chapters-20261129.css?v=baked1">
 <link rel="stylesheet" href="/assets/voxel-terrain-grounded-20261129.css?v=work-meadow1">
-<script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=work-meadow1"></script>
+<link rel="stylesheet" href="/assets/voxel-terrain-signage-20261129.css?v=signs1">
+<script type="module" blocking="render" src="/assets/voxel-journey-20261129.js?v=signs1"></script>
 <link rel="stylesheet" href="/assets/voxel-world-fixes-20261204.css">
 </head><body data-flagship="home" data-route="home"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/home" aria-label="VoxelBox home"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1 31 9.5v17L16 35 1 26.5v-17L16 1Z" fill="currentColor"/><path d="m1.5 9.5 14.5 9 14.5-9M16 18.5V35M8.3 5.2l14.5 8.6v8.7" stroke="var(--paper)" stroke-width="1.6"/></svg><span>voxelbox<span class="reg">®</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/work">Work</a><a href="/services">What we do</a><a href="/games">Play</a><a href="/about">Studio</a></nav><div class="header-actions"><a href="/contact" class="header-contact">Let’s talk <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><button class="menu-toggle" aria-label="Index" aria-expanded="false" aria-controls="site-menu"><span>Index</span><span class="menu-glyph" aria-hidden="true">+</span></button></div></header><dialog id="site-menu" class="site-menu" aria-label="Site index"><div class="menu-top"><a class="brand" href="/home"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1 31 9.5v17L16 35 1 26.5v-17L16 1Z" fill="currentColor"/><path d="m1.5 9.5 14.5 9 14.5-9M16 18.5V35M8.3 5.2l14.5 8.6v8.7" stroke="var(--paper)" stroke-width="1.6"/></svg><span>voxelbox®</span></a><button class="menu-close" aria-label="Close site index">Close ×</button></div><div class="menu-layout"><nav aria-label="All main pages"><a href="/home"><small class="mono">00</small><span>Home</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/work"><small class="mono">01</small><span>The work</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/services"><small class="mono">02</small><span>What we do</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/games"><small class="mono">03</small><span>Other worlds</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/about"><small class="mono">04</small><span>The studio</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="/contact"><small class="mono">05</small><span>Your next idea</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6"/></svg></a></nav><div class="menu-secondary"><span class="mono">A LITTLE FURTHER</span><a href="/business-launch">Business Launch</a><a href="/studio-beta">Studio AI beta</a><a href="/community">Community</a><a href="/servers">Game servers</a><a href="/status">Service status</a><a href="/3d-prints">3D printing</a><a href="/support">Support</a><a href="/applications">Join us</a><a href="mailto:admin@voxelbox.org">admin@voxelbox.org ↗</a></div></div><nav class="home-chapter-index" aria-label="On this page">
     <span class="mono">On this page</span>
@@ -62,8 +63,12 @@
             <img src="/assets/prism-nadir-896.webp" srcset="/assets/prism-nadir-480.webp 480w, /assets/prism-nadir-896.webp 896w" sizes="(max-width: 760px) 92vw, 61vw" alt="The NADIR probe suspended above its depth readout in the interactive descent" width="896" height="597" loading="lazy" decoding="async">
           </div>
           <div class="gh-prism-caption">
-            <div><p class="gh-prism-category">Interactive website</p><h3>NADIR</h3><p>Pilot a deep-sea probe with your scroll.</p></div>
-            <div class="gh-prism-links"><a href="https://nadir.voxelbox.org/" class="gh-sign-link">Try the descent</a><a href="/work/nadir">About NADIR</a></div>
+            <p class="gh-prism-category">Interactive website</p>
+            <div class="world-sign">
+              <h3>NADIR</h3>
+              <div class="gh-prism-links"><a href="https://nadir.voxelbox.org/" class="gh-sign-link">Try the descent</a><a href="/work/nadir">About NADIR</a></div>
+            </div>
+            <p>Pilot a deep-sea probe with your scroll.</p>
           </div>
         </article>
         <article class="gh-prism-panel" id="prism-lanternmarch" data-prism-panel>
@@ -75,8 +80,12 @@
             <button class="gh-prism-watch" type="button" aria-controls="prism-gameplay" hidden>Watch gameplay <span aria-hidden="true">▶</span></button>
           </div>
           <div class="gh-prism-caption">
-            <div><p class="gh-prism-category">Co-op fantasy game</p><h3>Lanternmarch</h3><p>Meet your party in the Lantern Courtyard.</p></div>
-            <a href="https://lanternmarch.com/" class="gh-sign-link">Play Lanternmarch</a>
+            <p class="gh-prism-category">Co-op fantasy game</p>
+            <div class="world-sign">
+              <h3>Lanternmarch</h3>
+              <a href="https://lanternmarch.com/" class="gh-sign-link">Play Lanternmarch</a>
+            </div>
+            <p>Meet your party in the Lantern Courtyard.</p>
           </div>
         </article>
         <article class="gh-prism-panel" id="prism-studio" data-prism-panel>
@@ -84,8 +93,12 @@
             <img src="/assets/prism-studio-875.webp" srcset="/assets/prism-studio-480.webp 480w, /assets/prism-studio-875.webp 875w" sizes="(max-width: 760px) 92vw, 61vw" alt="VoxelBox Studio's task library with templates for building apps and researching questions" width="875" height="610" loading="lazy" decoding="async">
           </div>
           <div class="gh-prism-caption">
-            <div><p class="gh-prism-category">Windows AI workbench</p><h3>VoxelBox Studio</h3><p>Turn a starting brief into a working draft.</p></div>
-            <a href="/studio-beta" class="gh-sign-link">See the beta</a>
+            <p class="gh-prism-category">Windows AI workbench</p>
+            <div class="world-sign">
+              <h3>VoxelBox Studio</h3>
+              <a href="/studio-beta" class="gh-sign-link">See the beta</a>
+            </div>
+            <p>Turn a starting brief into a working draft.</p>
           </div>
         </article>
       </div>
@@ -94,19 +107,19 @@
       <a class="gh-project" href="/work/fable">
         <figure class="gh-image"><img src="/assets/fable.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
         <div class="gh-project-info">
-          <div><h3>Fable / 25</h3><p>Twenty-five web experiments, each with its own visual style.</p></div>
+          <div><h3 class="world-sign">Fable / 25</h3><p>Twenty-five web experiments, each with its own visual style.</p></div>
         </div>
       </a>
       <a class="gh-project" href="/work/commonground">
         <figure class="gh-image"><img src="/assets/commonground.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
         <div class="gh-project-info">
-          <div><h3>CommonGround</h3><p>A multiplayer game about building a city together.</p></div>
+          <div><h3 class="world-sign">CommonGround</h3><p>A multiplayer game about building a city together.</p></div>
         </div>
       </a>
       <a class="gh-project" href="/work/cretaceous">
         <figure class="gh-image"><img src="/assets/cretaceous.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
         <div class="gh-project-info">
-          <div><h3>Cretaceous Co.</h3><p>A multiplayer dinosaur park management game.</p></div>
+          <div><h3 class="world-sign">Cretaceous Co.</h3><p>A multiplayer dinosaur park management game.</p></div>
         </div>
       </a>
     </div>
