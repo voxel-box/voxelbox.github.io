@@ -1,0 +1,53 @@
+/*
+  World style fixes — loaded last on every page.
+  The home page's terrain world is the reference; these rules make the inner
+  pages hold that look together instead of fighting older layout layers.
+*/
+
+/* Headlines never split mid-word. */
+main :is(h1, h2) { word-break: normal; hyphens: manual; }
+
+/*
+  The world pages show the first view as a single card over the sky. Older
+  layers still split that card into two narrow columns, which crushed the
+  headline into fragments ("messa / ge"). Stack the card instead.
+*/
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap { display: block; }
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap > * + * { margin-top: clamp(18px, 2.4vw, 28px); }
+body[data-flagship]:has(> .route-landscape) main > :is(.page-hero, .banner) > .wrap h1 { overflow-wrap: normal; }
+
+/* Project pages keep their guide column, so its headline follows the viewport. */
+@media (min-width: 761px) {
+  body[data-flagship]:has(> .route-landscape) main .ld-exhibit-guide h1 {
+    font-size: max(2.4rem, min(5.6rem, 3.7vw));
+    overflow-wrap: normal;
+  }
+}
+
+/* Game-server pages: one clear hero card over the terrain; the terrain is the scene. */
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .banner > .wrap { display: block; }
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .banner .scene-col { display: none; }
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .banner .lead { max-width: 56ch; }
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .banner .kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 clamp(18px, 3vw, 36px);
+  max-width: 40rem;
+  margin-top: 26px;
+}
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .banner .kv > :is(dt, dd) {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--terrain-edge, rgba(21, 35, 39, .18));
+  overflow-wrap: anywhere;
+}
+body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .banner .kv dt { align-self: stretch; }
+
+/* Rules: the side heading sits in a narrow column. */
+@media (min-width: 761px) {
+  [data-layout="rules-board"] main .sec-head h2 { font-size: max(1.9rem, min(3.6rem, 2.7vw)); }
+}
+
+/* The "Pause motion" control must stay clickable above the next section. */
+main > :has(> .glass-motion-button:not([hidden])) { position: relative; z-index: 4; }
+.glass-motion-button:not([hidden]) { z-index: 20; }
