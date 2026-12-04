@@ -51,8 +51,8 @@ function mountMotionControl(hero) {
 
   let paused = storedPause() ?? false;
   function applyPreference() {
-    body.toggleAttribute("data-glass-paused", paused || reduced.matches);
-    button.hidden = reduced.matches;
+    body.toggleAttribute("data-glass-paused", paused || reduced.matches || false);
+  }    button.hidden = reduced.matches;
     button.textContent = paused ? "Play motion" : "Pause motion";
     dispatchEvent(new Event("voxelbox-motion-change"));
   }
