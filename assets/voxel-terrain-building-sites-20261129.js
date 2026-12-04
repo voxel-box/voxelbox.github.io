@@ -1,4 +1,4 @@
-import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js?v=settlement1";
+import {BUILDING_HIT_BOUNDS, drawBuilding, drawBuildingGround} from "./voxel-terrain-buildings-20261129.js?v=signs1";
 import {mountWorldTracks} from "./voxel-terrain-tracks-20261129.js";
 
 const destinations = [
@@ -129,7 +129,8 @@ function makeDestination(root, item, selector, kind, interior) {
   root.append(hit);
   const name = buildingKind(kind, item, link);
   item.dataset.worldBuilding = name;
-  return {slot, link, hit, kind: name, seed: identity(link.href), opening: !!item.closest(".landmark-opening")};
+  return {slot, link, hit, sign: item.querySelector(".world-sign"),
+    kind: name, seed: identity(link.href), opening: !!item.closest(".landmark-opening")};
 }
 
 export function mountBuildingSites(canvas, progressAt, invalidate) {
@@ -176,7 +177,10 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
   if ("ResizeObserver" in window) {
     const sizes = new ResizeObserver(refreshLayout);
     sizes.observe(main);
-    for (const {slot} of sites) sizes.observe(slot);
+    for (const {slot, sign} of sites) {
+      sizes.observe(slot);
+      if (sign) sizes.observe(sign);
+    }
   }
   document.fonts?.ready.then(refreshLayout);
 
@@ -205,7 +209,11 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const bounds = BUILDING_HIT_BOUNDS[site.kind];
       const ratio = Number.parseFloat(getComputedStyle(site.slot).getPropertyValue("--world-building-fill"));
       const size = Math.min(rect.width * (ratio || .83) / bounds.width, rect.height * .98 / bounds.height);
-      const midpoint = (rect.left + rect.right) / 2;
+      const face = site.sign && contentBounds(site.sign, site.track);
+      const side = face && face.left >= rect.right - 12 && face.top < rect.bottom;
+      const center = (rect.left + rect.right) / 2;
+      // Move side-mounted buildings within their slot so a short wall bracket reaches the plaque.
+      const midpoint = side ? Math.max(center, Math.min(rect.right, face.left - (bounds.x + bounds.width) * size - 4)) : center;
       const documentTop = rect.top;
       const anchorScroll = site.opening || rect.step ? 0 : Math.max(0, Math.min(end, documentTop + rect.height / 2 - viewport.height * .51));
       const cameraAtAnchor = Math.round(progressAt(anchorScroll) * stride * speed + view);
@@ -213,7 +221,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
       const grounded = relief(worldX);
       const grade = Math.max(-10, Math.min(10, (grounded - height * .745) * projection * .17));
       const foot = documentTop - anchorScroll + (rect.height - bounds.height * size) / 2 - bounds.y * size + grade;
-      plots.push({site, step: rect.step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds});
+      plots.push({site, step: rect.step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds, face, side});
     }
     for (const {site, size, bounds} of plots) {
       site.hit.style.width = `${bounds.width * size}px`;
@@ -245,7 +253,7 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
     const trackOffsets = new Map(tracks.map(track => [track, track.scrollLeft]));
     const visible = [];
     const displayed = new Set();
-    for (const {site, step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds} of plots) {
+    for (const {site, step, documentTop, anchorScroll, midpoint, worldX, foot, size, bounds, face, side} of plots) {
       const track = trackBounds.get(site.track);
       const rail = track && screenBox(track, scroll, storyFrame);
       const distance = Math.abs(scroll - anchorScroll);
@@ -271,26 +279,40 @@ export function mountBuildingSites(canvas, progressAt, invalidate) {
           hitBottom < visibleTop - 135 * size || hitTop > visibleBottom + 16) continue;
       const shoulder = step ? Math.max(60, 230 * size, groundReach * projection) : 60;
       if (right < visibleLeft - shoulder || left > visibleRight + shoulder) continue;
+      const sign = face && screenBox(face, scroll, storyFrame);
+      if (sign) {
+        sign.left -= trackOffset;
+        sign.right -= trackOffset;
+      }
       const shape = {left, right, top: hitTop, bottom: hitBottom};
+      if (sign && Math.min(sign.right, right) > Math.max(sign.left, left) &&
+          Math.min(sign.bottom, hitBottom) > Math.max(sign.top, hitTop)) {
+        if (side) shape.right = Math.max(left, sign.left - 1);
+        else if (sign.top > hitTop) shape.bottom = sign.top - 1;
+      }
       const text = worldAnchored ? reading.reduce((covered, region) => Math.max(covered, overlap(shape, region, scroll, trackOffsets, storyFrame)), 0) : 0;
       const opacity = worldAnchored ? smooth((far - distance) / (far - near)) * (1 - .65 * smooth(text / 30)) : 1;
       const blocked = controls.some(region => region.element !== site.link && overlap(shape, region, scroll, trackOffsets, storyFrame) > 4);
-      if (!blocked && opacity > .36 && right > visibleLeft && left < visibleRight &&
-          hitBottom > visibleTop && hitTop < visibleBottom) {
+      if (!blocked && opacity > .36 && shape.right > visibleLeft && left < visibleRight &&
+          shape.bottom > visibleTop && hitTop < visibleBottom) {
         const {hit} = site;
         const linkX = rail ? left - rail.left + trackOffset : left;
         const linkY = rail ? hitTop - rail.top : hitTop;
         const shift = `translate(${linkX.toFixed(2)}px, ${linkY.toFixed(2)}px)`;
         const clipTop = Math.max(0, visibleTop - hitTop);
-        const clipBottom = Math.max(0, hitBottom - visibleBottom);
-        const clip = clipTop || clipBottom ? `inset(${clipTop.toFixed(2)}px 0 ${clipBottom.toFixed(2)}px)` : "";
+        const clipRight = right - shape.right;
+        const clipBottom = hitBottom - Math.min(shape.bottom, visibleBottom);
+        const clip = clipTop || clipRight || clipBottom
+          ? `inset(${clipTop.toFixed(2)}px ${clipRight.toFixed(2)}px ${clipBottom.toFixed(2)}px 0)` : "";
         if (hit.style.transform !== shift) hit.style.transform = shift;
         if (hit.style.clipPath !== clip) hit.style.clipPath = clip;
         if (hit.hidden) hit.hidden = false;
         displayed.add(site);
       }
-      const active = site.hit.matches(":hover") || site.link.matches(":focus-visible, :hover");
+      const active = site.hit.matches(":hover") || site.link.matches(":focus-visible, :hover") || site.sign?.matches(":focus-within");
       visible.push({x, y, step, top: documentTop, scale: size / projection, opacity, active, kind: site.kind, seed: site.seed,
+        sign: sign && {side, left: (sign.left - viewport.left) / projection, right: (sign.right - viewport.left) / projection,
+          top: (sign.top - viewport.top) / projection, bottom: (sign.bottom - viewport.top) / projection},
         clip: (rail || step) && [visibleLeft / projection, (visibleRight - visibleLeft) / projection, visibleTop / projection, (visibleBottom - visibleTop) / projection]});
     }
     for (const site of sites) if (!site.hit.hidden && !displayed.has(site)) site.hit.hidden = true;

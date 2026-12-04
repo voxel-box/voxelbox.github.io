@@ -1,0 +1,93 @@
+/* Buildings, their fascia, and the surrounding copy use one measured plot. */
+body[data-world-buildings][data-flagship][data-route] main.landmark-route .landmark-sign[data-world-building] .landmark-board {
+  --directory-sign-overlap: clamp(13px, 2vw, 23px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .landmark-board > .world-building-site {
+  grid-area: 1 / 1;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .landmark-board > .landmark-copy {
+  display: grid;
+  grid-area: 2 / 1;
+  justify-items: start;
+  width: min(100%, 28rem);
+  margin: calc(-1 * var(--directory-sign-overlap)) auto 0;
+  padding: 0 .4rem;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .landmark-board > .landmark-plate {
+  grid-area: 3 / 1;
+  width: min(100%, 28rem);
+  margin: .25rem auto 0;
+  padding: 0 .4rem;
+  text-align: start;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .landmark-copy > .world-sign {
+  justify-self: center;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  text-shadow: none;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .world-sign > :is(h2, h3) {
+  color: var(--sign-ink, var(--building-ink));
+  font-size: clamp(1.125rem, 1.45vw, 1.65rem);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .world-sign > .landmark-action {
+  min-block-size: 44px;
+  margin: 0;
+  color: var(--sign-link, var(--building-accent));
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .world-sign > .landmark-action:is(:hover, :focus-visible) {
+  color: #ffe7ae;
+}
+
+body[data-world-buildings][data-route] main.landmark-route .landmark-sign[data-world-building] .landmark-copy > p {
+  margin-block-start: .5rem;
+}
+
+@media (max-width: 370px) {
+  body[data-world-buildings][data-flagship][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-board {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 0 .45rem;
+    align-items: center;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-board > .landmark-copy {
+    display: contents;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-board > .world-building-site {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-copy > .world-sign {
+    grid-area: 1 / 2;
+    align-self: end;
+    justify-self: stretch;
+    inline-size: 100%;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-board > .landmark-plate {
+    grid-area: 2 / 2;
+    align-self: start;
+    margin-block-start: .35rem;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-copy > p {
+    grid-area: 3 / 1 / auto / -1;
+  }
+
+  body[data-world-buildings][data-route] main.landmark-route .landmark-sign--feature[data-world-building] .landmark-extra {
+    grid-area: 4 / 1 / auto / -1;
+  }
+}

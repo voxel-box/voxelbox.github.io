@@ -1,5 +1,5 @@
 import {drawWorkshopActivity, workshop} from "./voxel-terrain-20261128.js?v=journey1";
-import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=settlement1";
+import {mountBuildingSites} from "./voxel-terrain-building-sites-20261129.js?v=signs1";
 import {mountWorldStory} from "./voxel-terrain-story-20261129.js?v=baked1";
 
 const ink = "#152327";
