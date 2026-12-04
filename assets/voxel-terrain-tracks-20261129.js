@@ -10,7 +10,7 @@ function trackLabel(track) {
 }
 
 function connectTrack(track, items, invalidate) {
-  const label = trackLabel(track);
+  const label = trackLabel(track) || "Default Label";
   if (!track.id) {
     let id;
     do { id = `world-track-${++nextId}`; } while (document.getElementById(id));
