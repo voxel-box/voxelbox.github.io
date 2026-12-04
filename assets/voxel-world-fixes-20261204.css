@@ -51,3 +51,13 @@ body[data-flagship]:has(> .route-landscape)[data-layout="two-islands"] main > .b
 /* The "Pause motion" control must stay clickable above the next section. */
 main > :has(> .glass-motion-button:not([hidden])) { position: relative; z-index: 4; }
 .glass-motion-button:not([hidden]) { z-index: 20; }
+
+/*
+  When the footer arrives the landscape rides up with it (voxel-journey), so the
+  valley sits on the footer. The page behind it takes the current sky colour so
+  no seam shows above the moving landscape.
+*/
+body[data-flagship]:has(> .route-landscape) { background: var(--route-sky, var(--terrain-paper)); }
+body[data-flagship]:has(> .route-landscape) > .route-landscape { background: var(--route-sky, var(--terrain-paper)); will-change: transform; }
+main.landscape-home, main.landscape-home > .landscape-backdrop { background: var(--route-sky, var(--home-paper)); }
+main.landscape-home > .landscape-backdrop { will-change: transform; }

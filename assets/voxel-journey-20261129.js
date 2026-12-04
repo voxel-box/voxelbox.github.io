@@ -16,6 +16,7 @@ const chapterNames = ["intro", "work", "systems", "worlds", "community", "lab", 
 const lastChapter = chapterNames.length - 1;
 const storageKey = "voxelbox-landscape-pose-v1";
 const mounted = new WeakSet();
+let shownSky;
 const skies = ["#ebe9dd", "#e6e7da", "#d7e5da", "#e4e6cf", "#e8e3d2", "#d9e5e4", "#efdfca"];
 const terrain = [
   {height: .59, speed: .26, amplitude: .073, base: "#c8cdc0", marks: "..·-~:=", color: "#77887e", band: 67},
@@ -438,6 +439,12 @@ function settlementRows(plots, width, levelWork) {
 
 function settlementElevation(plots, offset, width, height, lift, shoulder, levelWork) {
   const rows = settlementRows(plots, width, levelWork);
+  // Each settlement sits on a broad hillside rather than its own peak: the
+  // ground holds its height out to the nearer screen edge and eases down over
+  // most of the view on the other side, so neighbouring sections read as one
+  // rolling landscape.
+  const slope = Math.max(shoulder, width * .9);
+  const edgeHold = width * .34;
   return worldX => {
     const x = worldX - offset;
     const native = relief(worldX, terrain[2], 2, height, lift);
@@ -445,7 +452,9 @@ function settlementElevation(plots, offset, width, height, lift, shoulder, level
       (hash(Math.floor(worldX / (step * 3)), 0, 40) - .5) * step;
     let crest = native;
     for (const {row, left, right, visibility, level} of rows) {
-      const outside = Math.max(left - x, x - right, 0);
+      const leftReach = slope * (1 + 3 * clamp(1 - left / edgeHold, 0, 1));
+      const rightReach = slope * (1 + 3 * clamp(1 - (width - right) / edgeHold, 0, 1));
+      const outside = Math.max((left - x) / leftReach, (x - right) / rightReach, 0) * shoulder;
       if (outside >= shoulder || visibility === 0) continue;
       let index = 0;
       while (index + 1 < row.length && x >= row[index + 1].x) index++;
@@ -522,7 +531,9 @@ function makeScene(ctx, pixelWidth, pixelHeight, viewportWidth, viewportHeight, 
     ctx.imageSmoothingEnabled = false;
     ctx.font = "600 12px ui-monospace, monospace";
     ctx.textBaseline = "top";
-    block(ctx, 0, 0, width, height, colorBetween(skies[chapter], skies[Math.min(chapter + 1, skies.length - 1)], transition));
+    const skyColor = colorBetween(skies[chapter], skies[Math.min(chapter + 1, skies.length - 1)], transition);
+    if (skyColor !== shownSky) document.body.style.setProperty("--route-sky", shownSky = skyColor);
+    block(ctx, 0, 0, width, height, skyColor);
     cloudsInView(ctx, sky, time, world, view, width, height, compact);
     crescent(ctx, Math.round(mapWidth * .815 - world * .07 - view),
       Math.round(height * (compact ? .54 : connectedFrame ? .132 : .25)));
@@ -839,8 +850,22 @@ export function mountJourney(canvas, {chapter, route = document.body.dataset.rou
     visible = true;
     sync();
   }
-  addEventListener("resize", fit, {passive: true});
+  // As the footer arrives, the landscape rides up with it, so the valley meets
+  // the dark ground of the footer instead of leaving an empty band of sky.
+  const landscape = canvas.closest(".route-landscape, .landscape-backdrop");
+  const footer = document.querySelector("body > .site-footer");
+  let docked = 0;
+  function dock() {
+    if (!landscape || !footer) return;
+    const shift = Math.min(0, Math.round(footer.getBoundingClientRect().top - innerHeight));
+    if (shift === docked) return;
+    docked = shift;
+    landscape.style.transform = shift ? `translate3d(0, ${shift}px, 0)` : "";
+  }
+  dock();
+  addEventListener("resize", () => { fit(); dock(); }, {passive: true});
   addEventListener("scroll", () => {
+    dock();
     if (moving) {
       scrollUntil = performance.now() + 120;
       request();
