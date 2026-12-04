@@ -42,9 +42,9 @@ addEventListener("pagereveal", event => {
 });
 
 function mountMotionControl(hero) {
-  const {body} = document;
+  const body = document.body;
   const button = document.createElement("button");
-  button.type = "button";
+}}]}  button.type = "button";
   button.className = "glass-motion-button";
   hero.classList.add("glass-has-scene");
   hero.append(button);
