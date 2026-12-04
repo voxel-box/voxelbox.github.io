@@ -33,11 +33,32 @@ if(inquiry){
   if(!['voxelbox.org','www.voxelbox.org'].includes(location.hostname)){
    status.className='form-status';status.textContent='This is a local preview, so your enquiry has not been sent. You can email admin@voxelbox.org to start the conversation.';return;
   }
-  const message=`Project: ${fields.get('project')}\nBudget: ${fields.get('budget')||'To discuss'}\nTiming: ${fields.get('timing')||'To discuss'}\n\n${fields.get('message')}`;
-  const payload={name:String(fields.get('name')).trim(),email:String(fields.get('email')).trim(),message,company:''};
+  const projectType=String(fields.get('project')||'');
+  const budget=String(fields.get('budget')||'');
+  const timeline=String(fields.get('timing')||'');
+  const message=`Project: ${projectType}\nBudget: ${budget||'To discuss'}\nTiming: ${timeline||'To discuss'}\n\n${fields.get('message')}`;
+  // The receiver slices the complete message by Unicode code points.
+  const excessCharacters=Array.from(message).length-4_000;
+  if(excessCharacters>0){
+   status.className='form-status error';
+   status.textContent=`Shorten your message by ${excessCharacters} ${excessCharacters===1?'character':'characters'} to fit with your selected options.`;
+   inquiry.elements.namedItem('message').focus();
+   return;
+  }
+  const legacyPayload={
+   name:String(fields.get('name')).trim(),
+   email:String(fields.get('email')).trim(),
+   message,
+   company:''
+  };
   button.disabled=true;status.className='form-status';status.textContent='Sending your idea…';
   try{
-   const response=await fetch('https://demos.voxelbox.org/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+   const structuredBody=JSON.stringify({...legacyPayload,ptype:projectType,budget,timeline});
+   // The intake service rejects JSON bodies larger than 10,000 UTF-8 bytes.
+   const requestBody=new TextEncoder().encode(structuredBody).byteLength>10_000
+     ? JSON.stringify(legacyPayload)
+     : structuredBody;
+   const response=await fetch('https://demos.voxelbox.org/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody,signal:AbortSignal.timeout(15000)});
    const body=await response.json().catch(()=>null);
    if(response.ok&&body?.ok){status.className='form-status success';status.textContent='Your idea is on its way. Thanks for getting in touch — we’ll reply by email.';inquiry.reset();}
    else{status.className='form-status error';status.textContent=response.status===429?'A few too many requests right now. Please try again later, or email admin@voxelbox.org.':'We couldn’t confirm your enquiry was sent. Your message is still here. Please try again or email admin@voxelbox.org.';}
