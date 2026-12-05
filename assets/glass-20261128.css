@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Voxel Space";
-  src: url("/assets/space-medium.ttf") format("truetype");
+  src: url("/assets/space-medium.woff2") format("woff2"), url("/assets/space-medium.ttf") format("truetype");
   font-weight: 400 600;
   font-display: swap;
 }
 @font-face {
   font-family: "Voxel Space";
-  src: url("/assets/space-bold.ttf") format("truetype");
+  src: url("/assets/space-bold.woff2") format("woff2"), url("/assets/space-bold.ttf") format("truetype");
   font-weight: 700 900;
   font-display: swap;
 }

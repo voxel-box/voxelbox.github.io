@@ -61,3 +61,21 @@ body[data-flagship]:has(> .route-landscape) { background: var(--route-sky, var(-
 body[data-flagship]:has(> .route-landscape) > .route-landscape { background: var(--route-sky, var(--terrain-paper)); will-change: transform; }
 main.landscape-home, main.landscape-home > .landscape-backdrop { background: var(--route-sky, var(--home-paper)); }
 main.landscape-home > .landscape-backdrop { will-change: transform; }
+
+/* Footer small print stays readable, and its links are comfortable to tap. */
+body .site-footer .footer-bottom { font-size: .6875rem; letter-spacing: .04em; }
+body .site-footer .footer-bottom .grants { font-size: .625rem; }
+body .site-footer .footer-bottom div { display: flex; flex-wrap: wrap; gap: 0 16px; }
+body .site-footer .footer-bottom div a { display: inline-block; padding-block: 6px; }
+@media (max-width: 760px) {
+  body .site-footer .footer-links a { display: inline-block; padding-block: 5px; }
+  body .site-footer .footer-bottom div { grid-column: 1 / -1; gap: 0 22px; }
+  body .site-footer .footer-bottom div a { padding-block: 10px; }
+}
+
+/* Small labels never drop below a readable size. */
+:root main .cs-tag { font-size: max(.6875rem, 1em * .75); }
+:root main .kv > dt { font-size: max(.6875rem, .75em); }
+:root main .work-filters :is(button span, .filter-count) { font-size: .625rem; }
+:root main .ld-side-label { font-size: .6875rem; }
+main .form-small { font-size: .75rem; line-height: 1.5; }
