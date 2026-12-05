@@ -79,3 +79,9 @@ body .site-footer .footer-bottom div a { display: inline-block; padding-block: 6
 :root main .work-filters :is(button span, .filter-count) { font-size: .625rem; }
 :root main .ld-side-label { font-size: .6875rem; }
 main .form-small { font-size: .75rem; line-height: 1.5; }
+
+/* Dark form fields use the terrain night ink, not the older navy. Same weight
+   as the navy rule, so pages that style their fields lighter keep doing so. */
+[data-flagship] main :is(input, select, textarea):not([type="radio"]):not([type="checkbox"]):not([type="hidden"]) {
+  background-color: var(--terrain-night, #101b20);
+}
